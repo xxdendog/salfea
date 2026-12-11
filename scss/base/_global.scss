@@ -88,3 +88,17 @@ html.lenis body {
 .nowrap {
   white-space: nowrap;
 }
+
+// Текст только для скринридеров и поиска (H1 блога, у которого в макете
+// нет видимого заголовка)
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

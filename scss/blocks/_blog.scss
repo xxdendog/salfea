@@ -1,41 +1,194 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
-// Блог — единственная светлая страница сайта.
+// Блог (макет «Blo», 1440x3284, 11.12.2026). Светлая страница, шапка в варианте
+// .header--dark с линией снизу. Порядок: закреплённая статья → сетка карточек
+// по три → баннер-заявка → ещё ряд → «Загрузить ещё».
 //
-// Порядок: шапка страницы (H1 «Блог» + описание) → фильтр рубрик →
-// закреплённая статья → сетка карточек → синяя CTA-полоса → продолжение
-// сетки → «Показать ещё».
-//
-// Пагинации нет намеренно: при 15–20 материалах вся лента помещается в один
-// документ — так её целиком обходит поиск, а читатель не кликает по страницам,
-// которых почти нет. Карточки сверх первого экрана лежат в разметке сразу,
-// «Показать ещё» только снимает с них класс, ничего не подгружая.
-// Светлые страницы перекрашивают и body: его фон (тёмно-синий, под первый
-// экран главной) иначе просвечивает в любом зазоре между секциями
+// Пагинации нет намеренно: вся лента лежит в одном документе — так её
+// целиком обходит поиск. «Загрузить ещё» только снимает класс с карточек.
+// Рубрик в новом макете нет.
+
+// Светлые страницы перекрашивают и body: его тёмный фон иначе просвечивает
+// в любом зазоре между секциями
 .page-blog {
   background-color: #fff;
 }
 
-.blog {
+.blog,
+.blog-page {
   background-color: #fff;
   color: #000;
 }
 
-// ---------------------------------------------------------------- шапка
-// Шапка сайта лежит в <body> поверх страницы, поэтому отступ сверху держит
-// сама секция.
-.blog-head {
-  padding-top: 124rem;
+// Шапка сайта лежит поверх страницы (104 с линией), до фото ещё 56
+.blog-page {
+  padding: 160rem 0 64rem;
+}
+
+// ---------------------------------------------------- закреплённая статья
+// Фото на колонках 1–6, текст с 774 (как в макете: 44 от 7-й колонки)
+.blog-lead {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  column-gap: $gutter;
+  align-items: start;
+  color: #000;
+}
+
+.blog-lead__media {
+  grid-column: 1 / span 6;
+  height: 400rem;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out-quart);
+  }
+}
+
+.blog-lead__body {
+  grid-column: 7 / span 6;
+  padding-left: 44rem;
+  margin-top: 22rem;
+}
+
+.blog-lead__title {
+  margin-top: 10rem;
+  @include type.h3;
+}
+
+.blog-lead__excerpt {
+  max-width: 540rem;
+  margin-top: 20rem;
+  @include type.lead;
+  color: $color-muted-dark;
+}
+
+.blog-lead__more {
+  display: inline-block;
+  margin-top: 20rem;
+  @include type.item;
+}
+
+// Дата и время чтения — общая строка для всех карточек
+.blog-meta {
+  @include type.small;
+}
+
+// ---------------------------------------------------------------- карточки
+// Сетка по три. У каждого ряда линия во всю сетку (рисует первая карточка
+// ряда), разделители посередине зазоров на 12 ниже линии.
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: $gutter;
+  row-gap: 20rem;
+  margin-top: 56rem;
+}
+
+.blog-card {
+  position: relative;
+  display: block;
+  padding: 24rem 0 20rem;
+  color: #000;
+
+  &:nth-child(3n + 1)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(300% + #{$gutter} * 2);
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+  }
+
+  &:not(:nth-child(3n + 1))::after {
+    content: '';
+    position: absolute;
+    left: calc(#{$gutter} / -2);
+    top: 12rem;
+    bottom: 0;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  &.is--hidden {
+    display: none;
+  }
+}
+
+.blog-card__media {
+  position: relative;
+  height: 280rem;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out-quart);
+  }
+}
+
+.blog-card .blog-meta {
+  margin-top: 30rem;
+}
+
+// Заголовок — две строки, анонс — три, иначе ряды разъезжаются
+.blog-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 10rem;
+  @include type.h6;
+}
+
+.blog-card__excerpt,
+.blog-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 12rem;
+  @include type.body;
+  color: $color-muted-dark;
+}
+
+// Высота анонса — всегда три строки: ряды карточек одной высоты, даже если
+// анонс короче (шаг рядов 552, как в макете)
+.blog-card__excerpt {
+  min-height: 72rem;
+}
+
+@include hover {
+  .blog-card:hover .blog-card__media img,
+  .blog-lead:hover .blog-lead__media img {
+    transform: scale(1.04);
+  }
+}
+
+// Страница статьи ещё показывает рубрику кружком на фото и крошки
+.blog-cat-badge {
+  position: absolute;
+  left: 16rem;
+  top: 16rem;
+  padding: 6rem 12rem;
+  border-radius: 99rem;
+  background-color: #fff;
+  @include type.label;
+  color: #000;
 }
 
 .blog-crumbs {
   display: flex;
   align-items: center;
   gap: 10rem;
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  @include type.small;
   color: $color-muted-dark;
 
   a {
@@ -56,278 +209,77 @@
   }
 }
 
-// Заголовок страницы и описание в одну строку: крупное слово слева,
-// пояснение прижато к правому краю и выровнено по базовой линии заголовка.
-.blog-head__row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 60rem;
-  margin-top: 48rem;
-}
-
-.blog-head__title {
-  font-size: 96rem;
-  font-weight: 500;
-  line-height: 96rem;
-  letter-spacing: -2.88rem;
-}
-
-.blog-head__note {
-  flex-shrink: 0;
-  width: 520rem;
-  padding-bottom: 10rem;
-  font-size: 24rem;
-  font-weight: 500;
-  line-height: 32rem;
-  color: $color-muted-dark;
-}
-
-// ---------------------------------------------------------------- рубрики
-// Фильтр клиентский: кнопки переключают видимость карточек и пишут выбор
-// в ?cat=, чтобы ссылкой на рубрику можно было поделиться.
-.blog-cats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10rem;
-  margin-top: 56rem;
-  padding-top: 32rem;
-  border-top: 1px solid $color-line-grey;
-}
-
-.blog-cat {
-  height: 44rem;
-  padding-inline: 22rem;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 100rem;
-  background: none;
-  color: #000;
-  font-family: inherit;
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
-  cursor: pointer;
-  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-
-  &.is--on {
-    border-color: $color-blue;
-    background-color: $color-blue;
-    color: #fff;
-  }
-
-  @include hover {
-    &:not(.is--on):hover {
-      border-color: rgba(0, 0, 0, 0.45);
-    }
-  }
-}
-
-// ---------------------------------------------------- закреплённая статья
-// Самый свежий материал: фото слева, текст справа. На фильтре по рубрике
-// скрывается — в выдаче рубрики все статьи равны и идут обычной сеткой.
-// Отступ сверху держит сама секция (.blog-list), а не margin первого блока:
-// у секции нет ни рамки, ни паддинга, поэтому margin ребёнка схлопывается
-// наружу и открывает тёмный фон body между белыми секциями.
-.blog-lead {
-  display: flex;
-  gap: 72rem;
-}
-
-.blog-lead__media {
+// ------------------------------------------------------------ баннер-заявка
+// Плашка во всю сетку 1328x308, поля 56: слева подпись и заголовок, справа
+// (с 957) описание и кнопка. Фон — градиент и фигуры, как в блоке формы.
+.blog-cta {
   position: relative;
-  flex: 0 0 688rem;
-  height: 460rem;
-  border-radius: 6rem;
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s var(--ease-main);
-  }
-}
-
-.blog-lead__body {
-  flex: 1;
-  min-width: 0;
-  padding-top: 8rem;
-}
-
-.blog-lead__title {
-  margin-top: 20rem;
-  font-size: 40rem;
-  font-weight: 500;
-  line-height: 48rem;
-  letter-spacing: -1.2rem;
-}
-
-// Ссылка-стрелка внизу карточки: на ховере по всей карточке уезжает вправо
-.blog-lead__more {
-  display: flex;
-  align-items: center;
-  gap: 12rem;
-  margin-top: 36rem;
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 28rem;
-  color: $color-blue;
-
-  svg {
-    width: 20rem;
-    height: 20rem;
-    transition: transform 0.4s var(--ease-main);
-  }
-}
-
-// ---------------------------------------------------------------- карточки
-.blog-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 72rem 20rem;
-  margin-top: 80rem;
+  grid-template-columns: minmax(0, 1fr) 371rem;
+  height: 308rem;
+  margin-top: 48rem;
+  padding: 56rem;
+  overflow: hidden;
+  background: linear-gradient(174deg, #000 0%, #{$color-blue} 50%, #7993e4 100%);
+  color: #fff;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -40% -5% -60%;
+    background: url('../assets/images/contact-pattern.svg') center / 100% auto no-repeat;
+    pointer-events: none;
+  }
+
+  & + .blog-grid {
+    margin-top: 48rem;
+  }
 }
 
-.blog-card {
-  display: block;
-  color: inherit;
+.blog-cta__main,
+.blog-cta__side {
+  position: relative;
+  z-index: 1;
+}
 
-  // «Показать ещё» снимает класс — карточки уже есть в разметке
-  &.is--hidden,
-  &.is--off {
+.blog-cta__label {
+  margin-top: 2rem;
+  @include type.small;
+}
+
+.blog-cta__title {
+  margin-top: 14rem;
+  @include type.h3;
+}
+
+.blog-cta__note {
+  @include type.lead;
+}
+
+.blog-cta__side .btn-row {
+  margin-top: 20rem;
+}
+
+// ------------------------------------------------------- загрузить ещё
+.blog-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 48rem;
+
+  &.is--done {
     display: none;
   }
 }
 
-.blog-card__media {
-  position: relative;
-  height: 260rem;
-  border-radius: 6rem;
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s var(--ease-main);
-  }
-}
-
-// Рубрика кружком на фото — читателю сразу видно, из какого раздела материал,
-// и подтверждается выбранный фильтр
-.blog-cat-badge {
-  position: absolute;
-  left: 12rem;
-  bottom: 12rem;
-  padding: 6rem 14rem;
-  border-radius: 100rem;
-  background-color: #fff;
-  color: $color-blue;
-  font-size: 14rem;
-  font-weight: 500;
-  line-height: 20rem;
-}
-
-// Заголовок обрезаем по двум строкам — иначе ряды карточек разъезжаются
-.blog-card__title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  margin-top: 12rem;
-  font-size: 24rem;
-  font-weight: 500;
-  line-height: 32rem;
-  letter-spacing: -0.48rem;
-}
-
-// Дата и время чтения — общая строка для всех карточек
-.blog-meta {
-  margin-top: 24rem;
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
-  color: $color-muted-dark;
-}
-
-.blog-excerpt {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  margin-top: 16rem;
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 28rem;
-  color: $color-muted-dark;
-
-  &.is--long {
-    -webkit-line-clamp: 4;
-  }
-}
-
-@include hover {
-  .blog-card:hover .blog-card__media img,
-  .blog-lead:hover .blog-lead__media img {
-    transform: scale(1.04);
-  }
-
-  .blog-lead:hover .blog-lead__more svg {
-    transform: translate(6rem, -6rem);
-  }
-}
-
-// ------------------------------------------------------------ CTA в ленте
-// Синяя полоса в середине ленты: блог без призыва к действию — трафик в никуда.
-// Кнопка открывает тот же попап заявки, что и на остальных страницах.
-.blog-cta {
-  margin-top: 96rem;
-  padding: 72rem 80rem;
-  border-radius: 6rem;
-  background-color: $color-blue;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 60rem;
-}
-
-.blog-cta__title {
-  font-size: 40rem;
-  font-weight: 500;
-  line-height: 48rem;
-  letter-spacing: -1.2rem;
-}
-
-.blog-cta__note {
-  width: 520rem;
-  margin-top: 16rem;
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 28rem;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-// ------------------------------------------------------- показать ещё
-.blog-more {
-  display: flex;
-  justify-content: center;
-  margin-top: 80rem;
-}
-
 .blog-more__btn {
-  height: 56rem;
-  padding-inline: 44rem;
+  height: 64rem;
+  padding: 0 40rem;
   border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 100rem;
-  background: none;
+  border-radius: 99rem;
+  @include type.btn-l;
   color: #000;
-  font-family: inherit;
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 28rem;
-  cursor: pointer;
-  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.3s var(--ease-main), color 0.3s var(--ease-main),
+    border-color 0.3s var(--ease-main);
 
   @include hover {
     &:hover {
@@ -338,169 +290,81 @@
   }
 }
 
-// Пустая рубрика: сообщение вместо сетки
-.blog-empty {
-  display: none;
-  margin-top: 80rem;
-  font-size: 24rem;
-  font-weight: 500;
-  line-height: 32rem;
-  color: $color-muted-dark;
-
-  &.is--on {
-    display: block;
-  }
-}
-
-.blog-list {
-  padding-top: 64rem;
-  padding-bottom: 120rem;
-}
-
 // ---------------------------------------------------------------- мобильный
-// Лента становится одноколоночной. Карточка при этом не растягивается на всю
-// ширину в один ряд — фото 16:10 и две строки заголовка читаются так же, как
-// на десктопе, просто крупнее.
 @include tablet {
-  .blog-head {
-    padding-top: 92rem;
+  .blog-page {
+    padding: 104rem 0 56rem;
   }
 
-  .blog-crumbs {
-    font-size: 14rem;
-    line-height: 18rem;
-  }
-
-  .blog-head__row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16rem;
-    margin-top: 28rem;
-  }
-
-  .blog-head__title {
-    font-size: 48rem;
-    line-height: 50rem;
-    letter-spacing: -1.44rem;
-  }
-
-  .blog-head__note {
-    flex-shrink: 1;
-    width: auto;
-    padding-bottom: 0;
-    font-size: 16rem;
-    line-height: 24rem;
-  }
-
-  .blog-cats {
-    gap: 8rem;
-    margin-top: 32rem;
-    padding-top: 24rem;
-  }
-
-  .blog-cat {
-    height: 38rem;
-    padding-inline: 16rem;
-    font-size: 14rem;
-    line-height: 18rem;
-  }
-
-  // Закреплённая статья: фото сверху, текст под ним
   .blog-lead {
+    display: flex;
     flex-direction: column;
-    gap: 20rem;
   }
 
   .blog-lead__media {
-    flex: none;
-    height: 220rem;
+    width: 100%;
+    height: 240rem;
   }
 
   .blog-lead__body {
-    padding-top: 0;
-  }
-
-  .blog-lead__title {
-    margin-top: 14rem;
-    font-size: 26rem;
-    line-height: 32rem;
-    letter-spacing: -0.78rem;
-  }
-
-  .blog-lead__more {
+    padding-left: 0;
     margin-top: 20rem;
-    font-size: 16rem;
-    line-height: 24rem;
+  }
+
+  .blog-lead__excerpt {
+    max-width: none;
   }
 
   .blog-grid {
-    grid-template-columns: 1fr;
-    gap: 36rem;
+    grid-template-columns: minmax(0, 1fr);
     margin-top: 40rem;
   }
 
+  // в одну колонку линия у каждой карточки, разделителей нет
+  .blog-card {
+    padding-top: 20rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      border-top: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    &:nth-child(3n + 1)::before {
+      width: 100%;
+    }
+
+    &:not(:nth-child(3n + 1))::after {
+      display: none;
+    }
+  }
+
   .blog-card__media {
-    height: 200rem;
+    height: 220rem;
   }
 
-  .blog-card__title {
-    margin-top: 10rem;
-    font-size: 20rem;
-    line-height: 26rem;
-    letter-spacing: -0.4rem;
+  .blog-card .blog-meta {
+    margin-top: 20rem;
   }
 
-  .blog-meta {
-    margin-top: 16rem;
-    font-size: 14rem;
-    line-height: 18rem;
-  }
-
-  .blog-excerpt {
-    margin-top: 10rem;
-    font-size: 15rem;
-    line-height: 22rem;
+  .blog-card__excerpt {
+    min-height: 0;
   }
 
   .blog-cta {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: 24rem;
-    margin-top: 48rem;
+    height: auto;
+    margin-inline: -8rem;
     padding: 32rem 20rem;
   }
 
-  .blog-cta__title {
-    font-size: 26rem;
-    line-height: 32rem;
-    letter-spacing: -0.78rem;
-  }
-
-  .blog-cta__note {
-    width: auto;
-    margin-top: 12rem;
-    font-size: 15rem;
-    line-height: 22rem;
-  }
-
-  .blog-more {
-    margin-top: 44rem;
-  }
-
   .blog-more__btn {
-    height: 50rem;
-    padding-inline: 32rem;
-    font-size: 16rem;
-  }
-
-  .blog-empty {
-    margin-top: 44rem;
-    font-size: 18rem;
-    line-height: 26rem;
-  }
-
-  .blog-list {
-    padding-top: 40rem;
-    padding-bottom: 56rem;
+    height: 56rem;
+    font-size: 17rem;
   }
 }

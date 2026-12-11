@@ -22,7 +22,7 @@
  *                         initDeliveryGlobe (глобус и орбита в блоке доставки)
  *   Страница продукта     initProductGallery (галерея товара),
  *                         initSwatches (выбор цвета рулона)
- *   Блог                  initBlogFilter (рубрики и «Показать ещё»),
+ *   Блог                  initBlogMore («Загрузить ещё»),
  *                         initPostToc (оглавление статьи),
  *                         initPostShare (ссылки «поделиться»)
  *   Запуск                внизу файла
@@ -1175,72 +1175,18 @@ function initSwatches() {
 // Блог
 // ============================================================================
 
-// Рубрики и «Показать ещё».
-// Фильтр клиентский: все карточки уже лежат в разметке (поиск видит их все),
-// кнопки только переключают классы. Выбранная рубрика уходит в ?cat=, чтобы
-// ссылкой на раздел можно было поделиться; canonical при этом всегда /blog.html,
-// поэтому дублей в индексе не возникает.
-function initBlogFilter() {
-  const bar = document.querySelector('[data-blog-cats]');
-  if (!bar) return;
-
-  const buttons = Array.from(bar.querySelectorAll('.blog-cat'));
-  const cards = Array.from(document.querySelectorAll('.blog-card[data-cat]'));
-  const lead = document.querySelector('[data-blog-lead]');
-  const cta = document.querySelector('[data-blog-cta]');
+// Блог: «Загрузить ещё» — снимает класс с карточек, спрятанных в разметке.
+// Подгрузки нет: вся лента лежит в документе, так её целиком обходит поиск.
+// Рубрик в новом макете нет (прежний фильтр — в salfea-archive).
+function initBlogMore() {
   const more = document.querySelector('[data-blog-more]');
-  const empty = document.querySelector('[data-blog-empty]');
+  if (!more) return;
 
-  // хвост ленты, спрятанный до нажатия кнопки
-  const tail = cards.filter((card) => card.classList.contains('is--hidden'));
-  let expanded = false;
-  let active = 'all';
-
-  const apply = () => {
-    const all = active === 'all';
-    let shown = 0;
-
-    cards.forEach((card) => {
-      const match = all || card.dataset.cat === active;
-      // внутри рубрики показываем всё сразу: прятать две-три статьи незачем
-      const folded = all && !expanded && tail.includes(card);
-      card.classList.toggle('is--off', !match);
-      card.classList.toggle('is--hidden', folded);
-      if (match && !folded) shown += 1;
-    });
-
-    // закреплённая статья и призыв к действию живут только в общей ленте
-    if (lead) lead.style.display = all ? '' : 'none';
-    if (cta) cta.style.display = all ? '' : 'none';
-    if (more) more.style.display = all && !expanded ? '' : 'none';
-    if (empty) empty.classList.toggle('is--on', shown === 0);
-
-    buttons.forEach((btn) => btn.classList.toggle('is--on', btn.dataset.cat === active));
+  more.querySelector('button').addEventListener('click', () => {
+    document.querySelectorAll('.blog-card.is--hidden').forEach((card) => card.classList.remove('is--hidden'));
+    more.classList.add('is--done');
     ScrollTrigger.refresh();
-  };
-
-  const fromUrl = new URLSearchParams(window.location.search).get('cat');
-  if (buttons.some((btn) => btn.dataset.cat === fromUrl)) active = fromUrl;
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      active = btn.dataset.cat;
-      const url = active === 'all'
-        ? window.location.pathname
-        : window.location.pathname + '?cat=' + active;
-      window.history.replaceState(null, '', url);
-      apply();
-    });
   });
-
-  if (more) {
-    more.querySelector('button').addEventListener('click', () => {
-      expanded = true;
-      apply();
-    });
-  }
-
-  apply();
 }
 
 
@@ -1408,7 +1354,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDeliveryGlobe();
   initProductGallery();
   initSwatches();
-  initBlogFilter();
+  initBlogMore();
   initPostToc();
   initPostShare();
 
