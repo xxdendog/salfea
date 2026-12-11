@@ -1,275 +1,132 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
-// Блок 2 «Два хита продаж» (макет 1440x1189): две карточки-ссылки 640x789.
-// На ховере карточка заливается градиентом, текст становится белым,
-// рулон подрастает от нижнего края, а у целлюлозы подменяется фото
-// рулона на упаковку. Изинг мягкий (ease-out-quart): фирменный --ease-main
-// для ховера слишком резкий — он почти стоит на месте, а потом дёргается.
+// Блок 2 «Три хита продаж» (макет «Main page», 1440x904). Сверху общая
+// шапка секции, под ней линия во всю сетку и три карточки-ссылки. У карточек
+// своя сетка: контейнер делится на три равные части без зазоров, между ними
+// волосяные разделители. Текст первой карточки стоит на краю сетки, у второй
+// и третьей — в 20 от разделителя. Фото во всю ширину карточки, 420 высотой.
 .products {
-  padding: 80rem 0;
+  padding: 64rem 0;
   background-color: #fff;
   color: #000;
 }
 
-// Ряд из двух карточек. Имя по блоку: раньше класс звался .catalog —
-// по нему не было видно, что он относится к .products.
 .products-row {
-  display: flex;
-  margin-top: 64rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 48rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
 }
 
 .hit-card {
-  --hover-bg: linear-gradient(180deg, #080808 0%, #93979b 100%);
   --hit-ease: var(--ease-out-quart);
-  --hit-time: 0.5s;
-  --hit-swap: 0.3s; // подмена фото рулона — быстрее остального ховера
+  --hit-time: 0.6s;
 
   position: relative;
-  flex: 1 1 640rem;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  height: 740rem;
-  padding: 32rem 80rem 32rem 32rem;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  overflow: hidden;
+  // 26 от верха линии над рядом: линия 1px входит в эти 26
+  padding: calc(26rem - 1px) 0 0 20rem;
   color: #000;
-  isolation: isolate;
-  transition: color var(--hit-time) var(--hit-ease);
 
   &:first-child {
-    border-radius: 12rem 0 0 12rem;
+    padding-left: 0;
   }
 
-  &:last-child {
-    border-left: none;
-    border-radius: 0 12rem 12rem 0;
-  }
-
-  // Заливка ховера — отдельный слой, чтобы плавно проявлялась
-  &::before {
+  // Разделитель не доходит до линии сверху на 12
+  & + &::before {
     content: '';
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--hover-bg);
-    opacity: 0;
-    transition: opacity var(--hit-time) var(--hit-ease);
+    left: 0;
+    top: 12rem;
+    bottom: 0;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
   }
-}
-
-// Целлюлоза — синий градиент
-.hit-card--blue {
-  --hover-bg: linear-gradient(173deg, #000 0%, #{$color-blue} 50%, #7993e3 100%);
 }
 
 .hit-card__cat {
-  font-size: 20rem;
-  font-weight: 500;
-  line-height: 28rem;
-  color: $color-muted-dark;
-  transition: color var(--hit-time) var(--hit-ease);
+  @include type.label;
 }
 
 .hit-card__title {
-  margin-top: 12rem;
-  font-size: 36rem;
-  font-weight: 500;
-  line-height: 44rem;
-  letter-spacing: -1.08rem;
+  margin-top: 8rem;
+  @include type.h3;
 }
 
-.hit-card__list {
-  margin-top: 20rem;
+.hit-card__desc {
+  max-width: 350rem;
+  margin-top: 10rem;
+  @include type.body;
+  color: $color-muted-dark;
 }
 
-// Фото по макету: 560x512, прижато к нижней кромке карточки
+// Фото 420 высотой во всю ширину карточки (у второй и третьей — от разделителя,
+// поэтому коробка выходит влево на поле карточки)
 .hit-card__media {
-  position: absolute;
-  left: 40rem;
-  bottom: 0;
-  width: 560rem;
-  height: 512rem;
-  // растём вверх от нижней кромки — рулон остаётся стоять на месте
-  transform-origin: bottom center;
-  transition: transform var(--hit-time) var(--hit-ease);
+  height: 420rem;
+  margin-left: -20rem;
+  overflow: hidden;
+
+  .hit-card:first-child & {
+    margin-left: 0;
+  }
 
   img {
-    position: absolute;
-    inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    transition: opacity var(--hit-swap) var(--hit-ease);
-  }
-}
-
-// Слой параллакса: рулон скользит на скролле (initGlobalParallax),
-// а масштаб на ховере живёт на родителе — так трансформации не конфликтуют
-.hit-card__slide {
-  position: absolute;
-  inset: 0;
-}
-
-.hit-card__img.is--hover {
-  opacity: 0;
-}
-
-// Кружок «ХИТ» — 56, наклон -15°
-.hit-card__badge {
-  position: absolute;
-  right: 24rem;
-  top: 24rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56rem;
-  height: 56rem;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background-color: $color-blue;
-  transform: rotate(-15deg);
-  font-size: 16rem;
-  font-weight: 700;
-  line-height: 20rem;
-  letter-spacing: 0.37rem;
-  text-transform: uppercase;
-  text-indent: 0.37rem; // компенсация трекинга последней буквы
-  color: #fff;
-}
-
-// Стрелка в пунктирном кружке
-.hit-card__arrow {
-  position: absolute;
-  right: 24rem;
-  bottom: 24rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 72rem;
-  height: 72rem;
-  border: 1px dashed currentColor;
-  border-radius: 50%;
-  transition: background-color var(--hit-time) var(--hit-ease),
-    border-color var(--hit-time) var(--hit-ease);
-
-  svg {
-    width: 25rem;
-    height: 25rem;
+    object-fit: cover;
+    object-position: center top;
+    // на ховере рулон подрастает от нижней кромки
+    transform-origin: bottom center;
+    transition: transform var(--hit-time) var(--hit-ease);
   }
 }
 
 @include hover {
-  .hit-card:hover {
-    color: #fff;
-
-    &::before {
-      opacity: 1;
-    }
-
-    .hit-card__cat {
-      color: $color-muted-light;
-    }
-
-    .hit-card__arrow {
-      border-color: transparent;
-      background-color: $color-blue;
-    }
-
-    // у тёмной карточки стрелка заливается чёрным, а не синим
-    &.hit-card--dark .hit-card__arrow {
-      background-color: #000;
-    }
-
-    .hit-card__img.is--hover {
-      opacity: 1;
-    }
-
-    .hit-card__img.is--base {
-      opacity: 0;
-    }
-
-    .hit-card__media {
-      transform: scale(1.05);
-    }
+  .hit-card:hover .hit-card__media img {
+    transform: scale(1.04);
   }
 }
 
 // ---------------------------------------------------------------- мобильный
-// Две карточки 640 рядом не помещаются — ставим их друг под другом на всю
-// ширину. Фото уезжает в правый нижний угол и уменьшается: текст на узкой
-// карточке занимает больше строк, и прежнее большое фото его перекрывало.
+// Карточки встают друг под другом, разделитель переезжает наверх карточки.
 @include tablet {
   .products {
-    padding: 65rem 0 70rem;
+    padding: 64rem 0;
   }
 
   .products-row {
-    flex-direction: column;
-    margin-top: 39rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32rem;
   }
 
-  // Карточки идут вплотную: по макету вторая начинается ровно там, где
-  // кончается первая, и общая граница у них одна
-  .hit-card {
-    flex: none;
-    height: 560rem;
-    padding: 20rem;
+  .hit-card,
+  .hit-card:first-child {
+    padding: 20rem 0 0;
+  }
 
-    &:first-child {
-      border-radius: 12rem 12rem 0 0;
-    }
+  .hit-card + .hit-card {
+    margin-top: 32rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
 
-    &:last-child {
-      border-left: 1px solid rgba(0, 0, 0, 0.2);
-      border-top: none;
-      border-radius: 0 0 12rem 12rem;
+    &::before {
+      display: none;
     }
   }
 
-  .hit-card__cat {
-    font-size: 16rem;
-    line-height: 24rem;
-  }
-
-  .hit-card__title {
-    margin-top: 8rem;
-    font-size: 28rem;
-    line-height: 36rem;
-    letter-spacing: -0.84rem;
-  }
-
-  // размеры строк задаёт общий .arrow-list в _section.scss
-  .hit-card__list {
-    margin-top: 18rem;
-  }
-
-  // Фото по макету крупное, стоит на нижней кромке карточки и уходит под
-  // неё — обрезает её же overflow. Коробка задана ровно в пропорции файла
-  // (1160x1060), поэтому contain ничего не поля не добавляет, и положение
-  // рулона считается прямо от неё.
-  .hit-card__media {
-    left: -4rem;
-    right: auto;
-    top: auto;
-    bottom: 0;
-    width: 370rem;
-    height: 338rem;
+  .hit-card__media,
+  .hit-card:first-child .hit-card__media {
+    height: 320rem;
     margin-left: 0;
-  }
+    margin-top: 16rem;
 
-  .hit-card__badge {
-    right: 16rem;
-    top: 16rem;
-    width: 40rem;
-    height: 40rem;
-    font-size: 12rem;
-    line-height: 15rem;
-  }
-
-  // В мобильном макете стрелки в углу карточки нет: вся карточка и так
-  // ссылка, а на тач-экране наведения, ради которого она рисовалась, нет
-  .hit-card__arrow {
-    display: none;
+    img {
+      object-fit: contain;
+      object-position: center bottom;
+    }
   }
 }
-

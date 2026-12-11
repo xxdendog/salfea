@@ -134,7 +134,7 @@ const ORBIT = { ring: 6, arrows: 9, arrowRush: 2.5 };
 // появляется и уходит за time секунд.
 const LABELS = { edge: 0.93, time: 0.3 };
 
-const LABEL_FONT = '500 11px "GT America LCG", system-ui, sans-serif';
+const LABEL_FONT = '500 11px Inter, system-ui, sans-serif';
 
 // Подпись — только текст, без плашки. Для читаемости поверх точек суши под
 // белым текстом рисуется его же копия на пиксель ниже, цветом фона.

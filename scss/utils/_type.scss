@@ -1,0 +1,193 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Система стилей текста (макет «Main page», 11.12.2026). Шрифт один — Inter.
+//
+// Значения сняты с PDF макета: кегль и интерлиньяж — из текстового слоя,
+// начертание — сравнением толщины штриха с Inter 400/500/600, трекинг —
+// по ширине строк (Inter из Google Fonts чуть шире фигмовского, разница
+// вошла в трекинг, поэтому строки совпадают с макетом по длине).
+//
+// Правило: в блоках кегли руками не пишем, только через эти миксины.
+// Мобильный вариант каждого стиля живёт здесь же — блок переопределяет
+// его только там, где телефону нужно что-то своё.
+//
+//  стиль        кегль/строка  начертание  где
+//  h1           40/48         600         заголовок первого экрана
+//  h2           52/56         600         заголовок светлой секции
+//  h2-xl        60/64         600         заголовок тёмной секции
+//  h3           40/48         600         заголовок карточки
+//  num          52/56         500         крупная цифра показателя
+//  eyebrow      20/28         500         надзаголовок светлой секции
+//  eyebrow-xl   24/32         500         надзаголовок тёмной секции
+//  lead         18/26         500         описание рядом с заголовком, текст блока
+//  body         16/24         500         текст карточки
+//  small        16/20         500         подпись под цифрой, согласие в форме
+//  label        16/20         600         подпись над заголовком карточки, поля формы
+//  nav          18/24         500         меню в шапке
+//  contact      20/28         500         телефон и почта
+//  btn-l        20/24         600         большая кнопка (первый экран)
+//  btn-m        18/24         600         обычная кнопка (формы)
+//  tag          12/16         500         категория в карточке SKU
+//  tag-strong   13/16         600         артикул и название в карточке SKU
+
+@mixin h1 {
+  font-size: 40rem;
+  font-weight: 600;
+  line-height: 48rem;
+  letter-spacing: -0.02em;
+
+  @include tablet {
+    font-size: 35rem;
+    line-height: 44rem;
+  }
+}
+
+@mixin h2 {
+  font-size: 52rem;
+  font-weight: 600;
+  line-height: 56rem;
+  letter-spacing: -0.03em;
+
+  @include tablet {
+    font-size: 35rem;
+    line-height: 44rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+@mixin h2-xl {
+  font-size: 60rem;
+  font-weight: 600;
+  line-height: 64rem;
+  letter-spacing: -0.03em;
+
+  @include tablet {
+    font-size: 35rem;
+    line-height: 44rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+@mixin h3 {
+  font-size: 40rem;
+  font-weight: 600;
+  line-height: 48rem;
+  letter-spacing: -0.03em;
+
+  @include tablet {
+    font-size: 28rem;
+    line-height: 36rem;
+  }
+}
+
+@mixin num {
+  font-size: 52rem;
+  font-weight: 500;
+  line-height: 56rem;
+  letter-spacing: -0.015em;
+
+  @include tablet {
+    font-size: 40rem;
+    line-height: 48rem;
+  }
+}
+
+@mixin eyebrow {
+  font-size: 20rem;
+  font-weight: 500;
+  line-height: 28rem;
+  letter-spacing: -0.02em;
+
+  @include tablet {
+    font-size: 18rem;
+    line-height: 26rem;
+  }
+}
+
+@mixin eyebrow-xl {
+  font-size: 24rem;
+  font-weight: 500;
+  line-height: 32rem;
+  letter-spacing: 0;
+
+  @include tablet {
+    font-size: 18rem;
+    line-height: 26rem;
+  }
+}
+
+@mixin lead {
+  font-size: 18rem;
+  font-weight: 500;
+  line-height: 26rem;
+  letter-spacing: 0;
+
+  @include tablet {
+    font-size: 16rem;
+    line-height: 26rem;
+  }
+}
+
+@mixin body {
+  font-size: 16rem;
+  font-weight: 500;
+  line-height: 24rem;
+  letter-spacing: 0;
+}
+
+@mixin small {
+  font-size: 16rem;
+  font-weight: 500;
+  line-height: 20rem;
+  letter-spacing: 0;
+}
+
+@mixin label {
+  font-size: 16rem;
+  font-weight: 600;
+  line-height: 20rem;
+  letter-spacing: 0;
+}
+
+@mixin nav {
+  font-size: 18rem;
+  font-weight: 500;
+  line-height: 24rem;
+  letter-spacing: -0.015em;
+}
+
+@mixin contact {
+  font-size: 20rem;
+  font-weight: 500;
+  line-height: 28rem;
+  letter-spacing: -0.015em;
+}
+
+@mixin btn-l {
+  font-size: 20rem;
+  font-weight: 600;
+  line-height: 24rem;
+  letter-spacing: 0;
+}
+
+@mixin btn-m {
+  font-size: 18rem;
+  font-weight: 600;
+  line-height: 24rem;
+  letter-spacing: -0.015em;
+}
+
+@mixin tag {
+  font-size: 12rem;
+  font-weight: 500;
+  line-height: 16rem;
+  letter-spacing: 0;
+}
+
+@mixin tag-strong {
+  font-size: 13rem;
+  font-weight: 600;
+  line-height: 16rem;
+  letter-spacing: 0;
+}

@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 // Масштабирование: 1rem = 1px на макете 1440 (html { font-size: calc(100vw / 1440) }).
 // Значения из Figma пишем как есть, меняя px на rem: 48px в макете -> 48rem.
 // Исключение — волосяные линии (border 1px оставляем в px).
@@ -19,15 +21,29 @@ $color-muted-dark: rgba(0, 0, 0, 0.5);        // на светлом фоне
 $color-line-grey: #d8d8d8;
 $color-error: #f84131;
 
-// Шрифты
-$font-main: 'GT America LCG', Arial, sans-serif;
-$font-display: 'Benzin', Arial, sans-serif;  // только цифры в полосе первого экрана
+// Шрифт один — Inter из Google Fonts (подключён <link> в <head> каждой
+// страницы). Стили текста — миксины в utils/_type.scss.
+$font-main: 'Inter', Arial, sans-serif;
 
-// Сетка
-$container: 1280rem;      // контентная область макета
-$page-margin: 80rem;      // поля по бокам на 1440
+// Сетка макета 1440: 12 колонок, зазор 20, поля 56.
+// Колонка = (1440 - 2*56 - 11*20) / 12 = 92.33.
+$page-margin: 56rem;      // поля по бокам на 1440
+$gutter: 20rem;           // зазор между колонками
+$columns: 12;
+$container: 1328rem;      // контентная область: 1440 - 2*56
+$col: math.div(1328 - 11 * 20, 12); // ширина колонки без единиц: 92.33
 $page-margin-mobile: 20rem; // поля по бокам на мобильной канве 390
 
 // Брейкпоинты (мобилку пока не верстаем)
 $bp-tablet: 991px;
 $bp-mobile: 767px;
+
+// Ширина n колонок вместе с зазорами между ними: span(4) = 429.33rem
+@function span($n) {
+  @return ($n * $col + ($n - 1) * 20) * 1rem;
+}
+
+// Сдвиг на n колонок (колонка + зазор): у левого края колонки k отступ offset(k - 1)
+@function offset($n) {
+  @return $n * ($col + 20) * 1rem;
+}

@@ -1,5 +1,6 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
 // Полоса показателей: три колонки, разделённые волосяными линиями.
 // Один компонент на два блока главной — «рейтинг» (блок 5, светлый текст
@@ -26,9 +27,7 @@
 }
 
 .metric__label {
-  font-size: 15rem;
-  font-weight: 500;
-  line-height: 21rem;
+  @include type.label;
   color: $color-muted-light;
 }
 
@@ -37,10 +36,7 @@
 // с ней зазор от подписи выходит ровно как в макете.
 .metric__value {
   margin-top: 8rem;
-  font-size: 64rem;
-  font-weight: 500;
-  line-height: 70rem;
-  letter-spacing: -1.92rem;
+  @include type.num;
 
   // «м²»: без обнулённого интерлиньяжа надстрочный знак растягивает строку,
   // и первая колонка становится выше соседних
@@ -62,9 +58,40 @@
 
 .metric__desc {
   margin-top: 14rem;
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 24rem;
+  @include type.small;
+}
+
+// Вариант блока «рейтинг» (макет «Main page»): два показателя на 5 колонках,
+// линия сверху белая 50%, вертикальных разделителей нет. У показателей своя
+// сетка — колонки ровно пополам ширины полосы, не по колонкам страницы.
+.metrics.is--rating {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: span(5);
+  height: auto;
+  border-top-color: rgba(255, 255, 255, 0.5);
+
+  .metric {
+    padding: 26rem 0 0;
+  }
+
+  .metric + .metric {
+    border-left: none;
+  }
+
+  // 14 по макету минус маска одометра NumberFlow, которая сама добавляет
+  // над цифрами 0.15em
+  .metric__value {
+    margin-top: calc(14rem - 0.15em);
+    margin-bottom: -0.15em;
+  }
+
+  .metric__desc {
+    max-width: 260rem;
+    margin-top: 12rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
 }
 
 // Вариант для белого фона (блок «производство»). Отличий от тёмного три, и
@@ -111,11 +138,6 @@
     }
   }
 
-  .metric__label {
-    font-size: 16rem;
-    line-height: 22rem;
-  }
-
   // Отступ отрицательный не по ошибке: маска одометра NumberFlow добавляет
   // над цифрами около 16, и без компенсации цифра стоит на столько же ниже
   // макета, а за ней съезжает и подпись
@@ -123,13 +145,10 @@
     margin-top: -8rem;
     font-size: 48rem;
     line-height: 54rem;
-    letter-spacing: -1.44rem;
   }
 
   .metric__desc {
     margin-top: 14rem;
-    font-size: 16rem;
-    line-height: 25rem;
   }
 
   .metrics.is--light .metric + .metric {

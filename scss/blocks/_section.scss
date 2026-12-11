@@ -1,47 +1,64 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
-// Общая шапка секции нового макета: подпись 20/28 + заголовок 64/70
-// и необязательная колонка-примечание справа (24/30).
+// Общая шапка секции: слева надзаголовок + заголовок, справа необязательное
+// описание. Описание стоит на 9-й колонке и занимает 4 — так в макете у всех
+// блоков, кроме «60 видов» (там 948, см. _skus.scss).
+//
+// Заголовок бывает двух видов, и это задумано: в светлых секциях
+// надзаголовок 20 + заголовок 52, в тёмных — 24 + 60 (модификатор `is--xl`).
+// Вторая строка заголовка приглушена — это `.sec-title__muted`, она всегда
+// начинается с новой строки.
 .sec-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 40rem;
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  column-gap: $gutter;
+  align-items: start;
+}
+
+.sec-head__main {
+  grid-column: 1 / span 8;
 }
 
 .sec-label {
-  font-size: 20rem;
-  font-weight: 500;
-  line-height: 28rem;
-  color: rgba(0, 0, 0, 0.75);
+  @include type.eyebrow;
+  color: $color-muted-dark;
+
+  &.is--xl {
+    @include type.eyebrow-xl;
+    color: #fff;
+  }
 }
 
 .sec-title {
-  margin-top: 12rem;
-  font-size: 64rem;
-  font-weight: 500;
-  line-height: 70rem;
-  letter-spacing: -1.92rem;
+  margin-top: 8rem;
+  @include type.h2;
 
-  // В блоках «производство» и «доставка» интерлиньяж чуть больше
-  &.is--wide {
-    line-height: 72rem;
+  &.is--xl {
+    margin-top: 20rem;
+    @include type.h2-xl;
+  }
+}
+
+.sec-title__muted {
+  display: block;
+  color: $color-muted-dark;
+
+  .is--xl & {
+    color: $color-muted-light;
   }
 }
 
 .sec-note {
-  flex-shrink: 0;
-  width: 413rem;
-  margin-top: 12rem;
-  font-size: 24rem;
-  font-weight: 500;
-  line-height: 30rem;
+  grid-column: 9 / span 4;
+  @include type.lead;
+  color: $color-muted-dark;
 }
 
 // Тёмные секции
 .is--light {
-  .sec-label {
+  .sec-label:not(.is--xl) {
     color: rgba(255, 255, 255, 0.75);
   }
 }
@@ -73,36 +90,24 @@
 // больше тоже нельзя: длинные слова («производство») перестают влезать в 350.
 @include tablet {
   .sec-head {
+    display: flex;
     flex-direction: column;
     gap: 21rem;
-  }
-
-  .sec-label {
-    font-size: 18rem;
-    line-height: 26rem;
   }
 
   // Интерлиньяж по макетам 2 и 4 заметно свободнее десктопного (34/44
   // против 64/70): на узкой колонке строки заголовка иначе слипаются
   // Ширина строки уже контейнера: в макетах заголовок переносится раньше,
   // чем упёрся бы в поля (в блоке 2 «клиентов» уходит на третью строку)
-  .sec-title {
+  .sec-title,
+  .sec-title.is--xl {
     max-width: 350rem;
     margin-top: 10rem;
-    font-size: 35rem;
-    line-height: 44rem;
-    letter-spacing: -0.7rem;
-
-    &.is--wide {
-      line-height: 44rem;
-    }
   }
 
   .sec-note {
     width: auto;
     margin-top: 0;
-    font-size: 16rem;
-    line-height: 26rem;
   }
 
   // Строка списка перестаёт быть одной: текст переносится, поэтому высота

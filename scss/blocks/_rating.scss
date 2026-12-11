@@ -1,22 +1,20 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
-// Блок 5 «Salfea™ — высокий рейтинг» (финальный макет 5.svg, 1440x900,
-// сверен 02.10.2026): фон-фото с параллаксом, слева текст, внизу полоса
-// показателей — общий компонент `.metrics` (scss/blocks/_metrics.scss).
+// Блок 5 «Выбор сотен тысяч домохозяек!» (макет «Main page», 1440x900).
+// Фон — фото, сведённое из слоёв макета в одну картинку: снимок, тёмный
+// градиент слева под текст и вырезанная фигура поверх градиента. Поля 80.
+// Внизу слева — полоса из двух показателей шириной 5 колонок.
 .rating {
   position: relative;
   height: 900rem;
   overflow: hidden;
-  background: linear-gradient(173deg, #162f8d 0%, #0032c8 50%, #7993e3 100%);
+  background-color: #000;
   color: #fff;
 }
 
-// Фото едет параллаксом ±5% по вертикали, поэтому запас нужен только сверху
-// и снизу: при ходе ±5% высоты картинка перекрывает секцию, если она не ниже
-// 111% (900 / 0.9). Берём 112% и приподнимаем на половину запаса.
-// По горизонтали запаса нет и не нужно — вбок ничего не едет, а кадрирование
-// под пропорции секции делает сам object-fit: cover.
+// Картинка выше секции на 96 (по 48 сверху и снизу) — запас под параллакс ±4%
 .rating-bg {
   position: absolute;
   inset: 0;
@@ -24,11 +22,11 @@
 
   img {
     position: absolute;
-    top: -6%;
+    top: -5.33%;
     left: 0;
     width: 100%;
     max-width: none; // перебиваем reset: иначе фото обрежется по ширине секции
-    height: 112%;
+    height: 110.67%;
     object-fit: cover;
   }
 }
@@ -39,38 +37,18 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  width: 1440rem;
-  margin-inline: auto;
-  padding: 80rem 80rem 80rem;
+  padding-block: 80rem;
 }
 
-.rating-caption {
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 22rem;
-  color: $color-muted-light;
-}
-
-// Обёртка текста нужна только мобильному — там она занимает первый экран
-// целиком. На десктопе растворяем её: дети остаются прямыми элементами сетки
-// .rating-inner, и раскладка не меняется ни на пиксель.
+// Обёртка текста нужна только мобильному. На десктопе растворяем её.
 .rating-head {
   display: contents;
 }
 
-// Заголовок — общий `.sec-title`; в этом блоке он уже 8 от подписи
-// (подпись здесь мельче, чем обычная `.sec-label`) и не тянется во всю ширину
-.rating .sec-title {
-  max-width: 703rem;
-  margin-top: 8rem;
-}
-
 .rating-desc {
-  width: 421rem;
-  margin-top: 32rem;
-  font-size: 24rem;
-  font-weight: 500;
-  line-height: 30rem;
+  max-width: 296rem;
+  margin-top: 28rem;
+  @include type.lead;
 }
 
 // Полоса показателей прижата к низу секции
@@ -80,7 +58,7 @@
 
 // ---------------------------------------------------------------- мобильный
 // Макет 5.svg (402x1016): сверху градиент с текстом и полосой из двух
-// показателей, снизу фото на 446, и поверх него — третий показатель.
+// показателей, снизу фото на 446.
 // На десктопе фото лежит на всей секции, здесь только на нижней части.
 @include tablet {
   // Градиент здесь фирменный, от чёрного (на десктопе он начинается с синего),
@@ -94,8 +72,6 @@
     background-color: #000;
   }
 
-  // Фото занимает нижнюю часть секции; запас 112% по высоте оставлен
-  // под тот же вертикальный параллакс, что и на десктопе
   // Фото занимает нижнюю часть секции. Снимок чуть выше своей коробки —
   // это запас под вертикальный параллакс (как в макете, где картинка
   // специально больше контейнера). Запас обязательно обрезаем по коробке,
@@ -114,35 +90,23 @@
     }
   }
 
+  // Снизу место ровно под фото (446): текст и полоса стоят над ним
   .rating-inner {
-    width: 100%;
-    padding: 66rem $page-margin-mobile 25rem;
-  }
-
-  .rating-caption {
-    font-size: 18rem;
-    line-height: 23rem;
+    padding: 66rem $page-margin-mobile 446rem;
   }
 
   .rating .sec-title {
     max-width: none;
-    margin-top: 10rem;
   }
 
   .rating-desc {
-    width: auto;
+    max-width: none;
     margin-top: 23rem;
-    font-size: 16rem;
-    line-height: 26rem;
   }
 
-  // Полоса: два показателя рядом, третий уходит на следующую строку —
-  // под полосу, на фото. Поэтому flex с переносом, а не колонка.
+  // Полоса: два показателя рядом
   .rating-inner > .metrics {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0;
-    height: auto;
+    width: auto;
     margin-top: 48rem;
   }
 
@@ -160,38 +124,18 @@
     padding-left: 20rem;
   }
 
-  // Третий показатель стоит отдельно, поверх фото: ни линии сверху,
-  // ни разделителя слева у него нет
-  .rating .metric:nth-child(3) {
-    flex: 0 0 100%;
-    margin-top: 303rem;
-    padding: 0;
-    border-top: none;
-    border-left: none;
-
-    .metric__desc {
-      max-width: 170rem;
-    }
-  }
-
-  .rating .metric__label {
-    font-size: 14rem;
-    line-height: 20rem;
-  }
-
   .rating .metric__value {
     margin-top: 8rem;
     font-size: 28rem;
     line-height: 34rem;
-    letter-spacing: -0.84rem;
   }
 
   // Подпись под цифрой заметно мельче остального текста и переносится
   // раньше, чем упёрлась бы в колонку — по макету строка короткая
   .rating .metric__desc {
-    max-width: 140rem;
+    max-width: 150rem;
     margin-top: 5rem;
-    font-size: 11rem;
-    line-height: 19rem;
+    font-size: 14rem;
+    line-height: 20rem;
   }
 }

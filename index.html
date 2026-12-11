@@ -9,8 +9,9 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Salfea — многоразовые салфетки в рулоне оптом от производителя</title>
   <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/GTAmericaLCG-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Benzin-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -39,10 +40,10 @@
               <img src="assets/images/logo.svg" alt="Salfea">
             </a>
             <nav class="header-nav">
-              <a href="#" data-underline-link>Главная</a>
               <button class="nav-link" type="button" data-dropdown-toggle="closed">
                 <span class="nav-link__label" data-underline-link>Продукты</span>
               </button>
+              <a href="#" data-underline-link>Торговая марка</a>
               <a href="#production" data-underline-link>Производство</a>
               <a href="#logistics" data-underline-link>Доставка</a>
               <a href="#faq" data-underline-link>FAQ</a>
@@ -98,6 +99,7 @@
         <nav class="mob-menu__nav">
           <a href="index.html" data-mob-link>Главная</a>
           <a href="product.html" data-mob-link>Продукты</a>
+          <a href="#" data-mob-link>Торговая марка</a>
           <a href="index.html#production" data-mob-link>Производство</a>
           <a href="index.html#logistics" data-mob-link>Доставка</a>
           <a href="index.html#faq" data-mob-link>FAQ</a>
@@ -125,9 +127,9 @@
 
 
   <!-- 1. Первый экран -->
-  <section class="hero" data-parallax="trigger" data-parallax-start="-6" data-parallax-end="6">
+  <section class="hero" data-parallax="trigger" data-parallax-start="0" data-parallax-end="-10">
     <div class="hero-bg">
-      <img src="assets/images/hero-bg.webp" alt="" fetchpriority="high" data-parallax="target">
+      <img src="assets/images/hero-cloth.webp" alt="" fetchpriority="high" data-parallax="target">
     </div>
 
     <div class="hero-screen">
@@ -239,26 +241,7 @@
               <span class="btn-calc__bubble is--duplicate"><svg><use href="#i-call"></use></svg></span>
             </a>
         </div>
-        <p class="hero-desc">Собственная производственная площадка «Корвет Групп». Производим салфетки из&nbsp;микрофибры и&nbsp;безворсовые салфетки на&nbsp;основе целлюлозы. Для&nbsp;торговых сетей, дистрибьюторов, клининга, гостиниц и&nbsp;ресторанов</p>
-      </div>
-    </div>
-
-    <div class="hero-stats">
-      <div class="container">
-        <div class="hero-stats__grid">
-          <div class="hero-stats__item">
-            <p class="hero-stats__value">25M+</p>
-            <p class="hero-stats__text">Изделий в&nbsp;год&nbsp;— производственная мощность предприятия</p>
-          </div>
-          <div class="hero-stats__item">
-            <p class="hero-stats__value">СТМ</p>
-            <p class="hero-stats__text">Выпускаем салфетки под&nbsp;вашей торговой маркой</p>
-          </div>
-          <div class="hero-stats__item">
-            <p class="hero-stats__value">ЕАС/МИР</p>
-            <p class="hero-stats__text">Организуем поставку от&nbsp;производства до&nbsp;вашего склада</p>
-          </div>
-        </div>
+        <p class="hero-desc">Собственный завод в&nbsp;Киргизии на&nbsp;передовом оборудовании: гарантируем премиальное качество Salfea® напрямую от&nbsp;производителя без&nbsp;наценок.</p>
       </div>
     </div>
   </section>
@@ -267,51 +250,37 @@
   <section class="products" id="products">
     <div class="container">
       <div class="sec-head">
-        <div>
+        <div class="sec-head__main">
           <p class="sec-label">Подтверждённый спрос на&nbsp;маркетплейсе</p>
-          <h2 class="sec-title">Два хита продаж для&nbsp;оптовых клиентов</h2>
+          <h2 class="sec-title">Три хита продаж <span class="sec-title__muted">для&nbsp;оптовых клиентов</span></h2>
         </div>
-        <p class="sec-note">Мы протестировали ассортимент на&nbsp;Wildberries и&nbsp;выбрали две самые востребованные позиции.</p>
+        <p class="sec-note">Мы протестировали ассортимент на&nbsp;Wildberries и&nbsp;выбрали три самые востребованные позиции.</p>
       </div>
-
       <div class="products-row">
-        <a href="product.html" class="hit-card hit-card--dark" data-parallax="trigger" data-parallax-disable="tablet" data-parallax-start="-6" data-parallax-end="6">
-          <p class="hit-card__cat">Из&nbsp;микрофибры</p>
-          <h3 class="hit-card__title">Салфетки из&nbsp;микрофибры в&nbsp;рулоне</h3>
-          <ul class="hit-card__list arrow-list">
-            <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Поставки от&nbsp;1&nbsp;фуры</li>
-            <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Производство под&nbsp;СТМ</li>
-            <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Возможно тиснение на&nbsp;полотне</li>
-          </ul>
+        <a href="product.html" class="hit-card">
+          <p class="hit-card__cat">В&nbsp;рулоне</p>
+          <h3 class="hit-card__title">Микрофибра</h3>
+          <p class="hit-card__desc">Поставки от&nbsp;1&nbsp;фуры, возможно тиснение на&nbsp;полотне</p>
           <div class="hit-card__media">
-            <div class="hit-card__slide" data-parallax="target">
-              <img class="hit-card__img" src="assets/images/hit-micro.webp" alt="Салфетки из микрофибры в рулоне" loading="lazy">
-            </div>
+            <img src="assets/images/hit-card-micro.webp" alt="Салфетки из микрофибры в рулоне" loading="lazy">
           </div>
-          <span class="hit-card__badge">Хит</span>
-          <span class="hit-card__arrow" aria-hidden="true">
-            <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </span>
         </a>
-
-        <a href="product.html" class="hit-card hit-card--blue" data-parallax="trigger" data-parallax-disable="tablet" data-parallax-start="-6" data-parallax-end="6">
-          <p class="hit-card__cat">Из&nbsp;целлюлозы</p>
-          <h3 class="hit-card__title">Многоразовые безворсовые салфетки</h3>
-          <ul class="hit-card__list arrow-list">
-            <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Поставки от&nbsp;1&nbsp;фуры</li>
-            <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Производство под&nbsp;СТМ</li>
-            <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Возможна печать на&nbsp;полотне</li>
-          </ul>
+        <a href="product.html" class="hit-card">
+          <p class="hit-card__cat">В&nbsp;рулоне</p>
+          <h3 class="hit-card__title">Целлюлоза</h3>
+          <p class="hit-card__desc">Поставки от&nbsp;1&nbsp;фуры, возможно тиснение на&nbsp;полотне</p>
           <div class="hit-card__media">
-            <div class="hit-card__slide" data-parallax="target">
-              <img class="hit-card__img is--base" src="assets/images/hit-cellu.webp" alt="Многоразовые безворсовые салфетки в рулоне" loading="lazy">
-              <img class="hit-card__img is--hover" src="assets/images/hit-cellu-hover.webp" alt="" aria-hidden="true" loading="lazy">
-            </div>
+            <img src="assets/images/hit-card-cellu.webp" alt="Многоразовые безворсовые салфетки из целлюлозы в рулоне" loading="lazy">
           </div>
-          <span class="hit-card__badge">Хит</span>
-          <span class="hit-card__arrow" aria-hidden="true">
-            <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </span>
+        </a>
+        <!-- TODO: страницы влажных салфеток пока нет -->
+        <a href="#" class="hit-card">
+          <p class="hit-card__cat">В&nbsp;упаковке</p>
+          <h3 class="hit-card__title">Влажные</h3>
+          <p class="hit-card__desc">Поставки от&nbsp;1&nbsp;фуры, возможно тиснение на&nbsp;полотне</p>
+          <div class="hit-card__media">
+            <img src="assets/images/hit-card-wet.webp" alt="Влажные салфетки в упаковке" loading="lazy">
+          </div>
         </a>
       </div>
     </div>
@@ -323,11 +292,18 @@
       <img src="assets/images/contact-pattern.svg" alt="" data-parallax="target" loading="lazy">
     </div>
 
-    <div class="contact-inner">
+    <div class="contact-inner container">
       <div class="contact-info">
-        <p class="sec-label">Связаться с&nbsp;компанией</p>
-        <h2 class="sec-title">Обсудим вашу оптовую закупку</h2>
-        <p class="contact-desc">Оставьте номер&nbsp;— мы&nbsp;подготовим предложение по&nbsp;стоимости и&nbsp;срокам поставки.</p>
+        <div>
+          <p class="sec-label is--xl">Связаться с&nbsp;компанией</p>
+          <h2 class="sec-title is--xl">Обсудим вашу <span class="sec-title__muted">оптовую закупку</span></h2>
+          <p class="contact-desc">Оставьте номер&nbsp;— мы&nbsp;подготовим предложение по&nbsp;стоимости и&nbsp;срокам поставки.</p>
+        </div>
+        <div class="contact-links">
+          <p class="contact-links__label">Контакты:</p>
+          <a href="tel:+375447703000" data-underline-link>+375 (44) 770-30-00</a>
+          <a href="mailto:groupcorvette@gmail.com" data-underline-link>groupcorvette@gmail.com</a>
+        </div>
       </div>
 
       <div class="contact-panel">
@@ -384,9 +360,12 @@
   <!-- 4. Лента SKU -->
   <section class="skus">
     <div class="container">
-      <div class="skus-head">
-        <p class="skus-label">Розничные продажи</p>
-        <h2 class="sec-title">Более 60&nbsp;видов SKU представлено в&nbsp;продаже</h2>
+      <div class="sec-head">
+        <div class="sec-head__main">
+          <p class="sec-label">Широкий выбор продукции</p>
+          <h2 class="sec-title">Более 60&nbsp;видов товаров представлено <span class="sec-title__muted">в&nbsp;розничной продаже</span></h2>
+        </div>
+        <p class="sec-note">Ассортимент Salfea охватывает и&nbsp;небольшие ежедневные задачи, и&nbsp;уборку больших площадей.</p>
       </div>
     </div>
 
@@ -456,33 +435,26 @@
   </section>
 
   <!-- 5. Рейтинг на Wildberries -->
-  <section class="rating" data-parallax="trigger" data-parallax-start="-6" data-parallax-end="6">
+  <section class="rating" data-parallax="trigger" data-parallax-start="-4" data-parallax-end="4">
     <div class="rating-bg">
-      <img src="assets/images/rating-bg.webp" alt="" data-parallax="target" loading="lazy">
+      <img src="assets/images/rating-photo.webp" alt="" data-parallax="target" loading="lazy">
     </div>
-    <div class="rating-inner">
+    <div class="rating-inner container">
       <div class="rating-head">
-<p class="rating-caption">Wildberries</p>
-      <h2 class="sec-title">Salfea™&nbsp;— высокий рейтинг и&nbsp;сотни тысяч оценок</h2>
-      <p class="rating-desc">Высокий рейтинг и&nbsp;сотни тысяч оценок подтверждают устойчивый спрос и&nbsp;доверие покупателей.</p>
+        <p class="sec-label is--xl">Миллионы чистых домов!</p>
+        <h2 class="sec-title is--xl">Выбор сотен тысяч <span class="sec-title__muted">домохозяек!</span></h2>
+        <p class="rating-desc">Высокий рейтинг и&nbsp;сотни тысяч оценок подтверждают устойчивый спрос и&nbsp;доверие покупателей.</p>
       </div>
-
-
-      <div class="metrics">
+      <div class="metrics is--rating">
         <div class="metric">
-          <p class="metric__label">Рейтинг</p>
-          <p class="metric__value"><number-flow data-count="4.9" data-digits="1" data-from="1" aria-label="4.9"></number-flow></p>
-          <p class="metric__desc">Средняя оценка товаров на&nbsp;маркетплейсе Wildberries</p>
+          <p class="metric__label">Средняя оценка</p>
+          <p class="metric__value"><number-flow data-count="4.9" data-digits="1" data-from="1" aria-label="4.9"></number-flow>+</p>
+          <p class="metric__desc">Средняя оценка наших товаров на&nbsp;Wildberries</p>
         </div>
         <div class="metric">
           <p class="metric__label">Процент выкупа</p>
-          <p class="metric__value"><number-flow data-count="94" data-from="79" aria-label="94"></number-flow>%</p>
-          <p class="metric__desc">Высокий процент выкупа подтверждает стабильный спрос</p>
-        </div>
-        <div class="metric">
-          <p class="metric__label">Позиция</p>
-          <p class="metric__value">#<number-flow data-count="1" data-from="9" aria-label="1"></number-flow></p>
-          <p class="metric__desc">Крупнейший продавец на&nbsp;Wildberries из&nbsp;Кыргызстана</p>
+          <p class="metric__value"><number-flow data-count="97" data-from="79" aria-label="97"></number-flow>%</p>
+          <p class="metric__desc">Высокий процент выкупа говорит о&nbsp;качестве</p>
         </div>
       </div>
     </div>

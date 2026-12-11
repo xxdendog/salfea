@@ -7,9 +7,7 @@
 [data-underline-link] {
   position: relative;
   text-decoration: none;
-  font-size: 20rem;
-  line-height: 28rem;
-  color: inherit; // на светлых страницах (блог) шапка тёмная
+  color: inherit; // кегль — от родителя: ссылка живёт в меню, футере, тексте // на светлых страницах (блог) шапка тёмная
 }
 
 [data-underline-link]::before,
