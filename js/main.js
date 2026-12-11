@@ -23,8 +23,7 @@
  *   Страница продукта     initProductGallery (галерея товара),
  *                         initSwatches (выбор цвета рулона)
  *   Блог                  initBlogMore («Загрузить ещё»),
- *                         initPostToc (оглавление статьи),
- *                         initPostShare (ссылки «поделиться»)
+ *                         initPostToc (оглавление статьи)
  *   Запуск                внизу файла
  *
  * Хелперы без префикса init (initCounters, initMarqueeDrag,
@@ -1223,43 +1222,6 @@ function initPostToc() {
 }
 
 
-// «Поделиться»: ссылки собираем из адреса страницы, поэтому домен нигде
-// не прописан руками и статью можно переносить между окружениями.
-function initPostShare() {
-  const box = document.querySelector('[data-post-share]');
-  if (!box) return;
-
-  const url = window.location.href.split('#')[0];
-  const heading = document.querySelector('.post-title');
-  // в заголовке стоят неразрывные пробелы — в тексте ссылки они не нужны
-  const title = (heading ? heading.textContent : document.title).replace(/ /g, ' ').trim();
-  const pair = encodeURIComponent(title + ' ' + url);
-
-  const links = {
-    telegram: 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title),
-    whatsapp: 'https://wa.me/?text=' + pair,
-    viber: 'viber://forward?text=' + pair
-  };
-
-  box.querySelectorAll('[data-share]').forEach((link) => {
-    const href = links[link.dataset.share];
-    if (href) link.href = href;
-  });
-
-  const copy = box.querySelector('[data-share-copy]');
-  if (!copy || !navigator.clipboard) return;
-  const label = copy.querySelector('span');
-  const text = label.textContent;
-
-  copy.addEventListener('click', () => {
-    navigator.clipboard.writeText(url).then(() => {
-      label.textContent = 'Ссылка скопирована';
-      setTimeout(() => (label.textContent = text), 2000);
-    }).catch(() => {});
-  });
-}
-
-
 // Блок «Доставка»: глобус — osmo Accelerating Globe on Scroll (механика
 // сниппета 1:1: восемь половинок кругов меняют ширину по кругу, и каркас
 // читается как вращающийся шар). Вокруг — орбита из макета: пунктир и
@@ -1356,7 +1318,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSwatches();
   initBlogMore();
   initPostToc();
-  initPostShare();
 
   // Пересчёт после того, как всё создано (и ещё раз после загрузки картинок)
   ScrollTrigger.sort();

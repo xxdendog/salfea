@@ -1,512 +1,235 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
-// Страница статьи (светлая, шапка в варианте .header--dark).
+// Страница статьи (макет «One page», 1440x4055, 11.12.2026). Светлая, шапка
+// в варианте .header--dark. По центру дата и заголовок, обложка во всю сетку
+// 1328x480, ниже слева липкое оглавление, справа колонка текста 759 с 405
+// (как в макете). Внизу «Последние новости» — карточки блога (_blog.scss).
 //
-// Раскладка из макета заказчика: узкая липкая колонка слева (оглавление и
-// «Поделиться»), текст — отдельной колонкой правее, обложка шире текста и
-// выходит за его правый край. Текстовая колонка 700 при кегле 20 даёт около
-// 70 знаков в строке — это верхняя граница комфортного чтения; шире делать
-// нельзя, поэтому свободное место ушло вправо, а не в ширину абзаца.
-//
-// Блок подписки из макета убран: рассылки нет, форма собирала бы адреса
-// в никуда. Его место заняло оглавление — для длинной статьи оно полезнее
-// (якоря попадают в выдачу и читатель видит, где находится).
-.post {
-  padding-top: 124rem;
-  padding-bottom: 120rem;
+// Стили тела статьи навешаны на теги, а не на классы: это единственное место,
+// где разметку пишут текстом.
+
+.post-page {
+  padding: 162rem 0 64rem;
   background-color: #fff;
   color: #000;
 }
 
-.post-layout {
-  display: grid;
-  grid-template-columns: 230rem 700rem;
-  column-gap: 96rem;
-  align-items: start;
-  margin-top: 48rem;
+// ---------------------------------------------------------------- шапка
+.post-head {
+  text-align: center;
 }
 
-// ----------------------------------------------------------- левая колонка
-.post-aside {
-  position: sticky;
-  top: 124rem;
-  // колонка короче текста, поэтому прилипает к своему же верху
-}
-
-.post-aside__title {
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
-  color: $color-muted-dark;
-}
-
-.post-toc {
-  margin-top: 20rem;
-  list-style: none;
-
-  li + li {
-    margin-top: 12rem;
-  }
-
-  a {
-    display: block;
-    padding-left: 14rem;
-    border-left: 1px solid $color-line-grey;
-    font-size: 16rem;
-    font-weight: 500;
-    line-height: 22rem;
-    color: $color-muted-dark;
-    transition: color 0.25s ease, border-color 0.25s ease;
-  }
-
-  // Активный пункт ведёт синей линией — видно, какой раздел читают сейчас
-  a.is--on {
-    border-color: $color-blue;
-    color: $color-blue;
-  }
-
-  @include hover {
-    a:hover {
-      color: #000;
-    }
-  }
-}
-
-.post-share {
-  margin-top: 56rem;
-}
-
-.post-share__list {
-  display: flex;
-  flex-direction: column;
-  gap: 14rem;
-  margin-top: 20rem;
-}
-
-.post-share__list a,
-.post-share__copy {
-  display: flex;
-  align-items: center;
-  gap: 10rem;
-  border: 0;
-  padding: 0;
-  background: none;
-  color: #000;
-  font-family: inherit;
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-
-  img,
-  svg {
-    width: 20rem;
-    height: 20rem;
-  }
-
-  // Иконки мессенджеров нарисованы белым под тёмный футер — на светлой
-  // странице перекрашиваем инверсией, как и логотип в .header--dark
-  img {
-    filter: invert(1);
-  }
-
-  @include hover {
-    &:hover {
-      opacity: 0.6;
-    }
-  }
-}
-
-// --------------------------------------------------------------- заголовок
 .post-meta {
-  display: flex;
-  align-items: center;
-  gap: 12rem;
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
-  color: $color-muted-dark;
-}
-
-.post-meta__cat {
-  padding: 6rem 14rem;
-  border-radius: 100rem;
-  background-color: #eef1fb;
-  color: $color-blue;
-  font-size: 14rem;
+  @include type.small;
 }
 
 .post-title {
-  margin-top: 24rem;
-  font-size: 48rem;
-  font-weight: 500;
-  line-height: 56rem;
-  letter-spacing: -1.44rem;
+  max-width: 900rem;
+  margin: 10rem auto 0;
+  @include type.h2;
 }
 
-// Обложка шире текстовой колонки и выходит за её правый край — приём из макета
 .post-cover {
-  width: 860rem;
-  max-width: none;
   height: 480rem;
-  margin-top: 44rem;
-  border-radius: 6rem;
+  margin-top: 48rem;
   overflow: hidden;
+  background-color: #f6f7f8;
 
   img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 }
 
-// ------------------------------------------------------------- тело статьи
-// Стили навешаны на теги, а не на классы: тело статьи — единственное место
-// на сайте, где разметку пишут текстом, и помнить набор классов там неудобно.
+// ---------------------------------------------------- оглавление и текст
+.post-layout {
+  position: relative;
+  margin-top: 64rem;
+}
+
+// Оглавление: колонки 1–3, липкое под шапкой. Активный пункт — чёрный.
+.post-aside {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: span(3);
+}
+
+.post-toc {
+  position: sticky;
+  top: 140rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  a {
+    @include type.small;
+    line-height: 28rem;
+    color: $color-muted-dark;
+    transition: color 0.2s ease;
+
+    &.is--on {
+      font-weight: 600;
+      color: #000;
+    }
+
+    @include hover {
+      &:hover {
+        color: #000;
+      }
+    }
+  }
+}
+
 .post-body {
-  margin-top: 48rem;
-  font-size: 20rem;
-  font-weight: 400;
-  line-height: 32rem;
-  color: rgba(0, 0, 0, 0.75);
+  width: 759rem;
+  margin-left: 349rem; // 405 от края экрана, как в макете
 
-  p {
+  // Строка текста короче колонки (732 из 759): так переносы совпадают
+  // с макетом, а фото и обложка идут на всю колонку
+  > p,
+  > ul {
+    max-width: 732rem;
+  }
+
+  > p {
+    @include type.lead;
+    line-height: 28rem;
+    color: $color-muted-dark;
+  }
+
+  > * + p,
+  > * + ul {
     margin-top: 24rem;
   }
 
-  // Лид — первый абзац крупнее и чёрным: он же идёт в description и анонс
-  .post-lead {
-    margin-top: 0;
-    font-size: 22rem;
-    font-weight: 500;
-    line-height: 32rem;
+  > .post-lead {
+    @include type.h6;
+    letter-spacing: 0;
     color: #000;
   }
 
-  h2 {
-    margin-top: 64rem;
-    font-size: 32rem;
-    font-weight: 500;
+  > h2 {
+    margin-top: 38rem;
+    font-size: 34rem;
+    font-weight: 600;
     line-height: 40rem;
-    letter-spacing: -0.64rem;
-    color: #000;
-    // якорь не должен уезжать под шапку при переходе из оглавления
-    scroll-margin-top: 120rem;
+    letter-spacing: -0.02em;
+
+    + p {
+      margin-top: 24rem;
+    }
   }
 
-  h3 {
-    margin-top: 44rem;
-    font-size: 24rem;
-    font-weight: 500;
-    line-height: 32rem;
-    letter-spacing: -0.48rem;
-    color: #000;
-  }
-
-  ul,
-  ol {
-    margin-top: 24rem;
-    padding-left: 0;
+  > ul {
+    margin-top: 26rem;
     list-style: none;
-    counter-reset: post-ol;
   }
 
   li {
     position: relative;
-    padding-left: 32rem;
-  }
+    padding-left: 17rem;
+    @include type.lead;
+    line-height: 28rem;
 
-  li + li {
-    margin-top: 12rem;
-  }
+    & + li {
+      margin-top: 10rem;
+    }
 
-  ul li::before {
-    content: '';
-    position: absolute;
-    left: 8rem;
-    top: 13rem;
-    width: 6rem;
-    height: 6rem;
-    border-radius: 50%;
-    background-color: $color-blue;
-  }
-
-  ol li::before {
-    counter-increment: post-ol;
-    content: counter(post-ol) '.';
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: $color-blue;
-  }
-
-  a {
-    color: $color-blue;
-    text-decoration: underline;
-    text-underline-offset: 3rem;
-    transition: opacity 0.2s ease;
-
-    @include hover {
-      &:hover {
-        opacity: 0.6;
-      }
+    &::before {
+      content: '•';
+      position: absolute;
+      left: 6rem;
+      top: 0;
     }
   }
 
-  strong {
-    font-weight: 500;
-    color: #000;
-  }
+  > figure {
+    margin-top: 64rem;
 
-  blockquote {
-    margin-top: 44rem;
-    padding-left: 32rem;
-    border-left: 2px solid $color-blue;
-    font-size: 24rem;
-    font-weight: 500;
-    line-height: 34rem;
-    color: #000;
-  }
+    img {
+      display: block;
+      width: 100%;
+      height: 496rem;
+      object-fit: cover;
+    }
 
-  figure {
-    margin-top: 44rem;
-  }
-
-  figure img {
-    width: 100%;
-    border-radius: 6rem;
-  }
-
-  figcaption {
-    margin-top: 14rem;
-    font-size: 16rem;
-    line-height: 22rem;
-    color: $color-muted-dark;
-  }
-
-  table {
-    width: 100%;
-    margin-top: 32rem;
-    border-collapse: collapse;
-    font-size: 18rem;
-    line-height: 26rem;
-  }
-
-  th,
-  td {
-    padding: 16rem 0;
-    border-bottom: 1px solid $color-line-grey;
-    text-align: left;
-    vertical-align: top;
-  }
-
-  th {
-    font-weight: 500;
-    color: #000;
-  }
-
-  td:last-child,
-  th:last-child {
-    text-align: right;
+    + h2 {
+      margin-top: 64rem;
+    }
   }
 }
 
-// Врезка «важно»: короткий вывод, который читатель заберёт, даже пролистав
-.post-note {
-  margin-top: 44rem;
-  padding: 32rem 36rem;
-  border-radius: 6rem;
-  background-color: #f2f4fb;
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 28rem;
-  color: #000;
-
-  p {
-    margin-top: 0;
-  }
-
-  p + p {
-    margin-top: 16rem;
-  }
+// ---------------------------------------------------------- последние новости
+.post-news {
+  margin-top: 60rem;
 }
 
-// ------------------------------------------------------------ конец статьи
-.post-cta {
-  margin-top: 72rem;
-  padding: 48rem;
-  border-radius: 6rem;
-  background-color: $color-blue;
-  color: #fff;
-}
-
-.post-cta__title {
-  font-size: 32rem;
-  font-weight: 500;
+.post-news__title {
+  text-align: center;
+  font-size: 34rem;
+  font-weight: 600;
   line-height: 40rem;
-  letter-spacing: -0.64rem;
+  letter-spacing: -0.02em;
 }
 
-.post-cta__note {
-  margin-top: 14rem;
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 28rem;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.post-cta__btn {
-  margin-top: 32rem;
-}
-
-// «Читайте также» — на всю ширину контейнера, уже вне колоночной раскладки
-.post-next {
-  padding-bottom: 120rem;
-  background-color: #fff;
-  color: #000;
-}
-
-.post-next__title {
-  padding-top: 96rem;
-  border-top: 1px solid $color-line-grey;
-  font-size: 40rem;
-  font-weight: 500;
-  line-height: 48rem;
-  letter-spacing: -1.2rem;
+.post-news .blog-grid {
+  margin-top: 24rem;
 }
 
 // ---------------------------------------------------------------- мобильный
-// Две колонки схлопываются в одну. Липкая колонка слева (оглавление и
-// «поделиться») переезжает ПОД статью и перестаёт быть липкой: на телефоне
-// ей негде стоять сбоку, а висеть сверху она мешала бы чтению. Оглавление
-// при этом оставляем — после длинного текста по нему удобно вернуться к нужному
-// разделу, и ссылки те же, что в десктопной колонке.
 @include tablet {
-  .post {
-    padding-top: 92rem;
-  }
-
-  .post-layout {
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin-top: 28rem;
-  }
-
-  .post-main {
-    order: 1;
-    min-width: 0;
-  }
-
-  .post-aside {
-    order: 2;
-    position: static;
-    top: auto;
-    margin-top: 56rem;
-    padding-top: 32rem;
-    border-top: 1px solid $color-line-grey;
-  }
-
-  .post-share {
-    margin-top: 36rem;
-  }
-
-  .post-meta {
-    font-size: 14rem;
+  .post-page {
+    padding: 104rem 0 48rem;
   }
 
   .post-title {
-    margin-top: 16rem;
-    font-size: 32rem;
-    line-height: 38rem;
-    letter-spacing: -0.96rem;
+    max-width: none;
   }
 
   .post-cover {
-    width: 100%;
+    height: 240rem;
     margin-top: 28rem;
+    margin-inline: -$page-margin-mobile;
+  }
+
+  .post-layout {
+    margin-top: 32rem;
+  }
+
+  // Оглавление уходит над текстом и перестаёт быть липким
+  .post-aside {
+    position: static;
+    width: auto;
+    margin-bottom: 28rem;
+  }
+
+  .post-toc {
+    position: static;
   }
 
   .post-body {
-    margin-top: 32rem;
-    font-size: 17rem;
-    line-height: 26rem;
+    width: auto;
+    margin-left: 0;
 
-    p {
-      margin-top: 18rem;
+    > figure img {
+      height: auto;
     }
 
-    h2 {
-      margin-top: 44rem;
-      font-size: 24rem;
-      line-height: 30rem;
-      scroll-margin-top: 90rem;
-    }
-
-    h3 {
-      margin-top: 28rem;
-      font-size: 19rem;
-      line-height: 26rem;
-    }
-
-    ul,
-    ol {
-      margin-top: 18rem;
-    }
-
-    blockquote {
-      margin-top: 28rem;
-      padding-left: 20rem;
-      font-size: 19rem;
-      line-height: 28rem;
-    }
-
-    figure {
-      margin-top: 28rem;
-    }
-
-    figcaption {
-      font-size: 14rem;
-    }
-
-    table {
-      margin-top: 24rem;
-      font-size: 15rem;
+    > h2,
+    .post-news__title {
+      font-size: 26rem;
+      line-height: 32rem;
     }
   }
 
-  .post-note {
-    margin-top: 28rem;
-    padding: 20rem;
-    font-size: 16rem;
-    line-height: 24rem;
-  }
-
-  .post-cta {
-    margin-top: 44rem;
-    padding: 28rem 20rem;
-  }
-
-  .post-cta__title {
-    font-size: 24rem;
-    line-height: 30rem;
-    letter-spacing: -0.48rem;
-  }
-
-  .post-cta__note {
-    font-size: 15rem;
-    line-height: 22rem;
-  }
-
-  .post-next {
-    padding-bottom: 56rem;
-  }
-
-  .post-next__title {
-    padding-top: 48rem;
+  .post-news__title {
     font-size: 26rem;
     line-height: 32rem;
-    letter-spacing: -0.78rem;
   }
 }
