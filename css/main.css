@@ -3558,10 +3558,23 @@ html.lenis body {
   min-height: 72rem;
 }
 
+.blog-card__title,
+.blog-lead__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba(0, 0, 0, 0.4);
+  transition: text-decoration-color 0.3s var(--ease-main);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .blog-card:hover .blog-card__media img,
   .blog-lead:hover .blog-lead__media img {
     transform: scale(1.04);
+  }
+  .blog-card:hover .blog-card__title,
+  .blog-lead:hover .blog-lead__title {
+    text-decoration-color: currentColor;
   }
 }
 .blog-cat-badge {
