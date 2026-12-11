@@ -98,8 +98,7 @@
   }
 
   > p {
-    @include type.lead;
-    line-height: 28rem;
+    @include type.article-text;
     color: $color-muted-dark;
   }
 
@@ -109,17 +108,13 @@
   }
 
   > .post-lead {
-    @include type.h6;
-    letter-spacing: 0;
+    @include type.article-lead;
     color: #000;
   }
 
   > h2 {
     margin-top: 38rem;
-    font-size: 34rem;
-    font-weight: 600;
-    line-height: 40rem;
-    letter-spacing: -0.02em;
+    @include type.article-h2;
 
     + p {
       margin-top: 24rem;
@@ -134,8 +129,7 @@
   li {
     position: relative;
     padding-left: 17rem;
-    @include type.lead;
-    line-height: 28rem;
+    @include type.article-text;
 
     & + li {
       margin-top: 10rem;
@@ -172,10 +166,7 @@
 
 .post-news__title {
   text-align: center;
-  font-size: 34rem;
-  font-weight: 600;
-  line-height: 40rem;
-  letter-spacing: -0.02em;
+  @include type.article-h2;
 }
 
 .post-news .blog-grid {
@@ -220,16 +211,5 @@
     > figure img {
       height: auto;
     }
-
-    > h2,
-    .post-news__title {
-      font-size: 26rem;
-      line-height: 32rem;
-    }
-  }
-
-  .post-news__title {
-    font-size: 26rem;
-    line-height: 32rem;
   }
 }

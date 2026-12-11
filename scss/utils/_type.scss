@@ -36,6 +36,12 @@
 //  btn-m        18/24         600         обычная кнопка (формы)
 //  tag          12/16         500         категория в карточке SKU
 //  tag-strong   13/16         600         артикул и название в карточке SKU
+//
+//  Статья блога (длинный текст) — свои размеры, так решено по макету
+//  «One page» 11.12.2026: читать абзац 18/28 легче, чем лид 18/26.
+//  article-lead 24/32         600         вводный абзац статьи
+//  article-h2   34/40         600         подзаголовок статьи, «Последние новости»
+//  article-text 18/28         500         абзац и пункт списка статьи
 
 @mixin h1 {
   font-size: 40rem;
@@ -252,4 +258,40 @@
   font-weight: 600;
   line-height: 16rem;
   letter-spacing: 0;
+}
+
+@mixin article-lead {
+  font-size: 24rem;
+  font-weight: 600;
+  line-height: 32rem;
+  letter-spacing: 0;
+
+  @include tablet {
+    font-size: 20rem;
+    line-height: 28rem;
+  }
+}
+
+@mixin article-h2 {
+  font-size: 34rem;
+  font-weight: 600;
+  line-height: 40rem;
+  letter-spacing: -0.02em;
+
+  @include tablet {
+    font-size: 26rem;
+    line-height: 32rem;
+  }
+}
+
+@mixin article-text {
+  font-size: 18rem;
+  font-weight: 500;
+  line-height: 28rem;
+  letter-spacing: 0;
+
+  @include tablet {
+    font-size: 16rem;
+    line-height: 26rem;
+  }
 }

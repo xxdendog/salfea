@@ -3871,7 +3871,7 @@ html.lenis body {
 .post-body > p {
   font-size: 18rem;
   font-weight: 500;
-  line-height: 26rem;
+  line-height: 28rem;
   letter-spacing: 0;
 }
 @media (max-width: 991px) {
@@ -3881,7 +3881,6 @@ html.lenis body {
   }
 }
 .post-body > p {
-  line-height: 28rem;
   color: rgba(0, 0, 0, 0.5);
 }
 .post-body > * + p,
@@ -3892,7 +3891,7 @@ html.lenis body {
   font-size: 24rem;
   font-weight: 600;
   line-height: 32rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 @media (max-width: 991px) {
   .post-body > .post-lead {
@@ -3901,7 +3900,6 @@ html.lenis body {
   }
 }
 .post-body > .post-lead {
-  letter-spacing: 0;
   color: #000;
 }
 .post-body > h2 {
@@ -3910,6 +3908,12 @@ html.lenis body {
   font-weight: 600;
   line-height: 40rem;
   letter-spacing: -0.02em;
+}
+@media (max-width: 991px) {
+  .post-body > h2 {
+    font-size: 26rem;
+    line-height: 32rem;
+  }
 }
 .post-body > h2 + p {
   margin-top: 24rem;
@@ -3923,7 +3927,7 @@ html.lenis body {
   padding-left: 17rem;
   font-size: 18rem;
   font-weight: 500;
-  line-height: 26rem;
+  line-height: 28rem;
   letter-spacing: 0;
 }
 @media (max-width: 991px) {
@@ -3931,9 +3935,6 @@ html.lenis body {
     font-size: 16rem;
     line-height: 26rem;
   }
-}
-.post-body li {
-  line-height: 28rem;
 }
 .post-body li + li {
   margin-top: 10rem;
@@ -3967,6 +3968,12 @@ html.lenis body {
   font-weight: 600;
   line-height: 40rem;
   letter-spacing: -0.02em;
+}
+@media (max-width: 991px) {
+  .post-news__title {
+    font-size: 26rem;
+    line-height: 32rem;
+  }
 }
 
 .post-news .blog-grid {
@@ -4002,15 +4009,6 @@ html.lenis body {
   }
   .post-body > figure img {
     height: auto;
-  }
-  .post-body > h2,
-  .post-body .post-news__title {
-    font-size: 26rem;
-    line-height: 32rem;
-  }
-  .post-news__title {
-    font-size: 26rem;
-    line-height: 32rem;
   }
 }
 .p-hero {
