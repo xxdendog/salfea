@@ -2911,6 +2911,7 @@ html.lenis body {
 }
 .features--main .features-track {
   gap: 18rem;
+  padding-block: 120rem;
 }
 .features--main .features-img {
   height: 366rem;
