@@ -19,7 +19,8 @@
  *                         initMarqueeScrollDirection (лого-ролл и лента SKU),
  *                         initStickyFeatures (вертикальный слайдер,
  *                         только от 992 — ниже блок идёт обычной колонкой),
- *                         initPlantSlider (слайдер производства)
+ *                         initPlantSlider (слайдер производства, product.html),
+ *                         initDeliveryGlobe (глобус и орбита в блоке доставки)
  *   Блог                  initBlogFilter (рубрики и «Показать ещё»),
  *                         initPostToc (оглавление статьи),
  *                         initPostShare (ссылки «поделиться»)
@@ -125,7 +126,7 @@ function initGlobalParallax() {
 // вразнобой. Заголовок и описание первого экрана не анимируются: там катается
 // только логотип (initLogoRoll). Стили разметки — scss/blocks/_title-roll.scss.
 const TITLE_ROLL =
-  '.sec-title, .blog-head__title, .post-title';
+  '.sec-title:not([data-features-text]), .blog-head__title, .post-title';
 const CHAR_ROLL = '.hero-stats__value';
 
 // Тайминг и изинг одни на все текстовые перекаты, чтобы текст на сайте
@@ -641,7 +642,7 @@ function initMarqueeDrag(marquee, animation, loopWidth) {
 // компонент .metrics), но запуск у каждой свой: блоки стоят в разных местах
 // страницы и в кадр попадают в разное время.
 function initMetricCounters() {
-  document.querySelectorAll('.metrics').forEach(initCounters);
+  document.querySelectorAll('.metrics, [data-counters]').forEach(initCounters);
 }
 
 // Одна механика на все счётчики: значения стартуют с data-from (или нуля)
@@ -1020,6 +1021,10 @@ function initStickyFeaturesBlock(wrap) {
     const lines = getLines(itemEl);
 
     if (lines.length) {
+      // Тексты могли спрятать целиком запасным путём, пока строки ещё не были
+      // нарезаны (страница открылась сразу на середине блока) — возвращаем
+      gsap.killTweensOf(getTexts(itemEl));
+      gsap.set(getTexts(itemEl), { autoAlpha: 1, y: 0 });
       gsap.fromTo(lines,
         { yPercent: 115 * dir },
         { yPercent: 0, duration: SWAP_TIME, ease: SWAP_EASE, overwrite: true });
@@ -1513,6 +1518,75 @@ function initPostShare() {
 }
 
 
+// Блок «Доставка»: глобус — osmo Accelerating Globe on Scroll (механика
+// сниппета 1:1: восемь половинок кругов меняют ширину по кругу, и каркас
+// читается как вращающийся шар). Вокруг — орбита из макета: пунктир и
+// стрелки крутятся тем же циклом, поэтому разгон от прокрутки у них общий.
+// Разгон — от скорости прокрутки (как в сниппете), через 0.1 с после
+// остановки скорость плавно возвращается к базовой. Вне экрана всё стоит.
+function initDeliveryGlobe() {
+  document.querySelectorAll('[data-delivery-globe]').forEach((box) => {
+    const circles = box.querySelectorAll('[data-accelerating-globe-circle]');
+    if (circles.length < 8) return;
+
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) return;
+
+    const globe = gsap.timeline({ repeat: -1, defaults: { duration: 1, ease: 'none' } });
+    const widths = [
+      ['50%', '37.5%'],
+      ['37.5%', '25%'],
+      ['25%', '12.5%'],
+      ['calc(12.5% + 1px)', 'calc(0% + 1px)'],
+      ['calc(0% + 1px)', 'calc(12.5% + 1px)'],
+      ['12.5%', '25%'],
+      ['25%', '37.5%'],
+      ['37.5%', '50%']
+    ];
+    circles.forEach((el, i) => {
+      const [fromW, toW] = widths[i];
+      globe.fromTo(el, { width: fromW }, { width: toW }, i === 0 ? 0 : '<');
+    });
+
+    // Орбита: пунктир 6°/с, стрелки 9°/с — стрелки обгоняют пунктир
+    const spins = [globe];
+    const ring = box.querySelector('.delivery-globe__orbit.is--ring');
+    const arrows = box.querySelector('.delivery-globe__orbit.is--arrows');
+    if (ring) spins.push(gsap.to(ring, { rotation: 360, duration: 60, ease: 'none', repeat: -1 }));
+    if (arrows) spins.push(gsap.to(arrows, { rotation: 360, duration: 40, ease: 'none', repeat: -1 }));
+
+    const speed = { value: 1 };
+    const apply = () => spins.forEach((t) => t.timeScale(speed.value));
+
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let stopTimeout;
+    window.addEventListener('scroll', () => {
+      const now = performance.now();
+      const dy = window.scrollY - lastY;
+      const dt = now - lastT;
+      lastY = window.scrollY;
+      lastT = now;
+      const velocity = dt > 0 ? (dy / dt) * 1000 : 0; // px/с
+      gsap.killTweensOf(speed);
+      speed.value = 1 + Math.abs(velocity * 0.005);
+      apply();
+      clearTimeout(stopTimeout);
+      stopTimeout = setTimeout(() => {
+        gsap.to(speed, { value: 1, duration: 0.6, ease: 'power2.out', onUpdate: apply });
+      }, 100);
+    }, { passive: true });
+
+    ScrollTrigger.create({
+      trigger: box,
+      start: 'top bottom',
+      end: 'bottom top',
+      onToggle: (self) => spins.forEach((t) => (self.isActive ? t.play() : t.pause()))
+    });
+  });
+}
+
+
 // ============================================================================
 // Запуск
 // ============================================================================
@@ -1536,6 +1610,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFooterParallax();
   initMetricCounters();
   initPlantSlider();
+  initDeliveryGlobe();
   initBlogFilter();
   initPostToc();
   initPostShare();

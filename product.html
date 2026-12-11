@@ -502,58 +502,81 @@
   </section>
 
   <section class="delivery is--light" id="logistics">
-    <div class="delivery-inner">
-      <div class="delivery-globe">
-        <!-- Орбита из макета 8.svg: точечный пунктир и три стрелки на его траектории.
-             viewBox — координаты макета, поэтому круг и стрелки стоят один в один.
-             Двумя отдельными svg, а не группами внутри одного: крутим целые
-             элементы, и тогда браузер (особенно Safari) растрирует вектор один
-             раз и дальше только композитит слой. Скорости разные — см. scss. -->
+    <div class="delivery-inner container">
+      <!-- Глобус — osmo Accelerating Globe on Scroll (snippets/osmo/globe-scroll):
+           каркас из меридианов, ширину половинок кругов крутит GSAP, на прокрутке
+           вращение ускоряется. Под каркасом залитый шар 413, вокруг орбита 552
+           (svg из макета, крутится тем же циклом — initDeliveryGlobe в main.js). -->
+      <div class="delivery-globe" data-delivery-globe>
+        <div class="delivery-globe__sphere" aria-hidden="true"></div>
+        <div class="globe" data-accelerating-globe aria-hidden="true">
+          <div class="globe__before"></div>
+          <div class="globe__back">
+            <div class="globe__back-circle"></div>
+            <div class="globe__back-circle is--1"></div>
+            <div class="globe__back-circle is--2"></div>
+            <div class="globe__back-circle is--3"></div>
+            <div class="globe__back-circle is--4"></div>
+            <div class="globe__back-circle is--5"></div>
+          </div>
+          <div class="globe__front">
+            <div class="globe__mirror">
+              <div class="globe__circle" data-accelerating-globe-circle><div class="globe__circle-inner"></div></div>
+              <div class="globe__circle" data-accelerating-globe-circle><div class="globe__circle-inner"></div></div>
+              <div class="globe__circle" data-accelerating-globe-circle><div class="globe__circle-inner"></div></div>
+              <div class="globe__circle" data-accelerating-globe-circle><div class="globe__circle-inner"></div></div>
+            </div>
+            <div class="globe__mirror is--duplicate">
+              <div class="globe__circle" data-accelerating-globe-circle><div class="globe__circle-inner"></div></div>
+              <div class="globe__circle" data-accelerating-globe-circle><div class="globe__circle-inner"></div></div>
+              <div class="globe__circle" data-accelerating-globe-circle><div class="globe__circle-inner"></div></div>
+              <div class="globe__circle" data-accelerating-globe-circle><div class="globe__circle-inner"></div></div>
+            </div>
+          </div>
+        </div>
         <svg class="delivery-globe__orbit is--ring" viewBox="444 304 552 552" fill="none" aria-hidden="true">
           <circle cx="720" cy="580" r="274.927" stroke="#fff" stroke-width="2.14508" stroke-dasharray="1.43 8.5551"/>
         </svg>
-
         <svg class="delivery-globe__orbit is--arrows" viewBox="444 304 552 552" fill="#fff" aria-hidden="true">
           <path d="M740.057 844.506L735.385 855.041L739.724 865.72L714.75 854.718L740.057 844.506Z"/>
           <path d="M504.66 426.729L498.939 416.725L487.766 413.896L511.423 400.291L504.66 426.729Z"/>
           <path d="M966.949 485.102L978.432 486.085L987.114 478.505L984.849 505.701L966.949 485.102Z"/>
         </svg>
-
       </div>
 
       <div class="delivery-main">
-        <p class="sec-label">Предприятие расположено в&nbsp;СЭЗ Бишкек</p>
-        <h2 class="sec-title is--wide delivery-title">Организуем поставку от&nbsp;производства до&nbsp;вашего склада</h2>
+        <p class="sec-label is--xl">Предприятие расположено в&nbsp;СЭЗ «Бишкек»</p>
+        <h2 class="sec-title">Организуем поставку <br>от&nbsp;производства до&nbsp;вашего <span class="sec-title__muted">склада</span></h2>
         <p class="delivery-desc">Россия, Беларусь, Казахстан и&nbsp;страны ЕАЭС. А&nbsp;также организуем поставки в&nbsp;другие страны мира!</p>
         <div class="delivery-actions btn-row">
           <a href="#" class="btn-calc" data-modal-open="#modal-callback">
-              <span class="btn-calc__bubble"><svg><use href="#i-call"></use></svg></span>
-              <span class="btn-calc__pill">Рассчитать</span>
-              <span class="btn-calc__bubble is--duplicate"><svg><use href="#i-call"></use></svg></span>
-            </a>
+            <span class="btn-calc__bubble"><svg><use href="#i-call"></use></svg></span>
+            <span class="btn-calc__pill">Рассчитать</span>
+            <span class="btn-calc__bubble is--duplicate"><svg><use href="#i-call"></use></svg></span>
+          </a>
         </div>
       </div>
 
       <ul class="delivery-list arrow-list">
         <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Поставки от&nbsp;1&nbsp;фуры</li>
-        <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Производство под&nbsp;СТМ</li>
+        <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Производство под&nbsp;СТМ или под&nbsp;нашим брендом</li>
         <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Возможна печать на&nbsp;полотне</li>
       </ul>
 
       <div class="delivery-steps">
         <div class="delivery-step">
           <p class="delivery-step__num">01</p>
-          <h3 class="delivery-step__title">Поставки <span class="nowrap">ЕАС/Мир</span></h3>
+          <h3 class="delivery-step__title">Поставка <br>в&nbsp;<span class="nowrap">ЕАС/Мир</span></h3>
           <p class="delivery-step__desc">Отгружаем в&nbsp;Россию, Беларусь, Казахстан и&nbsp;другие страны ЕАЭС.</p>
         </div>
         <div class="delivery-step">
           <p class="delivery-step__num">02</p>
-          <h3 class="delivery-step__title">Пакет документов</h3>
+          <h3 class="delivery-step__title">Пакет <br>документов</h3>
           <p class="delivery-step__desc">Готовим полный комплект документов и&nbsp;сертификатов для&nbsp;ввоза и&nbsp;продажи.</p>
         </div>
         <div class="delivery-step">
           <p class="delivery-step__num">03</p>
-          <h3 class="delivery-step__title">Поставки через неделю</h3>
+          <h3 class="delivery-step__title">Поставки <br>через неделю</h3>
           <p class="delivery-step__desc">Срок от&nbsp;готовности партии до&nbsp;вашего склада&nbsp;— от&nbsp;одной недели.</p>
         </div>
       </div>
@@ -777,10 +800,6 @@
 
   <!-- NumberFlow: цифры слайдеров прокручиваются как одометр (кастомный элемент number-flow) -->
   <script type="module">import './js/vendor/number-flow.js';</script>
-  <!-- Глобус (cobe). Канвас фиксирован на вьюпорт и никогда не двигается —
-       за секцией едет сам шар внутри него (offset). Так слой канваса не
-       приходится двигать на каждом кадре скролла. Логика — js/globe.js. -->
-  <canvas class="globe-canvas" data-globe aria-hidden="true"></canvas>
 
   <!--
     Кнопка «наверх» (osmo Back To Top). Появляется, когда страница прокручена
@@ -804,7 +823,6 @@
   <script src="js/vendor/CustomEase.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script type="module" src="js/globe.js"></script>
   <!-- Конфигуратор нужен только здесь -->
   <script src="js/configurator.js" defer></script>
 </body>

@@ -1,127 +1,190 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
-// Блок 8 «Организуем поставку» (макет 1440x1036): глобус в центре,
-// слева текст и кнопки, справа три шага. Глобус разгоняется на скролле
-// (js/main.js -> initAcceleratingGlobe), разметка — osmo Accelerating Globe.
+// Блок 8 «Организуем поставку» (макет «Main page 2», 1440x900): глобус по
+// центру, слева текст, кнопка и список, справа три шага на колонках 10–12.
+// Глобус — osmo Accelerating Globe on Scroll: каркас из колец и меридианов,
+// меридианы крутит GSAP, на прокрутке вращение ускоряется (initDeliveryGlobe).
 .delivery {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(173deg, #000 0%, #{$color-blue} 50%, #7993e3 100%), #000;
+  background: linear-gradient(173deg, #000 0%, #{$color-blue} 50%, #7993e4 100%), #000;
   color: #fff;
 }
 
-// Внутри — координаты макета, поэтому сетка фиксированная и центрированная
 .delivery-inner {
   position: relative;
-  z-index: 2; // выше фиксированного канваса глобуса
-  width: 1440rem;
-  height: 1036rem;
-  margin-inline: auto;
+  height: 900rem;
 }
 
 .delivery-main {
   position: absolute;
-  left: 80rem;
+  left: $page-margin;
   top: 64rem;
-  width: 916rem;
-}
-
-.delivery-title {
-  max-width: 792rem;
+  width: span(7); // строка «от производства до вашего» — 692
 }
 
 .delivery-desc {
-  width: 413rem;
-  margin-top: 32rem;
-  font-size: 24rem;
-  font-weight: 500;
-  line-height: 30rem;
+  max-width: 360rem;
+  margin-top: 28rem;
+  @include type.lead;
 }
 
 .delivery-actions {
-  margin-top: 44rem;
+  margin-top: 40rem;
 }
 
+// Список прижат к низу секции: поле 64
 .delivery-list {
   position: absolute;
-  left: 80rem;
-  top: 876rem;
-  width: 470rem;
+  left: $page-margin;
+  bottom: 64rem;
+
+  li {
+    height: 32rem;
+    gap: 8rem;
+    @include type.item;
+  }
 }
 
-// Правая колонка: три шага
+// Правая колонка: три шага, колонки 10–12
 .delivery-steps {
   position: absolute;
-  left: 1070rem;
-  top: 80rem;
+  left: calc(#{$page-margin} + #{offset(9)});
+  top: 66rem;
   display: flex;
   flex-direction: column;
-  gap: 80rem;
-  width: 313rem;
+  gap: 66rem;
+  width: span(3);
+}
+
+// Высота шага по макету (номер, заголовок в две строки, описание в три):
+// шаги стоят с шагом 268, даже если описание короче
+.delivery-step {
+  min-height: 202rem;
 }
 
 .delivery-step__num {
-  font-size: 20rem;
-  font-weight: 500;
-  line-height: 28rem;
+  @include type.small;
   color: $color-muted-light;
 }
 
 .delivery-step__title {
-  margin-top: 20rem;
-  font-size: 36rem;
-  font-weight: 500;
-  line-height: 44rem;
-  letter-spacing: -0.72rem;
+  margin-top: 14rem;
+  @include type.h4;
 }
 
 .delivery-step__desc {
-  margin-top: 24rem;
-  font-size: 20rem;
-  font-weight: 500;
-  line-height: 28rem;
+  margin-top: 16rem;
+  @include type.body;
   color: $color-muted-light;
 }
 
-// Глобус: пунктирная орбита 552, сетка 473 и заливка сферы 413
-// Перетаскивание ловит секция (коробка глобуса лежит под текстом), поэтому
-// курсор и запрет выделения вешаем на неё же. Вертикаль оставляем странице.
-.delivery {
-  &.is--grab {
-    cursor: grab;
-  }
-
-  &.is--drag {
-    cursor: grabbing;
-    user-select: none;
-  }
-}
-
+// Глобус: коробка — орбита 552, центр на 720 / 504 от верха секции.
+// Внутри залитый шар 413 и каркас 472 (кольца и меридианы сниппета).
 .delivery-globe {
-  // диаметр самого шара внутри коробки орбиты; значение читает js/globe.js
-  --globe-size: 413;
-
   position: absolute;
-  touch-action: pan-y;
-
-  left: 444rem;
-  top: 304rem;
+  left: calc(50% - 276rem);
+  top: 228rem;
   width: 552rem;
   height: 552rem;
 }
 
+.delivery-globe__sphere {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 413rem;
+  height: 413rem;
+  border-radius: 50%;
+  background: linear-gradient(169deg, #081235 0%, #002699 50%, #7993e4 100%);
+  transform: translate(-50%, -50%);
+}
+
+// Каркас — классы сниппета как есть
+.globe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 472rem;
+  color: rgba(217, 217, 217, 0.6);
+  transform: translate(-50%, -50%);
+}
+
+.globe__before {
+  padding-top: 100%;
+}
+
+.globe__back {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.globe__front,
+.globe__mirror {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.globe__mirror.is--duplicate {
+  transform: scaleX(-1);
+}
+
+// Стартовые ширины — из разметки сниппета: дальше их ведёт GSAP
+.globe__circle {
+  position: absolute;
+  right: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+
+  .globe__mirror:not(.is--duplicate) > &:nth-child(1) { width: 37.5%; }
+  .globe__mirror:not(.is--duplicate) > &:nth-child(2) { width: 25%; }
+  .globe__mirror:not(.is--duplicate) > &:nth-child(3) { width: 12.5%; }
+  .globe__mirror:not(.is--duplicate) > &:nth-child(4) { width: calc(0% + 1px); }
+  .globe__mirror.is--duplicate > &:nth-child(1) { width: calc(12.5% + 1px); }
+  .globe__mirror.is--duplicate > &:nth-child(2) { width: 25%; }
+  .globe__mirror.is--duplicate > &:nth-child(3) { width: 37.5%; }
+  .globe__mirror.is--duplicate > &:nth-child(4) { width: 50%; }
+}
+
+.globe__circle-inner {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  border: 1px solid;
+  border-radius: 50%;
+}
+
+.globe__back-circle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid;
+  border-radius: 50%;
+
+  &.is--1 { top: 0;   width: 50%;   height: 16%; }
+  &.is--2 { top: 14%; width: 87.5%; height: 24%; }
+  &.is--3 { top: 36%; width: 100%;  height: 28%; }
+  &.is--4 { top: 62%; width: 87.5%; height: 24%; }
+  &.is--5 { top: 84%; width: 50%;   height: 16%; }
+}
+
 // Орбита — svg с координатами макета: точечный пунктир и три стрелки на нём.
-// Крутятся оба слоя вокруг центра орбиты, но с разной скоростью: пунктир идёт
-// медленнее, поэтому стрелки заметно обгоняют его по траектории.
-// Шаг пунктира в макете 1.43/8.58 подогнан так, чтобы период укладывался
-// в длину окружности целое число раз (173 точки) — иначе на стыке был бы шов.
-// Крутим целые svg, а не группы внутри: элемент вращается вокруг середины
-// своей коробки (она же центр орбиты), а браузер держит его отдельным слоем и
-// не перерисовывает вектор каждый кадр. will-change — ради Safari, там без
-// него растеризация пунктира на каждом кадре заметно ест fps.
-// Угол задаёт js/globe.js тем же циклом, что крутит шар: так орбита получает
-// общий с ним разгон от скролла. Раньше тут были CSS-анимации.
+// Шаг пунктира 1.43/8.58 подогнан под 173 периода на окружность — без шва.
+// Крутим целые svg (угол задаёт initDeliveryGlobe), браузер держит их
+// отдельными слоями и не перерисовывает вектор каждый кадр.
 .delivery-globe__orbit {
   position: absolute;
   inset: 0;
@@ -129,69 +192,17 @@
   height: 100%;
   overflow: visible; // стрелки выходят за круг
   will-change: transform;
-
 }
-
-
-// Канвас глобуса живёт отдельно от потока: он прибит к вьюпорту и никогда не
-// двигается, поэтому браузеру не приходится таскать слой WebGL на каждом кадре
-// скролла. Шар внутри канваса едет за секцией сам (offset в js/globe.js).
-// Ширина — коробка орбиты, высота — экран: столько шару нужно, чтобы проехать
-// вьюпорт сверху донизу.
-.globe-canvas {
-  position: fixed;
-  left: 50%;
-  top: 0;
-  z-index: 1;
-  width: 566rem;
-  height: 100vh;
-  transform: translateX(-50%);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-
-  &.is--on {
-    opacity: 1;
-  }
-}
-
-// Подписи городов — отдельный 2D-слой ровно поверх канваса глобуса.
-// Рисуются в канвас, а не в DOM: 21 элемент с пересчётом стилей на кадр
-// в Safari обходится дороже, чем один clearRect с текстом.
-.globe-labels {
-  position: fixed;
-  left: 50%;
-  top: 0;
-  z-index: 1;
-  transform: translateX(-50%);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.globe-canvas.is--on + .globe-labels,
-.globe-labels.is--on {
-  opacity: 1;
-}
-
-// Маркеры-стрелки живут внутри svg орбиты — своих стилей им не нужно
 
 // ---------------------------------------------------------------- мобильный
-// Секция разворачивается в колонку: текст — глобус — список — три шага.
-// Глобус оставляем: это WebGL, но один маленький канвас с 13-килобайтной
-// библиотекой, и он уже гаснет, когда блок уходит с экрана. Выбрасывать его
-// значило бы оставить главный блок о логистике без картинки вовсе; вместо
-// этого ужимаем шар с 413 до 230 и орбиту с 552 до 300 — на 390 это ровно
-// та же композиция, только мельче.
+// Колонка: текст — глобус — список — три шага. Глобус ужат пропорционально:
+// орбита во всю сетку (350), каркас и шар в той же доле, что на десктопе.
 @include tablet {
-  // В разметке глобус идёт первым (по макету он лежит под текстом), на
-  // телефоне же порядок чтения другой: сперва о чём блок, потом картинка
   .delivery-inner {
     display: flex;
     flex-direction: column;
-    width: 100%;
     height: auto;
-    padding: 56rem $page-margin-mobile;
+    padding-block: 56rem;
   }
 
   .delivery-main { order: 1; }
@@ -203,31 +214,19 @@
   .delivery-list,
   .delivery-steps {
     position: static;
-    left: auto;
-    top: auto;
     width: auto;
-  }
-
-  .delivery-title {
-    max-width: none;
   }
 
   .delivery-desc {
-    width: auto;
+    max-width: none;
     margin-top: 20rem;
-    font-size: 16rem;
-    line-height: 24rem;
   }
 
   .delivery-actions {
     margin-top: 28rem;
   }
 
-  // Орбита во всю ширину сетки: 350 — это 390 минус поля по 20. Шар внутри
-  // держит ту же долю, что и на десктопе (413 из 552), отсюда 262.
   .delivery-globe {
-    --globe-size: 262;
-
     position: relative;
     left: auto;
     top: auto;
@@ -236,8 +235,22 @@
     margin: 40rem auto 8rem;
   }
 
+  .delivery-globe__sphere {
+    width: 262rem;
+    height: 262rem;
+  }
+
+  .globe {
+    width: 300rem;
+  }
+
   .delivery-list {
     margin-top: 32rem;
+
+    li {
+      height: auto;
+      min-height: 32rem;
+    }
   }
 
   .delivery-steps {
@@ -245,35 +258,15 @@
     margin-top: 40rem;
   }
 
-  .delivery-step__num {
-    font-size: 14rem;
-    line-height: 20rem;
+  .delivery-step {
+    min-height: 0;
   }
 
   .delivery-step__title {
     margin-top: 10rem;
-    font-size: 24rem;
-    line-height: 30rem;
-    letter-spacing: -0.48rem;
   }
 
   .delivery-step__desc {
     margin-top: 12rem;
-    font-size: 16rem;
-    line-height: 24rem;
-  }
-
-  // Канвас переезжает внутрь коробки орбиты (это делает js/globe.js) и
-  // перестаёт быть прибитым к вьюпорту: на телефоне страницу двигает сам
-  // браузер, а JS, который держал шар на месте по window.scrollY, за ней
-  // не успевал — шар отставал от секции на кадр-другой.
-  .globe-canvas.is--inline,
-  .globe-labels.is--inline {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    transform: none;
   }
 }

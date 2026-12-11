@@ -1,24 +1,29 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
-// Футер нового макета (1440x526): чёрный, три колонки —
-// лого с адресом, разделы, контакты с мессенджерами.
+// Футер (макет «Main page 2», 1440x472): чёрный, три колонки по сетке —
+// лого с адресом (с 1-й колонки), разделы (с 8-й), контакты (с 10-й).
+// Снизу линия и юридические ссылки.
 .footer {
-  padding: 80rem 0;
+  padding: 64rem 0;
   background-color: #000;
   color: #fff;
 }
 
 .footer-top {
-  display: flex;
-  padding-bottom: 92rem;
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  column-gap: $gutter;
+  padding-bottom: 72rem;
 }
 
-// Колонки стоят по координатам макета: 80 / 622 / 881
+// Подписи колонок по макету на 2 ниже лого
 .footer-col {
-  &:nth-child(1) { flex: 0 0 542rem; }
-  &:nth-child(2) { flex: 0 0 259rem; }
-  &:nth-child(3) { flex: 1; }
+  &:not(:first-child) { padding-top: 2rem; }
+  &:nth-child(1) { grid-column: 1 / span 7; }
+  &:nth-child(2) { grid-column: 8 / span 2; }
+  &:nth-child(3) { grid-column: 10 / span 3; }
 }
 
 .footer-logo {
@@ -33,63 +38,49 @@
 }
 
 .footer-address {
-  width: 397rem;
+  max-width: 300rem;
   margin-top: 28rem;
-  font-size: 20rem;
-  font-weight: 400;
-  line-height: 28.8rem;
-  color: rgba(255, 255, 255, 0.7);
+  @include type.lead;
 }
 
 .footer-col__title {
-  font-size: 20rem;
-  font-weight: 500;
-  line-height: 28.8rem;
-  color: #fff;
+  @include type.label;
+  color: $color-muted-light;
 }
 
+// Ссылки — 20 с шагом строк 36, без зазоров
 .footer-nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8rem;
-  margin-top: 20rem;
+  margin-top: 14rem;
 
   a {
-    font-size: 18rem;
-    font-weight: 500;
-    line-height: 28rem;
-    color: rgba(255, 255, 255, 0.7);
-    transition: color 0.2s ease;
+    @include type.text-l;
+    line-height: 36rem;
+    color: #fff;
+    transition: opacity 0.2s ease;
 
     @include hover {
       &:hover {
-        color: #fff;
+        opacity: 0.7;
       }
     }
   }
 }
 
-// Контакты: телефон и почта белые, 20/28
-.footer-contacts a {
-  font-size: 20rem;
-  color: #fff;
-}
-
-// Мессенджеры: иконка 20 + подпись 16/20
+// Мессенджеры: иконка 20 + подпись, шаг строк 32
 .footer-messengers {
   display: flex;
   flex-direction: column;
-  gap: 16rem;
-  margin-top: 32rem;
+  margin-top: 18rem;
 
   a {
     display: flex;
     align-items: center;
     gap: 16rem;
-    font-size: 16rem;
-    font-weight: 500;
-    line-height: 20rem;
+    height: 32rem;
+    @include type.label;
     color: #fff;
     transition: opacity 0.2s ease;
 
@@ -106,18 +97,17 @@
   }
 }
 
+// Линия и подвал: текст в 26 от верха линии, как у остальных рядов с линией
 .footer-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20rem;
-  padding-top: 20rem;
-  border-top: 1px solid rgba(216, 216, 216, 0.5);
+  padding-top: calc(26rem - 1px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 
   a {
-    font-size: 18rem;
-    font-weight: 400;
-    line-height: 28rem;
+    @include type.small;
     color: $color-muted-light;
     transition: color 0.2s ease;
 
@@ -143,17 +133,14 @@
   }
 
   .footer-top {
+    display: flex;
     flex-direction: column;
     gap: 36rem;
     padding-bottom: 36rem;
   }
 
-  .footer-col {
-    &:nth-child(1),
-    &:nth-child(2),
-    &:nth-child(3) {
-      flex: none;
-    }
+  .footer-col:not(:first-child) {
+    padding-top: 0;
   }
 
   .footer-logo {
@@ -161,15 +148,8 @@
   }
 
   .footer-address {
-    width: auto;
+    max-width: none;
     margin-top: 16rem;
-    font-size: 15rem;
-    line-height: 22rem;
-  }
-
-  .footer-col__title {
-    font-size: 16rem;
-    line-height: 22rem;
   }
 
   .footer-nav {
@@ -186,8 +166,7 @@
   }
 
   .footer-messengers {
-    gap: 12rem;
-    margin-top: 20rem;
+    margin-top: 16rem;
 
     a {
       font-size: 15rem;

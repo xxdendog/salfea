@@ -1,5 +1,6 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
 // Блок 7 «Топ-1 производитель в Средней Азии» (макет 1440x1474):
 // шапка, полоса из трёх цифр и бесконечный слайдер фотографий (Swiper).
@@ -215,5 +216,106 @@
 
   .plant .metrics {
     margin-top: 66rem;
+  }
+}
+
+// ============================================================================
+// Главная, блок 7 «Топ-1 производитель» (макет «Main page 2», 1440x900).
+// Шапка секции и ряд из трёх колонок по 4 колонки сетки: подпись, цифра,
+// описание и фото 320 высотой. Линия над рядом во всю сетку, разделители
+// посередине зазоров и не доходят до линии на 12 — как у карточек хитов.
+// Слайдера в новом макете нет; на странице продукта пока прежний блок.
+// ============================================================================
+.plant--main {
+  padding: 64rem 0;
+}
+
+.plant-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: $gutter;
+  margin-top: 48rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.plant-col {
+  position: relative;
+  // 26 от верха линии: линия 1px входит в эти 26
+  padding-top: calc(26rem - 1px);
+
+  & + &::before {
+    content: '';
+    position: absolute;
+    left: calc(#{$gutter} / -2);
+    top: 12rem;
+    bottom: 0;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+  }
+}
+
+.plant-col__label {
+  @include type.label;
+}
+
+// Маска одометра NumberFlow добавляет над цифрами 0.15em — компенсируем
+.plant-col__value {
+  margin-top: calc(8rem - 0.15em);
+  margin-bottom: -0.15em;
+  @include type.h3;
+  font-weight: 500;
+  letter-spacing: 0;
+
+  sup {
+    font-size: 0.5em;
+    line-height: 0;
+    vertical-align: super;
+  }
+
+  number-flow {
+    font: inherit;
+    line-height: inherit;
+    --number-flow-mask-height: 0.15em;
+  }
+}
+
+.plant-col__desc {
+  max-width: 300rem;
+  margin-top: 10rem;
+  @include type.body;
+  color: $color-muted-dark;
+}
+
+.plant-col__media {
+  height: 320rem;
+  margin-top: 40rem;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@include tablet {
+  .plant-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32rem;
+    margin-top: 32rem;
+  }
+
+  .plant-col + .plant-col {
+    padding-top: 20rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .plant-col__media {
+    height: 240rem;
+    margin-top: 24rem;
   }
 }

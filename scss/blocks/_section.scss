@@ -41,6 +41,12 @@
   }
 }
 
+// Крупный надзаголовок (24) над обычным заголовком (52) — так во втором
+// макете у доставки и FAQ: зазор тот же, что у пары 24 + 60
+.sec-label.is--xl + .sec-title {
+  margin-top: 20rem;
+}
+
 .sec-title__muted {
   display: block;
   color: $color-muted-dark;
@@ -56,10 +62,14 @@
   color: $color-muted-dark;
 }
 
-// Тёмные секции
+// Тёмные секции (модификатор исторически зовётся is--light — светлый текст)
 .is--light {
   .sec-label:not(.is--xl) {
     color: rgba(255, 255, 255, 0.75);
+  }
+
+  .sec-title__muted {
+    color: $color-muted-light;
   }
 }
 

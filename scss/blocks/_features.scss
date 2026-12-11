@@ -3,6 +3,7 @@
 // колонка картинок справа прокручивается скрабом
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
 .features {
   position: relative;
@@ -206,5 +207,102 @@
   // отступ между пунктами: от описания до следующего кадра
   .features-img:nth-of-type(n + 2) {
     margin-top: 68rem;
+  }
+}
+
+// ============================================================================
+// Главная, блок 6 «Прямая цена от производителя» (макет «Main page 2»).
+// Механика та же (пин + смена трёх текстов + колонка фото на скрабе), но
+// раскладка новая: текст на колонках 1–6, надзаголовок и заголовок сверху,
+// описание прижато к низу; справа колонка фото на колонках 7–12 во всю
+// высоту экрана. Фото шесть, по два на слайд. У страницы продукта пока
+// прежняя раскладка (.features--light), её переделаем по её макету.
+// ============================================================================
+.features--main {
+  height: 100svh;
+  min-height: 760rem;
+  max-height: 1100rem;
+  background: #000;
+
+  .features-text {
+    position: absolute;
+    inset: 0;
+  }
+
+  .features-item {
+    top: 64rem;
+    bottom: 64rem;
+    left: $page-margin;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: span(6);
+  }
+
+  .sec-label {
+    color: $color-muted-light;
+  }
+
+  .sec-title__muted {
+    color: $color-muted-light;
+  }
+
+  .features-desc {
+    position: static;
+    width: auto;
+    max-width: 360rem;
+    @include type.lead;
+    color: #fff;
+  }
+
+  // В макете колонка стоит на 710 шириной 674; по сетке это колонки 7–12:
+  // 730 и 654.33
+  .features-visual {
+    top: 0;
+    bottom: 0;
+    left: calc((100% - 1440rem) / 2 + #{$page-margin} + #{offset(6)});
+    width: span(6);
+  }
+
+  .features-track {
+    gap: 18rem;
+  }
+
+  .features-img {
+    height: 366rem;
+    border-radius: 8rem;
+  }
+}
+
+@include tablet {
+  .features--main {
+    max-height: none;
+    padding-top: 24rem;
+
+    .features-text {
+      display: contents;
+    }
+
+    .features-item {
+      top: auto;
+      bottom: auto;
+      left: auto;
+      width: auto;
+      justify-content: flex-start;
+      gap: 16rem;
+    }
+
+    .features-desc {
+      max-width: none;
+    }
+
+    // на телефоне по одному фото на пункт: второе из пары прячем
+    .features-img:nth-of-type(2n) {
+      display: none;
+    }
+
+    .features-img:nth-of-type(1) { order: 1; }
+    .features-img:nth-of-type(3) { order: 3; margin-top: 68rem; }
+    .features-img:nth-of-type(5) { order: 5; margin-top: 68rem; }
   }
 }
