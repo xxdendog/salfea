@@ -3133,7 +3133,7 @@ html.lenis body {
   margin-top: 14rem;
   font-size: 32rem;
   font-weight: 600;
-  line-height: 40rem;
+  line-height: 36rem;
   letter-spacing: -0.02em;
 }
 @media (max-width: 991px) {
@@ -4507,15 +4507,40 @@ html.lenis body {
   display: block;
   width: 100%;
   height: auto;
-  transition: filter 0.5s var(--ease-main);
+  transition: opacity 0.5s var(--ease-main), filter 0.5s var(--ease-main);
+}
+.p-options__img.is--white {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 
-.p-options__roll[data-color=white] .p-options__img {
-  filter: grayscale(1) brightness(1.55) contrast(0.85);
+.p-options__roll[data-color=white] .p-options__img.is--white {
+  opacity: 1;
+}
+.p-options__roll[data-color=white] .p-options__img.is--color {
+  opacity: 0;
 }
 
-.p-options__roll[data-color=red] .p-options__img {
+.p-options__roll[data-color=red] .p-options__img.is--color {
   filter: hue-rotate(125deg) saturate(1.4);
+}
+
+.delivery-step__title.is--s {
+  font-size: 28rem;
+  font-weight: 600;
+  line-height: 36rem;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 991px) {
+  .delivery-step__title.is--s {
+    font-size: 24rem;
+    line-height: 32rem;
+  }
+}
+
+.p-options .delivery-step {
+  min-height: 194rem;
 }
 
 .p-swatches {
@@ -4617,10 +4642,10 @@ html.lenis body {
 }
 
 .p-cards__title {
-  margin-top: 8rem;
+  margin-top: 10rem;
   font-size: 32rem;
   font-weight: 600;
-  line-height: 40rem;
+  line-height: 36rem;
   letter-spacing: -0.02em;
 }
 @media (max-width: 991px) {
@@ -4632,7 +4657,7 @@ html.lenis body {
 
 .p-cards__desc {
   max-width: 400rem;
-  margin-top: 6rem;
+  margin-top: 12rem;
   font-size: 16rem;
   font-weight: 500;
   line-height: 24rem;

@@ -186,14 +186,16 @@
             <span class="btn-calc__bubble is--duplicate"><svg><use href="#i-call"></use></svg></span>
           </a>
         </div>
-        <!-- TODO: характеристики из макета (там микрофибра) — уточнить для целлюлозы -->
+        <!-- Размер и количество — диапазоны прежнего конфигуратора сайта;
+             состав и плотность — типовые для целлюлозных салфеток в рулоне.
+             TODO: сверить с технологом -->
         <dl class="p-specs">
-          <div class="p-specs__row"><dt>Состав</dt><dd>80% полиэстер, 20% полиамид</dd></div>
-          <div class="p-specs__row"><dt>Материал</dt><dd>Микрофибра</dd></div>
-          <div class="p-specs__row"><dt>Размер</dt><dd>Любой</dd></div>
-          <div class="p-specs__row"><dt>Плотность</dt><dd>140–400&nbsp;г/м²</dd></div>
+          <div class="p-specs__row"><dt>Состав</dt><dd>Вискоза (целлюлоза) и&nbsp;полиэфир</dd></div>
+          <div class="p-specs__row"><dt>Материал</dt><dd>Нетканое полотно, тиснение «соты»</dd></div>
+          <div class="p-specs__row"><dt>Размер</dt><dd>Лист от&nbsp;10 до&nbsp;30&nbsp;см</dd></div>
+          <div class="p-specs__row"><dt>Плотность</dt><dd>40–80&nbsp;г/м²</dd></div>
           <div class="p-specs__row"><dt>Цвет</dt><dd>Любой</dd></div>
-          <div class="p-specs__row"><dt>Кол-во, шт</dt><dd>Любое</dd></div>
+          <div class="p-specs__row"><dt>Кол-во, шт</dt><dd>50–170 листов в&nbsp;рулоне</dd></div>
         </dl>
       </div>
     </div>
@@ -205,7 +207,7 @@
       <div class="p-options__main">
         <p class="sec-label is--xl">Подтверждённый спрос на&nbsp;маркетплейсе</p>
         <h2 class="sec-title">Можно выбрать <br>характеристики продукта</h2>
-        <p class="p-options__desc">Мы протестировали ассортимент на&nbsp;Wildberries и&nbsp;выбрали две самые востребованные позиции.</p>
+        <p class="p-options__desc">Собираем рулон под&nbsp;ваш канал сбыта: плотность полотна, цвет и&nbsp;рисунок, размер листа и&nbsp;количество салфеток согласуем по&nbsp;спецификации.</p>
         <div class="p-options__buttons btn-row">
           <a href="#" class="btn-calc" data-modal-open="#modal-callback">
             <span class="btn-calc__bubble"><svg><use href="#i-call"></use></svg></span>
@@ -215,11 +217,12 @@
         </div>
       </div>
 
-      <!-- Рулон и выбор цвета. Фото рулона в каждом цвете пока нет: синий —
-           настоящее фото, белый и красный перекрашены фильтром.
-           TODO: заменить на фото рулона в каждом цвете -->
-      <div class="p-options__roll" data-swatches>
-        <img class="p-options__img" src="assets/images/p-roll-pack.webp" alt="Рулон салфеток Salfea" loading="lazy" data-swatch-img>
+      <!-- Рулон и выбор цвета: белый и синий — настоящие фото (тот же кадр),
+           красного фото нет, его даёт фильтр по синему.
+           TODO: заменить красный на фото, когда будет -->
+      <div class="p-options__roll" data-swatches data-color="blue">
+        <img class="p-options__img is--white" src="assets/images/p-roll-white.webp" alt="Белый рулон салфеток" loading="lazy">
+        <img class="p-options__img is--color" src="assets/images/p-roll-pack.webp" alt="Рулон салфеток Salfea" loading="lazy">
         <div class="p-swatches" role="radiogroup" aria-label="Цвет салфеток">
           <button class="p-swatch is--white" type="button" role="radio" aria-checked="false" aria-label="Белый" data-swatch="white"></button>
           <button class="p-swatch is--blue is--active" type="button" role="radio" aria-checked="true" aria-label="Синий" data-swatch="blue"></button>
@@ -230,17 +233,17 @@
       <div class="delivery-steps p-options__steps">
         <div class="delivery-step">
           <p class="delivery-step__num">01</p>
-          <h3 class="delivery-step__title">Любая <br>плотность</h3>
+          <h3 class="delivery-step__title is--s">Любая <br>плотность</h3>
           <p class="delivery-step__desc">Подбираем плотность полотна под&nbsp;задачу: от&nbsp;лёгких салфеток до&nbsp;плотных для&nbsp;сложных загрязнений.</p>
         </div>
         <div class="delivery-step">
           <p class="delivery-step__num">02</p>
-          <h3 class="delivery-step__title">Любой цвет <br>и&nbsp;рисунок</h3>
+          <h3 class="delivery-step__title is--s">Любой цвет <br>и&nbsp;рисунок</h3>
           <p class="delivery-step__desc">Окрашиваем полотно в&nbsp;нужный цвет и&nbsp;наносим рисунок или логотип.</p>
         </div>
         <div class="delivery-step">
           <p class="delivery-step__num">03</p>
-          <h3 class="delivery-step__title">Размеры <br>и&nbsp;кол-во салфеток</h3>
+          <h3 class="delivery-step__title is--s">Размеры <br>и&nbsp;кол-во салфеток</h3>
           <p class="delivery-step__desc">Размер листа, шаг перфорации и&nbsp;количество салфеток в&nbsp;рулоне&nbsp;— под&nbsp;ваш канал сбыта.</p>
         </div>
       </div>

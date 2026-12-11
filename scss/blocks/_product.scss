@@ -278,20 +278,38 @@
   width: 713rem;
 }
 
+// Белый и синий — два фото одного кадра, сменяются прозрачностью. Красного
+// фото нет: его даёт фильтр по синему
 .p-options__img {
   display: block;
   width: 100%;
   height: auto;
-  transition: filter 0.5s var(--ease-main);
+  transition: opacity 0.5s var(--ease-main), filter 0.5s var(--ease-main);
+
+  &.is--white {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
 }
 
-// Перекраска фильтром, пока нет фото рулона в каждом цвете
 .p-options__roll[data-color='white'] .p-options__img {
-  filter: grayscale(1) brightness(1.55) contrast(0.85);
+  &.is--white { opacity: 1; }
+  &.is--color { opacity: 0; }
 }
 
-.p-options__roll[data-color='red'] .p-options__img {
+.p-options__roll[data-color='red'] .p-options__img.is--color {
   filter: hue-rotate(125deg) saturate(1.4);
+}
+
+// Пункты справа — компонент шагов доставки, заголовок мельче (28/36):
+// шаг пунктов 260, как в макете
+.delivery-step__title.is--s {
+  @include type.h5;
+}
+
+.p-options .delivery-step {
+  min-height: 194rem;
 }
 
 // Переключатель цвета: капсула 210x80 с обводкой, три кружка 56
@@ -398,13 +416,13 @@
 }
 
 .p-cards__title {
-  margin-top: 8rem;
+  margin-top: 10rem;
   @include type.h4;
 }
 
 .p-cards__desc {
   max-width: 400rem;
-  margin-top: 6rem;
+  margin-top: 12rem;
   @include type.body;
   color: $color-muted-dark;
 }

@@ -18,7 +18,8 @@
 //  h2-xl        60/64         600         заголовок тёмной секции
 //  h3           40/44         600         заголовок карточки (44 — по макету
 //                                         продукта, где он в две-три строки)
-//  h4           32/40         600         заголовок шага (доставка)
+//  h4           32/36         600         заголовок карточки с фото, шага доставки
+//  h5           28/36         600         заголовок пункта «Можно выбрать» (продукт)
 //  num          52/56         500         крупная цифра показателя
 //  eyebrow      20/28         500         надзаголовок светлой секции
 //  eyebrow-xl   24/32         500         надзаголовок тёмной секции
@@ -88,7 +89,19 @@
 @mixin h4 {
   font-size: 32rem;
   font-weight: 600;
-  line-height: 40rem;
+  line-height: 36rem;
+  letter-spacing: -0.02em;
+
+  @include tablet {
+    font-size: 24rem;
+    line-height: 32rem;
+  }
+}
+
+@mixin h5 {
+  font-size: 28rem;
+  font-weight: 600;
+  line-height: 36rem;
   letter-spacing: -0.02em;
 
   @include tablet {
