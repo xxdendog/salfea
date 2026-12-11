@@ -52,13 +52,13 @@
 }
 
 .hit-card__title {
-  margin-top: 8rem;
+  margin-top: 10rem;
   @include type.h3;
 }
 
 .hit-card__desc {
   max-width: 350rem;
-  margin-top: 10rem;
+  margin-top: 12rem;
   @include type.body;
   color: $color-muted-dark;
 }

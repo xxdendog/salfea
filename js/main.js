@@ -17,10 +17,11 @@
  *                         initFooterParallax (футер выезжает медленнее)
  *   Блоки главной         initLogoRoll (буквы лого в первом экране),
  *                         initMarqueeScrollDirection (лого-ролл и лента SKU),
- *                         initStickyFeatures (вертикальный слайдер,
- *                         только от 992 — ниже блок идёт обычной колонкой),
- *                         initPlantSlider (слайдер производства, product.html),
+ *                         initStickyFeatures (блок «Прямая цена»: пин и смена
+ *                         слайдов, только от 992 — ниже обычная колонка),
  *                         initDeliveryGlobe (глобус и орбита в блоке доставки)
+ *   Страница продукта     initProductGallery (галерея товара),
+ *                         initSwatches (выбор цвета рулона)
  *   Блог                  initBlogFilter (рубрики и «Показать ещё»),
  *                         initPostToc (оглавление статьи),
  *                         initPostShare (ссылки «поделиться»)
@@ -29,7 +30,6 @@
  * Хелперы без префикса init (initCounters, initMarqueeDrag,
  * initStickyFeaturesBlock) вызываются из функций выше и отдельно не нужны.
  *
- * Конфигуратор товара живёт отдельно — js/configurator.js.
  */
 
 gsap.registerPlugin(ScrollTrigger);
@@ -1112,267 +1112,63 @@ function initStickyFeaturesBlock(wrap) {
 }
 
 
-// Блок 7: бесконечный слайдер фотографий производства (Swiper).
-// Слайды разной ширины, свободное перетаскивание, стрелки слева внизу.
-function initPlantSlider() {
-  const track = document.querySelector('[data-plant-slider]');
-  const list = track && track.querySelector('[data-plant-list]');
-  if (!track || !list) return;
+// Страница продукта: галерея товара. Фото лежат стопкой и сменяются
+// прозрачностью; листают стрелки, превью и свайп по сцене (на телефоне).
+function initProductGallery() {
+  document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+    const slides = Array.from(gallery.querySelectorAll('[data-gallery-slide]'));
+    const thumbs = Array.from(gallery.querySelectorAll('[data-gallery-thumb]'));
+    if (slides.length < 2) return;
+    let current = 0;
 
-  const slides = Array.from(list.querySelectorAll('[data-plant-slide]'));
-  if (!slides.length) return;
-
-  // Ширину слайда, зазор и отступ ленты от края сетки держит CSS
-  // (--slide-w / --slide-gap на .plant-slider): на мобильной канве слайд
-  // другой, и дублировать его числом в JS значило бы править два места.
-  const cssNum = (name, fallback) => {
-    const v = parseFloat(getComputedStyle(track).getPropertyValue(name));
-    return Number.isFinite(v) ? v : fallback;
-  };
-  let SLIDE = 850; // ширина слайда в единицах макета
-  let GAP = 17; // зазор: второй слайд встаёт на 947 — в общую сетку блока
-  const EASE = 0.1; // сглаживание инерции
-  const DRAG = 1.5; // множитель перетаскивания
-  const IMG_SHIFT = 0.14; // горизонтальный ход картинки, доля ширины слайда
-  const IMG_SHIFT_Y = 0.06; // вертикальный ход от скролла страницы, доля высоты
-
-  // Появление ленты: три первых слайда (это всё, что попадает в кадр)
-  // выезжают из маски — ширина растёт слева направо, а фото внутри идёт
-  // навстречу лёгким параллаксом. Изинг и длительность те же, что у слайдера
-  // рулонов в конфигураторе, чтобы движение на сайте читалось одинаково.
-  const ENTER_TIME = 1;
-  const ENTER_STEP = 0.25; // пауза перед каждым следующим слайдом
-  // фото едет в сторону, обратную раскрытию маски: маска открывается
-  // слева направо, фото в это время подтягивается слева
-  const ENTER_SHIFT = -0.1; // ход фото, доля ширины слайда
-
-  if (window.CustomEase && !CustomEase.get('slideshow-wipe')) {
-    gsap.registerPlugin(CustomEase);
-    CustomEase.create('slideshow-wipe', '0.6, 0.08, 0.02, 0.99');
-  }
-  const ENTER_EASE = window.CustomEase ? 'slideshow-wipe' : 'power3.inOut';
-
-  // В кадре на старте три первых слайда и правый край последнего — он по
-  // модулю длины ленты встаёт слева от первого. Его тоже прячем, иначе
-  // обрезок проявляется раньше остальных.
-  const ENTER_SET = [slides.length - 1, 0, 1, 2];
-
-  // Прогресс появления держим в простых объектах, а не в стилях: раскладка
-  // переписывает transform картинки каждый кадр, и твин по ней бы затирался.
-  const enter = slides.map((_, i) => ({ v: ENTER_SET.includes(i) ? 0 : 1 }));
-
-  const state = { current: 0, last: 0, dragging: false, startX: 0, startAt: 0 };
-
-  let step = 0;
-  let total = 0;
-  let offsetLeft = 0;
-
-  // Левый край сетки берём у самого контейнера, а не считаем от 1440:
-  // на мобильной канве ширина сетки и поля другие, а результат нужен тот же —
-  // лента начинается вровень с заголовком блока
-  const grid = track.closest('section') && track.closest('section').querySelector('.container');
-
-  const measure = () => {
-    const k = rem();
-    SLIDE = cssNum('--slide-w', 850);
-    GAP = cssNum('--slide-gap', 17);
-    step = (SLIDE + GAP) * k;
-    total = step * slides.length;
-    // --slide-center: слайд шире экрана и стоит по его середине (мобильная
-    // ветка). Обычно же лента начинается от левого края сетки, вровень
-    // с заголовком блока.
-    offsetLeft = cssNum('--slide-center', 0)
-      ? (window.innerWidth - SLIDE * k) / 2
-      : grid
-        ? grid.getBoundingClientRect().left + parseFloat(getComputedStyle(grid).paddingLeft)
-        : (window.innerWidth - 1440 * k) / 2 + 80 * k;
-  };
-
-  // Каждый слайд встаёт на своё место по модулю длины ленты — она бесконечна
-  // в обе стороны и без склейки на стыке. Картинка внутри рамки едет от
-  // положения слайда относительно центра экрана.
-  const layout = () => {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const shift = IMG_SHIFT * SLIDE * rem();
-
-    // вертикальный параллакс от скролла: считаем положение ленты
-    // относительно центра экрана, ход — доля высоты слайда
-    const box = track.getBoundingClientRect();
-    const py = (box.top + box.height / 2 - vh / 2) / vh; // -1…1
-    const shiftY = -gsap.utils.clamp(-1, 1, py) * IMG_SHIFT_Y * box.height;
-    // Запас в два шага перед лентой: слайд «перепрыгивает» вправо только
-    // когда полностью ушёл за левый край. С запасом в один шаг он исчезал,
-    // ещё оставаясь краем на экране.
-    const before = step * 2;
-    slides.forEach((slide, i) => {
-      let x = (i * step - state.last + before) % total;
-      if (x < 0) x += total;
-      x -= before;
-      const left = x + offsetLeft;
-      slide.style.transform = 'translate3d(' + left + 'px, 0, 0)';
-
-      const e = enter[i].v;
-      const img = slide.querySelector('img');
-      if (img) {
-        const p = (left + step / 2 - vw / 2) / vw; // -1…1
-        const enterX = (1 - e) * ENTER_SHIFT * SLIDE * rem();
-        img.style.transform =
-          'translate3d(' + (-p * shift + enterX) + 'px, ' + shiftY + 'px, 0)';
-      }
-
-      // маска: ширина рамки растёт слева направо. Скругление остаётся за
-      // border-radius рамки — clip-path с ним пересекается, а не заменяет его
-      const frame = slide.firstElementChild;
-      if (e < 1) frame.style.clipPath = 'inset(0 ' + ((1 - e) * 100).toFixed(2) + '% 0 0)';
-      else if (frame.style.clipPath) frame.style.clipPath = '';
-    });
-  };
-
-  // Докатывание до сетки: после броска или прокрутки цель округляется до
-  // ближайшего слайда, и лента сама доезжает до раскладки из макета
-  // (первый слайд на 80, второй на 947).
-  const snap = () => {
-    if (!step) return;
-    state.current = Math.round(state.current / step) * step;
-  };
-
-  let wheelTimer = null;
-
-  const render = () => {
-    state.last += (state.current - state.last) * EASE;
-    if (Math.abs(state.current - state.last) < 0.01) state.last = state.current;
-    layout();
-  };
-
-  track.addEventListener('wheel', (e) => {
-    const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    if (horizontal) e.preventDefault(); // вертикальное колесо оставляем странице
-    state.current += horizontal ? e.deltaX : 0;
-    if (horizontal) {
-      clearTimeout(wheelTimer);
-      // колесо остановилось — подравниваем (на телефоне доводки нет)
-      wheelTimer = setTimeout(() => { if (!freeScroll.matches) snap(); }, 140);
-    }
-  }, { passive: false });
-
-  // На телефоне лента листается свободно, без доводки до слайда: пальцем
-  // удобнее остановиться где угодно, а защёлкивание на каждом отпускании
-  // ощущается как рывок. На десктопе доводка остаётся — там ввод дискретный
-  // (колесо, стрелки), и раскладка из макета держится на ней.
-  const freeScroll = window.matchMedia('(max-width: 991px)');
-
-  // скорость руки — нужна, чтобы после отпускания лента доезжала по инерции,
-  // а не вставала колом
-  let dragVel = 0;
-  let dragLast = 0;
-  let dragTime = 0;
-
-  track.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
-    state.dragging = true;
-    state.startX = e.clientX;
-    state.startAt = state.current;
-    dragVel = 0;
-    dragLast = e.clientX;
-    dragTime = performance.now();
-    track.setPointerCapture(e.pointerId);
-    track.classList.add('is--dragging');
-  });
-
-  track.addEventListener('pointermove', (e) => {
-    if (!state.dragging) return;
-    const now = performance.now();
-    const dt = now - dragTime || 16;
-    dragVel = ((e.clientX - dragLast) / dt) * -1; // px/мс в координатах ленты
-    dragLast = e.clientX;
-    dragTime = now;
-    state.current = state.startAt - (e.clientX - state.startX) * DRAG;
-  });
-
-  const release = () => {
-    if (!state.dragging) return;
-    state.dragging = false;
-    track.classList.remove('is--dragging');
-
-    if (freeScroll.matches) {
-      // бросок: сглаживание lerp само погасит его за несколько кадров
-      state.current += gsap.utils.clamp(-900, 900, dragVel * 260);
-      return;
-    }
-
-    snap();
-  };
-  track.addEventListener('pointerup', release);
-  track.addEventListener('pointercancel', release);
-  track.addEventListener('dragstart', (e) => e.preventDefault());
-
-  const prev = document.querySelector('[data-plant-prev]');
-  const next = document.querySelector('[data-plant-next]');
-  // кнопки всегда встают ровно на слайд, даже если лента была сдвинута
-  const go = (dir) => { state.current = (Math.round(state.current / step) + dir) * step; };
-
-  // Иконка стрелки ходит только вперёд: и наведение, и клик запускают один и тот
-  // же шаг — уходящая иконка уступает место копии. Назад анимация не
-  // отматывается: после хода строка мгновенно возвращается в начало, а копия
-  // неотличима от оригинала, поэтому возврата не видно.
-  const initNavIcon = (btn) => {
-    const icons = btn && btn.querySelector('.plant-nav__icons');
-    const first = icons && icons.querySelector('svg');
-    if (!first) return;
-
-    let busy = false;
-    const step = () => {
-      if (busy) return;
-      busy = true;
-      icons.classList.add('is--step');
-
-      icons.addEventListener('transitionend', function done(e) {
-        // ждём конца хода самой иконки, а не её копии
-        if (e.target !== first || e.propertyName !== 'transform') return;
-        icons.removeEventListener('transitionend', done);
-        icons.classList.add('is--instant');
-        icons.classList.remove('is--step');
-        void icons.offsetWidth; // сброс применяем без перехода
-        icons.classList.remove('is--instant');
-        busy = false;
+    const show = (i) => {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('is--active', k === current));
+      thumbs.forEach((t, k) => {
+        t.classList.toggle('is--active', k === current);
+        t.setAttribute('aria-current', k === current ? 'true' : 'false');
       });
     };
 
-    btn.addEventListener('mouseenter', step);
-    btn.addEventListener('click', step);
-  };
+    gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => show(current - 1));
+    gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => show(current + 1));
+    thumbs.forEach((t, k) => t.addEventListener('click', () => show(k)));
 
-  if (prev) prev.addEventListener('click', () => go(-1));
-  if (next) next.addEventListener('click', () => go(1));
-  initNavIcon(prev);
-  initNavIcon(next);
-
-  window.addEventListener('resize', () => {
-    measure();
-    layout();
-  });
-
-  measure();
-  layout();
-  gsap.ticker.add(render);
-
-  ScrollTrigger.create({
-    trigger: track,
-    start: 'top 85%',
-    once: true,
-    onEnter: () => {
-      gsap.to(ENTER_SET.map((i) => enter[i]), {
-        v: 1,
-        duration: ENTER_TIME,
-        ease: ENTER_EASE,
-        stagger: ENTER_STEP
-      });
-    }
+    // свайп: горизонтальный жест длиннее 40 листает, вертикаль отдаём странице
+    const stage = gallery.querySelector('.p-gallery__stage');
+    let x0 = null;
+    let y0 = null;
+    stage.addEventListener('touchstart', (e) => {
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      const dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
   });
 }
 
-
+// Страница продукта: выбор цвета рулона. Цвет пишем в data-color коробки,
+// картинку перекрашивает CSS (пока нет фото рулона в каждом цвете).
+function initSwatches() {
+  document.querySelectorAll('[data-swatches]').forEach((box) => {
+    const swatches = Array.from(box.querySelectorAll('[data-swatch]'));
+    swatches.forEach((sw) => {
+      sw.addEventListener('click', () => {
+        swatches.forEach((other) => {
+          const on = other === sw;
+          other.classList.toggle('is--active', on);
+          other.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        box.dataset.color = sw.dataset.swatch;
+      });
+    });
+  });
+}
 
 
 // ============================================================================
@@ -1609,8 +1405,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initFooterParallax();
   initMetricCounters();
-  initPlantSlider();
   initDeliveryGlobe();
+  initProductGallery();
+  initSwatches();
   initBlogFilter();
   initPostToc();
   initPostShare();

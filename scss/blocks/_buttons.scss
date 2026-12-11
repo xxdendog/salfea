@@ -231,3 +231,9 @@
     line-height: 24rem;
   }
 }
+
+// Синяя капсула (карточка товара): заливка — синий бренда, надпись белая
+.btn-calc.is--blue .btn-calc__pill {
+  background-color: $color-blue;
+  color: #fff;
+}

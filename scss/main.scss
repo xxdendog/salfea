@@ -37,9 +37,7 @@
 @use 'blocks/post';   // страница статьи
 
 // Страница продукта
-@use 'blocks/product-hero';
-@use 'blocks/reasons';
-@use 'blocks/configurator';
+@use 'blocks/product';    // все блоки страницы продукта (макет «Product»)
 
 // Блоки старой главной (process, clients, stm) и старой страницы продукта
 // (channels, showcase, request, supply) из проекта убраны — лежат
