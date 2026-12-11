@@ -3564,7 +3564,7 @@ html.lenis body {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: rgba(0, 0, 0, 0.4);
+  text-decoration-color: transparent;
   transition: text-decoration-color 0.3s var(--ease-main);
 }
 
@@ -3625,15 +3625,8 @@ html.lenis body {
   margin-top: 48rem;
   padding: 56rem;
   overflow: hidden;
-  background: linear-gradient(174deg, #000 0%, #002594 50%, #7993e4 100%);
+  background: #000 url("../assets/images/blog-cta-bg.svg") center/cover no-repeat;
   color: #fff;
-}
-.blog-cta::before {
-  content: "";
-  position: absolute;
-  inset: -40% -5% -60%;
-  background: url("../assets/images/contact-pattern.svg") center/100% auto no-repeat;
-  pointer-events: none;
 }
 .blog-cta + .blog-grid {
   margin-top: 48rem;

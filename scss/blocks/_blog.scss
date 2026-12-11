@@ -165,15 +165,16 @@
   min-height: 72rem;
 }
 
-// Заголовки — ссылки, поэтому подчёркнуты всегда: тонкая серая линия,
-// на ховере по карточке она становится чёрной. Подчёркивание текстовое,
-// а не рамкой — так оно идёт под каждой строкой многострочного заголовка.
+// Заголовки — ссылки: при наведении на карточку они подчёркиваются.
+// Подчёркивание текстовое, а не рамкой — так оно идёт под каждой строкой
+// многострочного заголовка. В покое линия прозрачная, поэтому появляется
+// плавно, а не щелчком.
 .blog-card__title,
 .blog-lead__title {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: rgba(0, 0, 0, 0.4);
+  text-decoration-color: transparent;
   transition: text-decoration-color 0.3s var(--ease-main);
 }
 
@@ -228,7 +229,8 @@
 
 // ------------------------------------------------------------ баннер-заявка
 // Плашка во всю сетку 1328x308, поля 56: слева подпись и заголовок, справа
-// (с 957) описание и кнопка. Фон — градиент и фигуры, как в блоке формы.
+// (с 957) описание и кнопка. Фон — градиент и фигура, вырезанные из макета
+// одним svg точно по размеру плашки (blog-cta-bg.svg).
 .blog-cta {
   position: relative;
   display: grid;
@@ -237,16 +239,8 @@
   margin-top: 48rem;
   padding: 56rem;
   overflow: hidden;
-  background: linear-gradient(174deg, #000 0%, #{$color-blue} 50%, #7993e4 100%);
+  background: #000 url('../assets/images/blog-cta-bg.svg') center / cover no-repeat;
   color: #fff;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -40% -5% -60%;
-    background: url('../assets/images/contact-pattern.svg') center / 100% auto no-repeat;
-    pointer-events: none;
-  }
 
   & + .blog-grid {
     margin-top: 48rem;
