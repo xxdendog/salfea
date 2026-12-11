@@ -124,8 +124,7 @@ function initGlobalParallax() {
 // Заголовки катятся словами в кадре, цифры первого экрана — побуквенно
 // вразнобой. Заголовок и описание первого экрана не анимируются: там катается
 // только логотип (initLogoRoll). Стили разметки — scss/blocks/_title-roll.scss.
-const TITLE_ROLL =
-  '.sec-title:not([data-features-text]), .blog-head__title, .post-title';
+const TITLE_ROLL = '.sec-title:not([data-features-text])';
 const CHAR_ROLL = '.hero-stats__value';
 
 // Тайминг и изинг одни на все текстовые перекаты, чтобы текст на сайте
@@ -134,6 +133,10 @@ const ROLL_TIME = 1;
 const ROLL_EASE = 'expo.inOut';
 
 function initTitleRoll() {
+  // На страницах блога (лента и статьи) текст не анимируется — так решил
+  // заказчик 11.12.2026: там читают, а не смотрят
+  if (document.body.classList.contains('page-blog')) return;
+
   const wordTargets = document.querySelectorAll(TITLE_ROLL);
   const charTargets = document.querySelectorAll(CHAR_ROLL);
   const total = wordTargets.length + charTargets.length;
