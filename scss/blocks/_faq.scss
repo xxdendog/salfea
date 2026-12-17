@@ -133,8 +133,19 @@
     display: none;
   }
 
+  // Вопрос — всегда одна строка, как в макете: трекинг чуть плотнее и зазор
+  // до стрелки 8 дают запас ~10 даже на самом длинном вопросе; если шрифт
+  // на устройстве шире, строка не переносится, а обрезается многоточием
+  .faq-item__q {
+    min-width: 0;
+    overflow: hidden;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
   .faq-item__head {
-    gap: 12rem;
+    gap: 8rem;
     height: auto;
     min-height: 55rem;
     padding: 16rem 0 15rem; // 56 вместе с линией 1px
