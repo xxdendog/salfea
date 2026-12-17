@@ -895,7 +895,7 @@ html.lenis body {
 
 @media (max-width: 991px) {
   .header {
-    padding-top: 22rem;
+    padding-top: calc(22rem + env(safe-area-inset-top));
   }
   .header-inner {
     min-height: 44rem;
@@ -1106,7 +1106,9 @@ html.lenis body {
   z-index: 1;
   flex-direction: column;
   justify-content: space-between;
-  padding: 120rem 20rem 40rem;
+  padding: calc(120rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: linear-gradient(173deg, #000 0%, #002594 60%, #3b56b8 100%);
   color: #fff;
   clip-path: inset(0 50% 0 50%);
@@ -1174,6 +1176,15 @@ html.lenis body {
   .burger {
     display: flex;
   }
+}
+@media (max-width: 991px) and (max-height: 700px) {
+  .mob-menu__nav a {
+    padding: 4rem 0;
+    font-size: 32rem;
+    line-height: 36rem;
+  }
+}
+@media (max-width: 991px) {
   .mob-menu {
     display: flex;
   }
@@ -1539,7 +1550,7 @@ html.lenis body {
   }
   .modal__close {
     --close-size: 26rem;
-    top: 22rem;
+    top: calc(22rem + env(safe-area-inset-top));
     right: 20rem;
     width: 44rem;
     height: 44rem;
@@ -1554,8 +1565,19 @@ html.lenis body {
     transform: none;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 72rem 20rem 32rem;
+    justify-content: flex-start;
+    padding: calc(72rem + env(safe-area-inset-top)) 20rem calc(32rem + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .modal-contacts > :nth-child(2),
+  .modal-callback > :nth-child(2),
+  .modal-soon > :nth-child(2) {
+    margin-top: auto;
+  }
+  .modal-contacts > :last-child,
+  .modal-callback > :last-child,
+  .modal-soon > :last-child {
+    margin-bottom: auto;
   }
   .modal-soon {
     justify-content: flex-start;
@@ -1565,8 +1587,12 @@ html.lenis body {
     flex-shrink: 0;
     height: 300rem;
   }
+  .modal-soon > :nth-child(2),
+  .modal-soon > :last-child {
+    margin-block: 0;
+  }
   .modal-soon__body {
-    padding: 28rem 20rem 32rem;
+    padding: 28rem 20rem calc(32rem + env(safe-area-inset-bottom));
   }
   .contact-row {
     gap: 12rem;
@@ -2286,13 +2312,15 @@ html.lenis body {
   .hero {
     display: flex;
     flex-direction: column;
-    min-height: 796rem;
+    min-height: 100vh;
+    min-height: 100svh;
   }
   .hero-bg img {
     top: -66rem;
     left: calc(50% - 587rem);
     width: 1174rem;
-    height: 928rem;
+    height: max(928rem, 100% + 66rem);
+    object-fit: cover;
   }
   .hero-screen {
     flex: 0 0 auto;
@@ -3477,17 +3505,26 @@ html.lenis body {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 32rem;
     margin-top: 32rem;
+    border-top: 0;
   }
+  .plant-col,
   .plant-col + .plant-col {
+    display: flex;
+    flex-direction: column;
     padding-top: 20rem;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
   }
+  .plant-col::before,
   .plant-col + .plant-col::before {
     display: none;
   }
   .plant-col__media {
-    height: 240rem;
-    margin-top: 24rem;
+    order: -1;
+    height: auto;
+    margin: 0 -20rem 20rem;
+  }
+  .plant-col__media img {
+    height: auto;
   }
 }
 .delivery {

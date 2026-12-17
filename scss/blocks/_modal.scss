@@ -395,7 +395,7 @@
   .modal__close {
     --close-size: 26rem;
 
-    top: 22rem;
+    top: calc(22rem + env(safe-area-inset-top));
     right: 20rem;
     width: 44rem;
     height: 44rem;
@@ -409,11 +409,24 @@
     max-height: none;
     overflow-y: auto;
     transform: none;
-    // содержимое держится середины экрана, пока помещается
+    // Окно по видимой высоте экрана (fixed с inset 0), с отступами под вырез
+    // и нижнюю полоску iPhone. Содержимое держится середины экрана, пока
+    // помещается, а если не помещается — начинается сверху и прокручивается.
+    // Центрируем автоматическими полями, а не justify-content: center — тот
+    // при переполнении срезал верх окна, и до первых полей было не долистать.
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 72rem 20rem 32rem;
+    justify-content: flex-start;
+    padding: calc(72rem + env(safe-area-inset-top)) 20rem calc(32rem + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+
+    > :nth-child(2) {
+      margin-top: auto;
+    }
+
+    > :last-child {
+      margin-bottom: auto;
+    }
   }
 
   // окно «в разработке»: картинка во всю ширину сверху, без полей
@@ -427,8 +440,13 @@
     height: 300rem;
   }
 
+  .modal-soon > :nth-child(2),
+  .modal-soon > :last-child {
+    margin-block: 0;
+  }
+
   .modal-soon__body {
-    padding: 28rem 20rem 32rem;
+    padding: 28rem 20rem calc(32rem + env(safe-area-inset-bottom));
   }
 
   .contact-row {

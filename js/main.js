@@ -73,6 +73,12 @@ function initGlobalParallax() {
     (context) => {
       const { isMobile, isMobileLandscape, isTablet, isDesktop } = context.conditions;
 
+      // На телефоне и планшете параллакса нет совсем (решение заказчика
+      // 17.12.2026: на мобильном он дёргался — страницу там крутит сам
+      // браузер, на своём потоке, и скраб от скролла за ним не успевает).
+      // Картинки стоят в покое, на своих местах из стилей.
+      if (isTablet) return undefined;
+
       const ctx = gsap.context(() => {
         document.querySelectorAll('[data-parallax="trigger"]').forEach((trigger) => {
           const disable = trigger.getAttribute('data-parallax-disable');
@@ -909,6 +915,11 @@ function initBackToTop() {
 // до «верх обёртки у верха экрана»; clamp держит точки внутри страницы, поэтому
 // на самом низу анимация всегда доходит до конца.
 function initFooterParallax() {
+  // только на десктопе: на телефоне параллакс отключён везде (см. initGlobalParallax)
+  gsap.matchMedia().add('(min-width: 992px)', () => buildFooterParallax());
+}
+
+function buildFooterParallax() {
   document.querySelectorAll('[data-footer-parallax]').forEach((el) => {
     const inner = el.querySelector('[data-footer-parallax-inner]');
     const dark = el.querySelector('[data-footer-parallax-dark]');

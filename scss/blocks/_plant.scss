@@ -98,9 +98,16 @@
     grid-template-columns: minmax(0, 1fr);
     row-gap: 32rem;
     margin-top: 32rem;
+    border-top: 0;
   }
 
+  // Колонка: линия сверху, фото над цифрой — как в карточках хитов.
+  // Фото во всю ширину экрана и в родной пропорции снимка, без обрезки:
+  // в коробке 240 с cover оно срезалось и на узком экране плохо читалось.
+  .plant-col,
   .plant-col + .plant-col {
+    display: flex;
+    flex-direction: column;
     padding-top: 20rem;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
 
@@ -110,7 +117,12 @@
   }
 
   .plant-col__media {
-    height: 240rem;
-    margin-top: 24rem;
+    order: -1;
+    height: auto;
+    margin: 0 (-$page-margin-mobile) 20rem;
+
+    img {
+      height: auto;
+    }
   }
 }

@@ -55,7 +55,13 @@
   z-index: 1;
   flex-direction: column;
   justify-content: space-between;
-  padding: 120rem 20rem 40rem;
+  // Отступы учитывают вырез и нижнюю полоску iPhone (safe-area, работает
+  // с viewport-fit=cover в мета-теге). Панель — по видимой высоте экрана:
+  // fixed с inset 0 на iOS и так берёт её; если пункты не влезают (iPhone SE
+  // с открытыми панелями браузера), у панели своя прокрутка.
+  padding: calc(120rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: linear-gradient(173deg, #000 0%, #{$color-blue} 60%, #3b56b8 100%);
   color: #fff;
 
@@ -134,6 +140,15 @@
 @include tablet {
   .burger {
     display: flex;
+  }
+
+  // на невысоких экранах пункты меню — пара 32/36 вместо 40/44
+  @media (max-height: 700px) {
+    .mob-menu__nav a {
+      padding: 4rem 0;
+      font-size: 32rem;
+      line-height: 36rem;
+    }
   }
 
   .mob-menu {
