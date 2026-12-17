@@ -87,18 +87,18 @@
 // описание 16/24 (строка не шире 300 — так переносы совпадают с макетом),
 // кнопка 60. Заголовок читается сплошным текстом, без перестановки частей.
 //
-// Высота — по видимой области экрана. На iPhone в Safari верх и низ заняты
-// панелями браузера, и экран, видимый при загрузке, — это 100svh (малый
-// вьюпорт: панели показаны). Первый экран занимает ровно его: лента и
-// заголовок сверху, кнопка прижата к низу видимой области с запасом под
-// нижнюю полоску (safe-area), промежутки сжимаются по высоте экрана. Если
-// содержимое всё же не влезает, секция растёт под него, а не обрезает.
+// Высота — во весь экран телефона. На iOS 26 нижняя панель Safari плавающая
+// и прозрачная, страница идёт под неё; малый вьюпорт (svh) заканчивается
+// над панелью, и под ней проглядывал следующий блок. Поэтому секция — по
+// большому вьюпорту (lvh, весь экран), ткань уходит под панель, а состав
+// экрана — как в макете: кнопка сразу под описанием, место под ней — ткань.
+// Если содержимое выше экрана, секция растёт под него.
 @include tablet {
   .hero {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    min-height: 100svh;
+    min-height: 100lvh;
   }
 
   // ткань 1174x928, по центру, приподнята на 66 — как в макете; на высоком
@@ -112,25 +112,19 @@
   }
 
   .hero-screen {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     height: auto;
     min-height: 0;
     max-height: none;
   }
 
-  // по макету 92 от верха; на невысоком экране — меньше (не ниже 68)
   .hero-marquee {
-    margin-top: clamp(68rem, 10.5svh, 92rem);
+    margin-top: 92rem;
   }
 
   .hero-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
-    padding-top: clamp(14rem, 4svh, 35rem);
-    padding-bottom: calc(24rem + env(safe-area-inset-bottom));
+    flex: 0 0 auto;
+    padding-top: 35rem;
   }
 
   .hero-title {
@@ -148,28 +142,14 @@
     width: auto;
     max-width: 300rem;
     margin-top: 16rem;
-    margin-bottom: 24rem;
     margin-left: 0;
     padding-bottom: 0;
   }
 
-  // кнопка — у нижнего края видимой области
   .hero-buttons {
     order: 3;
-    margin-top: auto;
-    padding-bottom: 0;
-  }
-
-  // Совсем низкий экран (iPhone SE с панелями Safari — около 550): описание
-  // убираем, иначе кнопка уходит под нижний край
-  @media (max-height: 620px) {
-    .hero-desc {
-      display: none;
-    }
-
-    .hero-title {
-      margin-bottom: 24rem;
-    }
+    margin-top: 28rem;
+    padding-bottom: 64rem;
   }
 }
 
