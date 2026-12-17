@@ -3998,6 +3998,32 @@ html.lenis body {
   margin-top: 64rem;
 }
 
+.post.is--doc .post-layout {
+  margin-top: 0;
+}
+.post.is--doc .post-head {
+  margin-left: 349rem;
+  text-align: left;
+}
+.post.is--doc .post-title {
+  max-width: 732rem;
+  margin: 10rem 0 0;
+}
+.post.is--doc .post-body {
+  margin-top: 48rem;
+}
+@media (max-width: 991px) {
+  .post.is--doc .post-head {
+    margin-left: 0;
+  }
+  .post.is--doc .post-aside {
+    margin: 28rem 0 0;
+  }
+  .post.is--doc .post-body {
+    margin-top: 32rem;
+  }
+}
+
 .post-news {
   margin-top: 60rem;
 }

@@ -176,6 +176,44 @@
   }
 }
 
+// ---------------------------------------------------------- документы
+// Политика и согласие (privacy.html, consent.html): заголовок стоит в колонке
+// текста по левому краю, а не по центру страницы, и оглавление слева
+// начинается на одной высоте с ним (со строкой даты редакции)
+.post.is--doc {
+  .post-layout {
+    margin-top: 0;
+  }
+
+  .post-head {
+    margin-left: 349rem; // над колонкой текста (405 от края экрана)
+    text-align: left;
+  }
+
+  .post-title {
+    max-width: 732rem;
+    margin: 10rem 0 0;
+  }
+
+  .post-body {
+    margin-top: 48rem;
+  }
+
+  @include tablet {
+    .post-head {
+      margin-left: 0;
+    }
+
+    .post-aside {
+      margin: 28rem 0 0;
+    }
+
+    .post-body {
+      margin-top: 32rem;
+    }
+  }
+}
+
 // ---------------------------------------------------------- последние новости
 .post-news {
   margin-top: 60rem;
