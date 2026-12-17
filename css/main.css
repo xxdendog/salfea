@@ -1703,6 +1703,15 @@ html.lenis body {
   }
 }
 
+.footer-requisites {
+  margin-top: 12rem;
+  font-size: 16rem;
+  font-weight: 500;
+  line-height: 20rem;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.5);
+}
+
 .footer-col__title {
   font-size: 16rem;
   font-weight: 600;
@@ -1769,7 +1778,7 @@ html.lenis body {
 
 .footer-bottom {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 20rem;
   padding-top: calc(26rem - 1px);
@@ -1823,6 +1832,11 @@ html.lenis body {
   .footer-address {
     max-width: none;
     margin-top: 16rem;
+  }
+  .footer-requisites {
+    margin-top: 8rem;
+    font-size: 14rem;
+    line-height: 22rem;
   }
   .footer-nav {
     margin-top: 14rem;
