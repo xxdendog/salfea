@@ -346,20 +346,80 @@
       color: rgba(255, 255, 255, 0.7);
     }
 
+    // Два фото карточки в одном широком окне 3:2 — в пропорции самих снимков
+    // (они горизонтальные), поэтому почти без обрезки. Фото сменяют друг
+    // друга плавным наплывом сами, без жеста: каждое по ~4 с; у карточек
+    // разный сдвиг цикла, чтобы стопка не мигала синхронно. Две точки внизу
+    // показывают, какое фото сейчас. Только opacity — дёшево для телефона.
     .features-pics {
       order: 4; // после описания (у него order 3 из общей мобильной ветки)
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10rem;
+      position: relative;
+      display: block;
+      aspect-ratio: 3 / 2;
       margin-top: 24rem;
+      overflow: hidden;
+      border-radius: 4rem;
 
       img {
+        position: absolute;
+        inset: 0;
         display: block;
         width: 100%;
-        aspect-ratio: 3 / 4;
+        height: 100%;
         object-fit: cover;
-        border-radius: 4rem;
+      }
+
+      img + img {
+        animation: features-pics-fade 8s var(--ease-main) infinite;
+        animation-delay: var(--pics-delay, 0s);
+      }
+
+      // точки-индикаторы: левая — первое фото, правая — второе
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        z-index: 1;
+        bottom: 12rem;
+        width: 6rem;
+        height: 6rem;
+        border-radius: 50%;
+        background-color: #fff;
+        animation: features-pics-dot 8s var(--ease-main) infinite;
+        animation-delay: var(--pics-delay, 0s);
+      }
+
+      &::before {
+        left: calc(50% - 9rem);
+      }
+
+      &::after {
+        left: calc(50% + 3rem);
+        animation-name: features-pics-dot-2;
       }
     }
+
+    .features-item:nth-child(2) .features-pics { --pics-delay: -2.7s; }
+    .features-item:nth-child(3) .features-pics { --pics-delay: -5.4s; }
   }
+}
+
+// второе фото карточки: проявляется, стоит, уходит (первое лежит под ним)
+@keyframes features-pics-fade {
+  0%, 40% { opacity: 0; }
+  50%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+// точка яркая, пока её фото на экране
+@keyframes features-pics-dot {
+  0%, 40% { opacity: 1; }
+  50%, 90% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@keyframes features-pics-dot-2 {
+  0%, 40% { opacity: 0.4; }
+  50%, 90% { opacity: 1; }
+  100% { opacity: 0.4; }
 }
