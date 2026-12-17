@@ -1653,7 +1653,7 @@ html.lenis body {
 }
 
 .footer {
-  padding: 64rem 0;
+  padding: 64rem 0 68rem;
   background-color: #000;
   color: #fff;
 }
@@ -1704,12 +1704,11 @@ html.lenis body {
 }
 
 .footer-requisites {
-  margin-top: 12rem;
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  margin-top: 14rem;
+  font-size: 14rem;
+  font-weight: 600;
+  line-height: 28rem;
   letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.5);
 }
 
 .footer-col__title {
