@@ -4565,34 +4565,91 @@ html.lenis body {
   margin-top: 40rem;
 }
 
-.p-options__roll {
+.p-options__stage {
   position: absolute;
-  left: calc(50% - 357rem);
-  top: 188rem;
-  width: 713rem;
+  inset: 0;
+  z-index: 0;
+}
+
+.p-options__inner {
+  z-index: 1;
+  pointer-events: none;
+}
+.p-options__inner > * {
+  pointer-events: auto;
+}
+
+.p-options__slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform;
+}
+.p-options__slide.is--current {
+  opacity: 1;
+}
+
+.p-options__slide-inner {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.p-options__bg {
+  position: absolute;
+  inset: 0;
+}
+.p-options__bg.is--blue {
+  background: linear-gradient(173deg, #000 0%, #002594 50%, #7993e4 100%);
+}
+.p-options__bg.is--blue img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1440rem;
+  height: 900rem;
+  max-width: none;
+  transform: translateX(-50%);
+}
+.p-options__bg.is--red {
+  background: linear-gradient(180deg, #580200 0%, #ae0b04 100%);
 }
 
 .p-options__img {
-  display: block;
-  width: 100%;
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - 357rem);
+  top: 188rem;
+  width: 713rem;
+  max-width: none;
   height: auto;
-  transition: opacity 0.5s var(--ease-main), filter 0.5s var(--ease-main);
 }
-.p-options__img.is--white {
+
+.p-options__snow {
   position: absolute;
   inset: 0;
-  opacity: 0;
+  z-index: 1;
+  font-size: 26rem;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-.p-options__roll[data-color=white] .p-options__img.is--white {
-  opacity: 1;
+.snowflake {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: 1em;
+  height: 1em;
+  color: #fff;
 }
-.p-options__roll[data-color=white] .p-options__img.is--color {
+.snowflake svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.snowflake.hidden {
   opacity: 0;
-}
-
-.p-options__roll[data-color=red] .p-options__img.is--color {
-  filter: hue-rotate(125deg) saturate(1.4);
 }
 
 .delivery-step__title.is--s {
@@ -4614,8 +4671,9 @@ html.lenis body {
 
 .p-swatches {
   position: absolute;
-  left: 252rem;
-  top: 580rem;
+  z-index: 3;
+  left: calc(50% - 105rem);
+  top: 768rem;
   display: flex;
   gap: 9rem;
   padding: 11rem;
@@ -4978,8 +5036,7 @@ html.lenis body {
     padding-block: 56rem 0;
   }
   .p-options__main,
-  .p-options__steps,
-  .p-options__roll {
+  .p-options__steps {
     position: relative;
     left: auto;
     top: auto;
@@ -4992,10 +5049,22 @@ html.lenis body {
     order: 2;
     margin-top: 40rem;
   }
-  .p-options__roll {
-    order: 3;
-    margin: 32rem auto 0;
+  .p-options__inner {
+    padding-bottom: 420rem;
+  }
+  .p-options__img {
+    left: calc(50% - 150rem);
+    top: auto;
+    bottom: -4rem;
     width: 300rem;
+  }
+  .p-options__bg.is--blue img {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    transform: none;
   }
   .p-options__desc {
     max-width: none;

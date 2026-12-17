@@ -24,7 +24,8 @@
  *                         слайдов, только от 992 — ниже обычная колонка),
  *                         initDeliveryGlobe (глобус и орбита в блоке доставки)
  *   Страница продукта     initProductGallery (галерея товара),
- *                         initSwatches (выбор цвета рулона)
+ *                         initOptionsSlider (слайдер рулонов и снег
+ *                         в блоке «Можно выбрать характеристики»)
  *   Блог                  initBlogMore («Загрузить ещё»),
  *                         initPostToc (оглавление статьи)
  *   Запуск                внизу файла
@@ -1247,21 +1248,211 @@ function initProductGallery() {
   });
 }
 
-// Страница продукта: выбор цвета рулона. Цвет пишем в data-color коробки,
-// картинку перекрашивает CSS (пока нет фото рулона в каждом цвете).
-function initSwatches() {
-  document.querySelectorAll('[data-swatches]').forEach((box) => {
-    const swatches = Array.from(box.querySelectorAll('[data-swatch]'));
-    swatches.forEach((sw) => {
-      sw.addEventListener('click', () => {
-        swatches.forEach((other) => {
-          const on = other === sw;
-          other.classList.toggle('is--active', on);
-          other.setAttribute('aria-checked', on ? 'true' : 'false');
-        });
-        box.dataset.color = sw.dataset.swatch;
-      });
+// Снег (osmo Snowflake Effect): снежинки сыплются внутри переданной коробки.
+// Каждая — копия шаблона [data-snowflake]: падает сверху вниз за 8–12 с,
+// по пути качается и чуть поворачивается, к концу пути гаснет. Сила снега
+// (0–10) — атрибут data-strength. Возвращает ручки start/stop: снег идёт,
+// только пока его слайд открыт и секция на экране. На старте коробка
+// засевается снежинками, которые уже в пути, — слайд открывается при идущем
+// снеге, а не с пустой картинкой. Перенесено из прежнего конфигуратора.
+const SNOW = {
+  fall: [8, 12],      // сколько секунд летит снежинка
+  scale: [0.3, 1.2],
+  opacity: [0.2, 1],
+  sway: [12, 60],     // размах покачивания в пикселях
+  swayTime: [1.6, 3.8],
+  turn: [-28, 28],
+  turnTime: [2.2, 5]
+};
+
+function initSnowflake(container) {
+  if (!container) return null;
+  const template = container.querySelector('[data-snowflake]');
+  if (!template) return null;
+
+  const strength = gsap.utils.clamp(0, 10, parseFloat(container.dataset.strength) || 0);
+  const rate = gsap.utils.mapRange(0, 10, 0.15, 5, strength);      // снежинок в секунду
+  const limit = Math.round(gsap.utils.mapRange(0, 10, 12, 180, strength));
+  const seed = Math.round(gsap.utils.mapRange(0, 10, 6, 60, strength));
+
+  let running = false;
+  let alive = 0;
+  let next = null;
+
+  // head — какую долю пути снежинка уже пролетела к моменту появления
+  const drop = (head = 0) => {
+    if (!running || alive >= limit) return;
+
+    const flake = template.cloneNode(true);
+    flake.classList.remove('hidden');
+    flake.style.willChange = 'transform, opacity';
+
+    // от краёв отступаем на размах качания, иначе у кромок снег реже
+    const sway = gsap.utils.random(...SNOW.sway, 0.1) * (0.6 + strength / 20);
+    const pad = Math.min(20, (sway / (container.clientWidth || 1)) * 100);
+    flake.style.left = `${gsap.utils.random(pad, 100 - pad, 0.1)}%`;
+    flake.style.opacity = gsap.utils.random(...SNOW.opacity, 0.001);
+
+    container.appendChild(flake);
+    alive++;
+
+    const h = container.clientHeight || window.innerHeight;
+    const time = gsap.utils.random(...SNOW.fall, 0.001);
+    const turn = gsap.utils.random(-12, 12, 0.1);
+    const swayTime = gsap.utils.random(...SNOW.swayTime, 0.001);
+    const turnTime = gsap.utils.random(...SNOW.turnTime, 0.001);
+    const tweens = [];
+
+    const done = () => {
+      tweens.forEach((t) => t && t.kill());
+      flake.remove();
+      alive--;
+    };
+
+    const fall = gsap.fromTo(
+      flake,
+      { y: -gsap.utils.random(30, Math.min(180, h * 0.25), 1), xPercent: -50, scale: gsap.utils.random(...SNOW.scale, 0.001), rotate: turn },
+      { y: h + gsap.utils.random(30, Math.min(220, h * 0.35), 1), ease: 'none', duration: time, onComplete: done }
+    );
+    const swayTween = gsap.fromTo(
+      flake,
+      { x: sway },
+      { x: -sway, ease: 'sine.inOut', duration: swayTime, repeat: Math.max(1, Math.floor(time / swayTime)), yoyo: true }
+    );
+    const turnTween = gsap.fromTo(
+      flake,
+      { rotate: turn },
+      { rotate: gsap.utils.random(...SNOW.turn, 0.1), ease: 'sine.inOut', duration: turnTime, repeat: Math.max(1, Math.floor(time / turnTime)), yoyo: true }
+    );
+    const left = time * (1 - head);
+    const fade = gsap.to(flake, { opacity: 0, duration: 1, ease: 'power1.out', delay: Math.max(0, left - 1) });
+    tweens.push(fall, swayTween, turnTween, fade);
+
+    if (head) {
+      fall.progress(head);
+      swayTween.totalProgress(gsap.utils.random(0, 1, 0.001));
+      turnTween.totalProgress(gsap.utils.random(0, 1, 0.001));
+    }
+  };
+
+  const schedule = () => {
+    if (!running) return;
+    const gap = 1 / rate;
+    next = gsap.delayedCall(gsap.utils.random(gap * 0.6, gap * 1.4, 0.001), () => {
+      drop();
+      schedule();
     });
+  };
+
+  return {
+    start() {
+      if (running) return;
+      running = true;
+      for (let i = 0; i < seed; i++) drop(gsap.utils.random(0, 0.9, 0.001));
+      schedule();
+    },
+    stop() {
+      if (!running) return;
+      running = false;
+      if (next) next.kill();
+      container.querySelectorAll('[data-snowflake]:not(.hidden)').forEach((el) => {
+        gsap.killTweensOf(el);
+        el.remove();
+      });
+      alive = 0;
+    }
+  };
+}
+
+
+// Слайдер рулонов в блоке «Можно выбрать характеристики» (страница продукта).
+// Приём прежнего конфигуратора (osmo Parallax Image Gallery): уходящий слайд
+// едет на 100% в сторону, его содержимое — на 50% навстречу, новый слайд
+// приходит с другой стороны тем же движением. Изинг и длительность те же,
+// что были: 'slideshow-wipe' (0.6, 0.08, 0.02, 0.99), 0.9 с. Направление —
+// по номеру слайда: дальше по списку кнопок — справа налево. Пока переход
+// идёт, новые нажатия не принимаются. Снег на своём слайде идёт, только
+// пока этот слайд открыт и блок на экране.
+function initOptionsSlider() {
+  const root = document.querySelector('[data-options]');
+  if (!root) return;
+
+  const slides = Array.from(root.querySelectorAll('[data-opt-slide]'));
+  const inners = Array.from(root.querySelectorAll('[data-opt-inner]'));
+  const switches = Array.from(root.querySelectorAll('[data-opt-switch]'));
+  const DURATION = 0.9;
+
+  if (window.CustomEase && !CustomEase.get('slideshow-wipe')) {
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create('slideshow-wipe', '0.6, 0.08, 0.02, 0.99');
+  }
+  const EASE = window.CustomEase ? 'slideshow-wipe' : 'power3.inOut';
+
+  let current = parseInt(root.dataset.slide, 10) || 0;
+  let animating = false;
+
+  const markSwitches = () => {
+    switches.forEach((b, n) => {
+      const on = n === current;
+      b.classList.toggle('is--active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  };
+  slides[current].classList.add('is--current');
+  markSwitches();
+
+  const snowBox = root.querySelector('[data-snowflake-container]');
+  const snow = initSnowflake(snowBox);
+  const snowSlide = snowBox ? slides.indexOf(snowBox.closest('[data-opt-slide]')) : -1;
+  let onScreen = false;
+  const syncSnow = () => {
+    if (!snow) return;
+    if (onScreen && current === snowSlide) snow.start();
+    else snow.stop();
+  };
+  if (snow) {
+    const seen = ScrollTrigger.create({
+      trigger: root,
+      start: 'top bottom',
+      end: 'bottom top',
+      onToggle: (self) => { onScreen = self.isActive; syncSnow(); }
+    });
+    onScreen = seen.isActive;
+    syncSnow();
+  }
+
+  const go = (target) => {
+    if (animating || target === current) return;
+    const direction = target > current ? 1 : -1;
+    const prev = current;
+    current = target;
+    animating = true;
+    root.dataset.slide = String(current);
+    markSwitches();
+
+    gsap.timeline({
+      defaults: { duration: DURATION, ease: EASE },
+      // снег на входящем слайде начинается вместе со шторкой, а на уходящем
+      // гаснет только после неё — иначе он обрывался бы посреди перехода
+      onStart: () => {
+        slides[current].classList.add('is--current');
+        if (current === snowSlide) syncSnow();
+      },
+      onComplete: () => {
+        slides[prev].classList.remove('is--current');
+        gsap.set([slides[prev], inners[prev]], { xPercent: 0 });
+        animating = false;
+        syncSnow();
+      }
+    })
+      .to(slides[prev], { xPercent: -direction * 100 }, 0)
+      .to(inners[prev], { xPercent: direction * 50 }, 0)
+      .fromTo(slides[current], { xPercent: direction * 100 }, { xPercent: 0 }, 0)
+      .fromTo(inners[current], { xPercent: -direction * 50 }, { xPercent: 0 }, 0);
+  };
+
+  switches.forEach((b) => {
+    b.addEventListener('click', () => go(parseInt(b.dataset.optSwitch, 10)));
   });
 }
 
@@ -1413,7 +1604,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMetricCounters();
   initDeliveryGlobe();
   initProductGallery();
-  initSwatches();
+  initOptionsSlider();
   initBlogMore();
   initPostToc();
 

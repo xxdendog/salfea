@@ -270,36 +270,113 @@
   margin-top: 40rem;
 }
 
-// Рулон 713 шириной стоит на 363 / 188 и уходит под нижний край секции
-.p-options__roll {
+// ------------------------------------------------ слайдер рулонов (блок 3)
+// Сцена во всю секцию, под текстом. Слайды лежат в одной ячейке и обрезают
+// своё содержимое; при смене слайд уезжает на 100%, его содержимое — на 50%
+// навстречу («шторка с параллаксом», initOptionsSlider). Фон у каждого слайда
+// свой и уезжает вместе с ним. Текст и пункты лежат выше сцены и пропускают
+// клики насквозь — до кнопок выбора, которые живут в самой сцене.
+.p-options__stage {
   position: absolute;
-  left: calc(50% - 357rem);
-  top: 188rem;
-  width: 713rem;
+  inset: 0;
+  z-index: 0;
 }
 
-// Белый и синий — два фото одного кадра, сменяются прозрачностью. Красного
-// фото нет: его даёт фильтр по синему
-.p-options__img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: opacity 0.5s var(--ease-main), filter 0.5s var(--ease-main);
+.p-options__inner {
+  z-index: 1;
+  pointer-events: none;
 
-  &.is--white {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
+  > * {
+    pointer-events: auto;
   }
 }
 
-.p-options__roll[data-color='white'] .p-options__img {
-  &.is--white { opacity: 1; }
-  &.is--color { opacity: 0; }
+.p-options__slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform;
+
+  &.is--current {
+    opacity: 1;
+  }
 }
 
-.p-options__roll[data-color='red'] .p-options__img.is--color {
-  filter: hue-rotate(125deg) saturate(1.4);
+.p-options__slide-inner {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.p-options__bg {
+  position: absolute;
+  inset: 0;
+
+  // синий фон с «бабочкой» — картинка из макета Delivery (1440x900, вектор);
+  // градиент под ней — на случай окна шире 1920, где картинка не дотягивает
+  &.is--blue {
+    background: linear-gradient(173deg, #000 0%, #{$color-blue} 50%, #7993e4 100%);
+
+    img {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 1440rem;
+      height: 900rem;
+      max-width: none;
+      transform: translateX(-50%);
+    }
+  }
+
+  // макет Delivery-2: красный сверху вниз, от тёмного к яркому
+  &.is--red {
+    background: linear-gradient(180deg, #580200 0%, #ae0b04 100%);
+  }
+}
+
+// Рулон 713 шириной стоит на 363 / 188 и уходит под нижний край секции.
+// Все три снимка в одном кадре, поэтому рулоны встают точка в точку.
+.p-options__img {
+  position: absolute;
+  z-index: 2; // поверх снега
+  left: calc(50% - 357rem);
+  top: 188rem;
+  width: 713rem;
+  max-width: none;
+  height: auto;
+}
+
+// Снег (osmo Snowflake Effect) — только на новогоднем слайде, за рулоном.
+// Снежинки создаёт JS копиями шаблона; размер в em, чтобы весь снег
+// масштабировался кеглем контейнера.
+.p-options__snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  font-size: 26rem;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: 1em;
+  height: 1em;
+  color: #fff;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  // шаблон, с которого снимаются копии, сам не виден
+  &.hidden {
+    opacity: 0;
+  }
 }
 
 // Пункты справа — компонент шагов доставки, заголовок мельче (28/36):
@@ -315,8 +392,9 @@
 // Переключатель цвета: капсула 210x80 с обводкой, три кружка 56
 .p-swatches {
   position: absolute;
-  left: 252rem;
-  top: 580rem;
+  z-index: 3;
+  left: calc(50% - 105rem); // 615 на макете 1440
+  top: 768rem;
   display: flex;
   gap: 9rem;
   padding: 11rem;
@@ -659,8 +737,7 @@
   }
 
   .p-options__main,
-  .p-options__steps,
-  .p-options__roll {
+  .p-options__steps {
     position: relative;
     left: auto;
     top: auto;
@@ -669,7 +746,18 @@
 
   .p-options__main { order: 1; }
   .p-options__steps { order: 2; margin-top: 40rem; }
-  .p-options__roll { order: 3; margin: 32rem auto 0; width: 300rem; }
+  // Сцена на телефоне тоже во всю секцию (фон и снег за текстом, без шва),
+  // рулон 300 по центру внизу: место под него держит нижний отступ контейнера
+  .p-options__inner { padding-bottom: 420rem; }
+  .p-options__img { left: calc(50% - 150rem); top: auto; bottom: -4rem; width: 300rem; }
+  .p-options__bg.is--blue img {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    transform: none;
+  }
 
   .p-options__desc {
     max-width: none;
