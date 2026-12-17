@@ -100,7 +100,8 @@
 // Линия и подвал: текст в 26 от верха линии, как у остальных рядов с линией
 .footer-bottom {
   display: flex;
-  align-items: center;
+  // справа две строки, ссылки слева встают по нижней
+  align-items: flex-end;
   justify-content: space-between;
   gap: 20rem;
   padding-top: calc(26rem - 1px);
@@ -122,6 +123,17 @@
 .footer-bottom__left {
   display: flex;
   gap: 28rem;
+}
+
+// Справа — правообладатель и оговорка про оферту: опт идёт по расчёту,
+// цены на сайте не предложение заключить договор (ст. 437 ГК РФ)
+.footer-bottom__right {
+  @include type.small;
+  color: $color-muted-light;
+  text-align: right;
+  // в конце страницы здесь же стоит кнопка «наверх» (64 в 40 от края),
+  // текст держим левее неё с зазором 20
+  padding-right: 68rem;
 }
 
 // ---------------------------------------------------------------- мобильный
@@ -173,19 +185,26 @@
     }
   }
 
-  // Ссылки идут столбиком, и шаг между ними один и тот же: две лежат
-  // в .footer-bottom__left, третья — соседний элемент строки, поэтому
-  // зазоры обоих контейнеров должны совпадать
+  // Нижняя строка в столбик: две ссылки документов, под ними с отступом
+  // правообладатель и оговорка про оферту
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
     gap: 6rem;
     padding-top: 18rem;
 
-    a {
+    a,
+    .footer-bottom__right {
       font-size: 14rem;
       line-height: 22rem;
     }
+  }
+
+  // кнопка «наверх» на телефоне 48 в 20 от края, поле контейнера тоже 20
+  .footer-bottom__right {
+    margin-top: 12rem;
+    padding-right: 60rem;
+    text-align: left;
   }
 
   .footer-bottom__left {
