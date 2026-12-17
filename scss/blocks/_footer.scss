@@ -143,68 +143,89 @@
 }
 
 // ---------------------------------------------------------------- мобильный
-// Три колонки встают друг под другом. Нижняя строка тоже в колонку: там
-// четыре ссылки, и в строку они на 350 не помещаются.
+// Макет «1» (подвал 402x746, 17.12.2026): колонки с лого, адресом и
+// реквизитами на телефоне нет — сразу «Разделы:» (пункты 32/40, текущая
+// страница белая, остальные приглушены), «Контакты:» с телефоном и почтой
+// 20/36 и мессенджерами 16/32, линия и три строки 14/30. Состав тот же,
+// что в мобильном меню. Поля 56, снизу запас под нижнюю полоску iPhone.
 @include tablet {
   .footer {
-    padding: 56rem 0 32rem;
+    padding: 56rem 0 calc(52rem + env(safe-area-inset-bottom));
   }
 
   .footer-top {
     display: flex;
     flex-direction: column;
-    gap: 36rem;
-    padding-bottom: 36rem;
+    gap: 40rem;
+    padding-bottom: 33rem;
+  }
+
+  .footer-col:first-child {
+    display: none;
   }
 
   .footer-col:not(:first-child) {
     padding-top: 0;
   }
 
-  .footer-logo {
-    width: 104rem;
-  }
-
-  .footer-address {
-    max-width: none;
-    margin-top: 16rem;
-  }
-
-  // кегли — пары мобильного макета «Main» из системы стилей (16/24, 14, 13/21)
-  .footer-requisites {
-    margin-top: 8rem;
-  }
-
   .footer-nav {
     margin-top: 12rem;
 
     a {
-      line-height: 24rem; // на десктопе строки ссылок 36
+      font-size: 32rem;
+      font-weight: 600;
+      line-height: 40rem;
+      letter-spacing: -0.03em;
+      color: $color-muted-light;
+
+      &[aria-current='page'] {
+        color: #fff;
+      }
     }
   }
 
-  .footer-messengers {
-    margin-top: 16rem;
+  // контакты лежат в той же .footer-nav — возвращаем им свой вид
+  .footer-contacts a {
+    font-size: 20rem;
+    font-weight: 500;
+    line-height: 36rem;
+    letter-spacing: 0;
+    color: #fff;
   }
 
-  // Нижняя строка в столбик: две ссылки документов, под ними с отступом
-  // правообладатель
+  .footer-messengers {
+    margin-top: 18rem;
+    gap: 0;
+
+    a {
+      height: 32rem;
+      gap: 16rem;
+      line-height: 32rem;
+    }
+  }
+
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6rem;
-    padding-top: 18rem;
+    gap: 0;
+    padding-top: 16rem;
+    border-top-color: rgba(255, 255, 255, 0.5);
+
+    a,
+    .footer-bottom__right {
+      font-size: 14rem;
+      line-height: 30rem;
+    }
   }
 
   // кнопка «наверх» на телефоне 48 в 20 от края, поле контейнера тоже 20
   .footer-bottom__right {
-    margin-top: 12rem;
     padding-right: 60rem;
     text-align: left;
   }
 
   .footer-bottom__left {
     flex-direction: column;
-    gap: 6rem;
+    gap: 0;
   }
 }

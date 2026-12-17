@@ -139,15 +139,14 @@
            На десктопе скрыто, пункты дублируют шапку. -->
       <div class="mob-menu" id="mob-menu" data-mob-menu data-lenis-prevent aria-hidden="true">
         <nav class="mob-menu__nav">
-          <a href="index.html" data-mob-link>Главная</a>
+          <a href="index.html" data-mob-link aria-current="page">Главная</a>
           <a href="product.html" data-mob-link>Продукты</a>
-          <a href="#" data-mob-link>Торговая марка</a>
           <a href="index.html#production" data-mob-link>Производство</a>
-          <a href="index.html#logistics" data-mob-link>Доставка</a>
           <a href="index.html#faq" data-mob-link>FAQ</a>
           <a href="blog.html" data-mob-link>Блог</a>
         </nav>
         <div class="mob-menu__foot" data-mob-link>
+          <p class="mob-menu__label">Контакты:</p>
           <a class="mob-menu__contact" href="tel:+375447703000">+375 (44) 770-30-00</a>
           <a class="mob-menu__contact" href="mailto:groupcorvette@gmail.com">groupcorvette@gmail.com</a>
           <div class="mob-menu__messengers">
@@ -531,7 +530,7 @@
     <div class="container">
       <div class="sec-head">
         <div class="sec-head__main">
-          <p class="sec-label">Производственная площадка «Корвет Групп».</p>
+          <p class="sec-label">Производственная площадка<span class="only-desktop"> «Корвет Групп».</span></p>
           <h2 class="sec-title">Топ-1 производитель <br>в&nbsp;Средней Азии товаров <span class="sec-title__muted">из&nbsp;микрофибры</span></h2>
         </div>
         <p class="sec-note">Собственное производство в&nbsp;Кыргызстане: от&nbsp;изготовления и&nbsp;обработки полотна до&nbsp;готового продукта и&nbsp;упаковки.</p>
@@ -605,7 +604,7 @@
 
       <div class="delivery-main">
         <p class="sec-label is--xl">Предприятие расположено в&nbsp;СЭЗ «Бишкек»</p>
-        <h2 class="sec-title">Организуем поставку <br>от&nbsp;производства до&nbsp;вашего <span class="sec-title__muted">склада</span></h2>
+        <h2 class="sec-title">Организуем поставку <br><span class="only-desktop">от&nbsp;производства </span><span class="delivery-title__tail">до&nbsp;вашего <span class="sec-title__muted">склада</span></span></h2>
         <p class="delivery-desc">Россия, Беларусь, Казахстан и&nbsp;страны ЕАЭС. А&nbsp;также организуем поставки в&nbsp;другие страны мира!</p>
         <div class="delivery-actions btn-row">
           <a href="#" class="btn-calc" data-modal-open="#modal-callback">
@@ -666,7 +665,7 @@
           <div class="faq-item">
             <button class="faq-item__head" type="button" aria-expanded="false">
               <span class="faq-item__num">02</span>
-              <span class="faq-item__q">Можно ли&nbsp;выпустить товар под&nbsp;нашей торговой маркой?</span>
+              <span class="faq-item__q">Можно ли&nbsp;выпустить товар под&nbsp;<span class="only-desktop">нашей торговой маркой?</span><span class="only-mobile">СТМ</span></span>
               <img src="assets/images/icon-chevron.svg" alt="" width="32" height="32">
             </button>
             <div class="faq-item__body">
@@ -724,9 +723,10 @@
             <div class="footer-col">
               <p class="footer-col__title">Разделы:</p>
               <nav class="footer-nav">
+                <a href="index.html" class="only-mobile" aria-current="page">Главная</a>
                 <a href="#products">Продукты</a>
                 <a href="#production">Производство</a>
-                <a href="#logistics">Доставка</a>
+                <a href="#logistics" class="only-desktop">Доставка</a>
                 <a href="#faq">FAQ</a>
                 <a href="blog.html">Блог</a>
               </nav>
@@ -756,7 +756,7 @@
               <a href="privacy.html">Политика конфиденциальности</a>
               <a href="consent.html">Согласие на&nbsp;обработку данных</a>
             </div>
-            <p class="footer-bottom__right">© 2027 ОсОО «Корвет Групп»</p>
+            <p class="footer-bottom__right"><span class="only-desktop">© 2027 ОсОО «Корвет Групп»</span><span class="only-mobile">©2027 «Корвет Групп»</span></p>
           </div>
         </div>
       </footer>

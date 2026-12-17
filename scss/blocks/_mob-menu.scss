@@ -54,15 +54,15 @@
   // оставаться поверх панели, иначе её нечем закрыть
   z-index: 1;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   // Отступы учитывают вырез и нижнюю полоску iPhone (safe-area, работает
   // с viewport-fit=cover в мета-теге). Панель — по видимой высоте экрана:
   // fixed с inset 0 на iOS и так берёт её; если пункты не влезают (iPhone SE
   // с открытыми панелями браузера), у панели своя прокрутка.
-  padding: calc(120rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
+  padding: calc(162rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: linear-gradient(173deg, #000 0%, #{$color-blue} 60%, #3b56b8 100%);
+  background-color: #000; // макет меню 13317 — чёрная панель
   color: #fff;
 
   // Раскрытие — то же движение, что у попапов: подложка расходится из центра
@@ -78,22 +78,24 @@
   pointer-events: auto;
 }
 
+// Пункты по макету 13317: пара 40/52, текущая страница белая, остальные
+// приглушены. Ниже — «Контакты:», телефон и почта 20/36, мессенджеры 16/32
+// с иконкой 20 (текст на 36 от края иконки) — тот же состав, что в подвале.
 .mob-menu__nav {
   display: flex;
   flex-direction: column;
-  gap: 4rem;
 
   a {
-    // Крупная строка — главный приём мобильного меню: пункт читается
-    // с расстояния вытянутой руки и в него легко попасть пальцем
     display: block;
-    padding: 6rem 0;
-    // пара 40/44 из макета «Main» — как заголовки секций
     font-size: 40rem;
     font-weight: 600;
-    line-height: 44rem;
+    line-height: 52rem;
     letter-spacing: -0.03em;
-    color: #fff;
+    color: $color-muted-light;
+
+    &[aria-current='page'] {
+      color: #fff;
+    }
 
     // стартовое состояние для выезда строк (ставит JS через GSAP)
     will-change: transform, opacity;
@@ -103,37 +105,45 @@
 .mob-menu__foot {
   display: flex;
   flex-direction: column;
-  gap: 10rem;
-  padding-top: 28rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  margin-top: 40rem;
 }
 
-.mob-menu__contact {
+.mob-menu__label {
   font-size: 16rem;
   font-weight: 500;
   line-height: 24rem;
+  color: $color-muted-light;
+}
+
+.mob-menu__contact {
+  font-size: 20rem;
+  font-weight: 500;
+  line-height: 36rem;
   color: #fff;
+}
+
+.mob-menu__label + .mob-menu__contact {
+  margin-top: 12rem;
 }
 
 .mob-menu__messengers {
   display: flex;
-  flex-wrap: wrap;
-  gap: 18rem;
-  margin-top: 8rem;
+  flex-direction: column;
+  margin-top: 18rem;
 
   a {
     display: inline-flex;
     align-items: center;
-    gap: 8rem;
+    gap: 16rem;
     font-size: 16rem;
-    font-weight: 500;
-    line-height: 24rem;
-    color: $color-muted-light;
+    font-weight: 600;
+    line-height: 32rem;
+    color: #fff;
   }
 
   img {
-    width: 18rem;
-    height: 18rem;
+    width: 20rem;
+    height: 20rem;
   }
 }
 
@@ -142,12 +152,11 @@
     display: flex;
   }
 
-  // на невысоких экранах пункты меню — пара 32/36 вместо 40/44
-  @media (max-height: 700px) {
+  // на невысоких экранах пункты меню — пара 32/40 (как в подвале)
+  @media (max-height: 640px) {
     .mob-menu__nav a {
-      padding: 4rem 0;
       font-size: 32rem;
-      line-height: 36rem;
+      line-height: 40rem;
     }
   }
 

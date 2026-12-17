@@ -113,24 +113,31 @@
 
   .faq .faq-title {
     max-width: none;
-    margin-top: 10rem;
+    margin-top: 8rem;
   }
 
   .faq-note {
-    max-width: none;
-    margin-top: 16rem;
+    max-width: 320rem;
+    margin-top: 12rem;
+    color: $color-muted-dark;
   }
 
+  // Макет «1»: вопросы без номеров, строка 56 (16/24 и поля по 16),
+  // от описания до списка 40
   .faq-list {
     width: 100%;
-    margin-top: 28rem;
+    margin-top: 40rem;
+  }
+
+  .faq-item__num {
+    display: none;
   }
 
   .faq-item__head {
     gap: 12rem;
     height: auto;
-    min-height: 56rem;
-    padding: 14rem 0;
+    min-height: 55rem;
+    padding: 16rem 0 15rem; // 56 вместе с линией 1px
 
     img {
       width: 24rem;
@@ -140,6 +147,6 @@
 
   .faq-item__body p {
     max-width: none;
-    padding: 0 0 18rem 32rem;
+    padding: 0 0 18rem;
   }
 }

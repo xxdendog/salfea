@@ -165,11 +165,11 @@
           <a href="../index.html" data-mob-link>Главная</a>
           <a href="../product.html" data-mob-link>Продукты</a>
           <a href="../index.html#production" data-mob-link>Производство</a>
-          <a href="../index.html#logistics" data-mob-link>Доставка</a>
           <a href="../index.html#faq" data-mob-link>FAQ</a>
-          <a href="../blog.html" data-mob-link>Блог</a>
+          <a href="../blog.html" data-mob-link aria-current="page">Блог</a>
         </nav>
         <div class="mob-menu__foot" data-mob-link>
+          <p class="mob-menu__label">Контакты:</p>
           <a class="mob-menu__contact" href="tel:+375447703000">+375 (44) 770-30-00</a>
           <a class="mob-menu__contact" href="mailto:groupcorvette@gmail.com">groupcorvette@gmail.com</a>
           <div class="mob-menu__messengers">
@@ -289,11 +289,12 @@
             <div class="footer-col">
               <p class="footer-col__title">Разделы:</p>
               <nav class="footer-nav">
+                <a href="../index.html" class="only-mobile">Главная</a>
                 <a href="../index.html#products">Продукты</a>
                 <a href="../index.html#production">Производство</a>
-                <a href="../index.html#logistics">Доставка</a>
+                <a href="../index.html#logistics" class="only-desktop">Доставка</a>
                 <a href="../index.html#faq">FAQ</a>
-                <a href="../blog.html">Блог</a>
+                <a href="../blog.html" aria-current="page">Блог</a>
               </nav>
             </div>
             <div class="footer-col">
@@ -321,7 +322,7 @@
               <a href="../privacy.html">Политика конфиденциальности</a>
               <a href="../consent.html">Согласие на&nbsp;обработку данных</a>
             </div>
-            <p class="footer-bottom__right">© 2027 ОсОО «Корвет Групп»</p>
+            <p class="footer-bottom__right"><span class="only-desktop">© 2027 ОсОО «Корвет Групп»</span><span class="only-mobile">©2027 «Корвет Групп»</span></p>
           </div>
         </div>
       </footer>

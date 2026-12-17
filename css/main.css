@@ -147,6 +147,16 @@ html.lenis body {
   border: 0;
 }
 
+@media (min-width: 992px) {
+  .only-mobile {
+    display: none !important;
+  }
+}
+@media (max-width: 991px) {
+  .only-desktop {
+    display: none !important;
+  }
+}
 [data-underline-link] {
   position: relative;
   text-decoration: none;
@@ -1105,11 +1115,11 @@ html.lenis body {
   inset: 0;
   z-index: 1;
   flex-direction: column;
-  justify-content: space-between;
-  padding: calc(120rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
+  justify-content: flex-start;
+  padding: calc(162rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: linear-gradient(173deg, #000 0%, #002594 60%, #3b56b8 100%);
+  background-color: #000;
   color: #fff;
   clip-path: inset(0 50% 0 50%);
   transition: clip-path 0.8s var(--ease-main);
@@ -1124,52 +1134,63 @@ html.lenis body {
 .mob-menu__nav {
   display: flex;
   flex-direction: column;
-  gap: 4rem;
 }
 .mob-menu__nav a {
   display: block;
-  padding: 6rem 0;
   font-size: 40rem;
   font-weight: 600;
-  line-height: 44rem;
+  line-height: 52rem;
   letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.5);
+}
+.mob-menu__nav a[aria-current=page] {
   color: #fff;
+}
+.mob-menu__nav a {
   will-change: transform, opacity;
 }
 
 .mob-menu__foot {
   display: flex;
   flex-direction: column;
-  gap: 10rem;
-  padding-top: 28rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  margin-top: 40rem;
 }
 
-.mob-menu__contact {
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 24rem;
-  color: #fff;
-}
-
-.mob-menu__messengers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18rem;
-  margin-top: 8rem;
-}
-.mob-menu__messengers a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8rem;
+.mob-menu__label {
   font-size: 16rem;
   font-weight: 500;
   line-height: 24rem;
   color: rgba(255, 255, 255, 0.5);
 }
+
+.mob-menu__contact {
+  font-size: 20rem;
+  font-weight: 500;
+  line-height: 36rem;
+  color: #fff;
+}
+
+.mob-menu__label + .mob-menu__contact {
+  margin-top: 12rem;
+}
+
+.mob-menu__messengers {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18rem;
+}
+.mob-menu__messengers a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16rem;
+  font-size: 16rem;
+  font-weight: 600;
+  line-height: 32rem;
+  color: #fff;
+}
 .mob-menu__messengers img {
-  width: 18rem;
-  height: 18rem;
+  width: 20rem;
+  height: 20rem;
 }
 
 @media (max-width: 991px) {
@@ -1177,11 +1198,10 @@ html.lenis body {
     display: flex;
   }
 }
-@media (max-width: 991px) and (max-height: 700px) {
+@media (max-width: 991px) and (max-height: 640px) {
   .mob-menu__nav a {
-    padding: 4rem 0;
     font-size: 32rem;
-    line-height: 36rem;
+    line-height: 40rem;
   }
 }
 @media (max-width: 991px) {
@@ -1765,21 +1785,25 @@ html.lenis body {
   }
   .faq .faq-title {
     max-width: none;
-    margin-top: 10rem;
+    margin-top: 8rem;
   }
   .faq-note {
-    max-width: none;
-    margin-top: 16rem;
+    max-width: 320rem;
+    margin-top: 12rem;
+    color: rgba(0, 0, 0, 0.5);
   }
   .faq-list {
     width: 100%;
-    margin-top: 28rem;
+    margin-top: 40rem;
+  }
+  .faq-item__num {
+    display: none;
   }
   .faq-item__head {
     gap: 12rem;
     height: auto;
-    min-height: 56rem;
-    padding: 14rem 0;
+    min-height: 55rem;
+    padding: 16rem 0 15rem;
   }
   .faq-item__head img {
     width: 24rem;
@@ -1787,7 +1811,7 @@ html.lenis body {
   }
   .faq-item__body p {
     max-width: none;
-    padding: 0 0 18rem 32rem;
+    padding: 0 0 18rem;
   }
 }
 .footer-wrap {
@@ -2003,50 +2027,68 @@ html.lenis body {
 
 @media (max-width: 991px) {
   .footer {
-    padding: 56rem 0 32rem;
+    padding: 56rem 0 calc(52rem + env(safe-area-inset-bottom));
   }
   .footer-top {
     display: flex;
     flex-direction: column;
-    gap: 36rem;
-    padding-bottom: 36rem;
+    gap: 40rem;
+    padding-bottom: 33rem;
+  }
+  .footer-col:first-child {
+    display: none;
   }
   .footer-col:not(:first-child) {
     padding-top: 0;
-  }
-  .footer-logo {
-    width: 104rem;
-  }
-  .footer-address {
-    max-width: none;
-    margin-top: 16rem;
-  }
-  .footer-requisites {
-    margin-top: 8rem;
   }
   .footer-nav {
     margin-top: 12rem;
   }
   .footer-nav a {
-    line-height: 24rem;
+    font-size: 32rem;
+    font-weight: 600;
+    line-height: 40rem;
+    letter-spacing: -0.03em;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .footer-nav a[aria-current=page] {
+    color: #fff;
+  }
+  .footer-contacts a {
+    font-size: 20rem;
+    font-weight: 500;
+    line-height: 36rem;
+    letter-spacing: 0;
+    color: #fff;
   }
   .footer-messengers {
-    margin-top: 16rem;
+    margin-top: 18rem;
+    gap: 0;
+  }
+  .footer-messengers a {
+    height: 32rem;
+    gap: 16rem;
+    line-height: 32rem;
   }
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6rem;
-    padding-top: 18rem;
+    gap: 0;
+    padding-top: 16rem;
+    border-top-color: rgba(255, 255, 255, 0.5);
+  }
+  .footer-bottom a,
+  .footer-bottom .footer-bottom__right {
+    font-size: 14rem;
+    line-height: 30rem;
   }
   .footer-bottom__right {
-    margin-top: 12rem;
     padding-right: 60rem;
     text-align: left;
   }
   .footer-bottom__left {
     flex-direction: column;
-    gap: 6rem;
+    gap: 0;
   }
 }
 .back-top {
@@ -3566,21 +3608,43 @@ html.lenis body {
   .plant--main {
     padding: 56rem 0;
   }
+  .plant--main .sec-note {
+    max-width: 300rem;
+  }
   .plant-row {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 32rem;
-    margin-top: 32rem;
+    row-gap: 0;
+    margin-top: 39rem;
+    border-top: 0;
   }
+  .plant-col,
   .plant-col + .plant-col {
-    padding-top: 20rem;
+    display: flex;
+    flex-direction: column;
+    padding: 24rem 0 27rem;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
   }
+  .plant-col::before,
   .plant-col + .plant-col::before {
     display: none;
   }
+  .plant-col:last-child {
+    padding-bottom: 0;
+  }
   .plant-col__media {
+    order: -1;
     height: 240rem;
-    margin-top: 24rem;
+    margin: 0 0 24rem;
+  }
+  .plant-col__value {
+    margin-top: calc(8rem - 0.15em);
+    font-size: 40rem;
+    font-weight: 600;
+    line-height: 44rem;
+    letter-spacing: -0.02em;
+  }
+  .plant-col__desc {
+    max-width: 300rem;
   }
 }
 .delivery {
@@ -3840,7 +3904,11 @@ html.lenis body {
     height: auto;
     padding-block: 56rem;
   }
+  .delivery-title__tail {
+    color: rgba(255, 255, 255, 0.5);
+  }
   .delivery .sec-title__muted {
+    display: inline;
     color: inherit;
   }
   .delivery-main {
@@ -3849,21 +3917,20 @@ html.lenis body {
   .delivery-globe {
     order: 2;
   }
-  .delivery-list {
-    order: 3;
-  }
   .delivery-steps {
     order: 4;
   }
+  .delivery-list {
+    display: none;
+  }
   .delivery-main,
-  .delivery-list,
   .delivery-steps {
     position: static;
     width: auto;
   }
   .delivery-desc {
-    max-width: none;
-    margin-top: 20rem;
+    max-width: 320rem;
+    margin-top: 12rem;
   }
   .delivery-actions {
     margin-top: 28rem;
@@ -3872,35 +3939,37 @@ html.lenis body {
     position: relative;
     left: auto;
     top: auto;
-    width: 350rem;
-    height: 350rem;
-    margin: 40rem auto 8rem;
+    width: 365rem;
+    height: 365rem;
+    margin: 39rem auto 0;
   }
   .delivery-globe__sphere {
-    width: 262rem;
-    height: 262rem;
+    width: 272rem;
+    height: 272rem;
   }
   .globe {
-    width: 300rem;
-  }
-  .delivery-list {
-    margin-top: 32rem;
-  }
-  .delivery-list li {
-    height: auto;
-    min-height: 32rem;
+    width: 311rem;
   }
   .delivery-steps {
-    gap: 32rem;
-    margin-top: 40rem;
+    gap: 28rem;
+    margin-top: 39rem;
   }
   .delivery-step {
     min-height: 0;
   }
-  .delivery-step__title {
-    margin-top: 10rem;
+  .delivery-step__num {
+    font-size: 16rem;
+    line-height: 24rem;
+  }
+  .delivery-step__title,
+  .delivery-step__title.is--s {
+    margin-top: 8rem;
+    font-size: 24rem;
+    line-height: 32rem;
+    letter-spacing: -0.02em;
   }
   .delivery-step__desc {
+    max-width: 320rem;
     margin-top: 12rem;
   }
 }

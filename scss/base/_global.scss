@@ -102,3 +102,19 @@ html.lenis body {
   white-space: nowrap;
   border: 0;
 }
+
+// Текст только для одной версии. В мобильных макетах заказчик сокращает
+// формулировки (17.12.2026: «Производственная площадка» без «Корвет Групп»,
+// «под СТМ» вместо «под нашей торговой маркой» и т. п.) — лишние слова
+// лежат в .only-desktop, замена для телефона — в .only-mobile.
+@media (min-width: 992px) {
+  .only-mobile {
+    display: none !important;
+  }
+}
+
+@include tablet {
+  .only-desktop {
+    display: none !important;
+  }
+}

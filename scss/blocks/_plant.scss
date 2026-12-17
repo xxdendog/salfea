@@ -88,20 +88,30 @@
   }
 }
 
-// Мобильный: поля секции 56, как во всём мобильном макете «Main»
+// Мобильный, макет «1» (блок 402x1840, 17.12.2026): у каждой колонки линия
+// сверху, под ней фото 362x240, подпись, цифра 40/44 и описание. От линии до
+// фото и от фото до подписи 24, после описания 27 до следующей линии.
 @include tablet {
   .plant--main {
     padding: 56rem 0;
   }
 
-  .plant-row {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 32rem;
-    margin-top: 32rem;
+  .plant--main .sec-note {
+    max-width: 300rem;
   }
 
+  .plant-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    margin-top: 39rem;
+    border-top: 0;
+  }
+
+  .plant-col,
   .plant-col + .plant-col {
-    padding-top: 20rem;
+    display: flex;
+    flex-direction: column;
+    padding: 24rem 0 27rem;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
 
     &::before {
@@ -109,8 +119,26 @@
     }
   }
 
+  .plant-col:last-child {
+    padding-bottom: 0;
+  }
+
   .plant-col__media {
+    order: -1;
     height: 240rem;
-    margin-top: 24rem;
+    margin: 0 0 24rem;
+  }
+
+  // цифра — пара 40/44; маска одометра NumberFlow добавляет 0.15em сверху
+  .plant-col__value {
+    margin-top: calc(8rem - 0.15em);
+    font-size: 40rem;
+    font-weight: 600;
+    line-height: 44rem;
+    letter-spacing: -0.02em;
+  }
+
+  .plant-col__desc {
+    max-width: 300rem;
   }
 }

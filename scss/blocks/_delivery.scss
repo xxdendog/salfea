@@ -195,8 +195,11 @@
 }
 
 // ---------------------------------------------------------------- мобильный
-// Колонка: текст — глобус — список — три шага. Глобус ужат пропорционально:
-// орбита во всю сетку (350), каркас и шар в той же доле, что на десктопе.
+// Макет «1» (блок 402x1414, 17.12.2026): текст и кнопка, под ними глобус
+// (орбита 365, шар 272), потом три шага: номер 16/24, заголовок 24/32,
+// описание 16/24. Списка со стрелками в мобильном макете нет. Заголовок
+// короче десктопного: «Организуем поставку / до вашего склада», и вся
+// вторая часть приглушена.
 @include tablet {
   .delivery-inner {
     display: flex;
@@ -205,26 +208,32 @@
     padding-block: 56rem;
   }
 
-  // в тёмных секциях мобильного макета заголовок белый целиком
+  .delivery-title__tail {
+    color: $color-muted-light;
+  }
+
   .delivery .sec-title__muted {
+    display: inline;
     color: inherit;
   }
 
   .delivery-main { order: 1; }
   .delivery-globe { order: 2; }
-  .delivery-list { order: 3; }
   .delivery-steps { order: 4; }
 
+  .delivery-list {
+    display: none;
+  }
+
   .delivery-main,
-  .delivery-list,
   .delivery-steps {
     position: static;
     width: auto;
   }
 
   .delivery-desc {
-    max-width: none;
-    margin-top: 20rem;
+    max-width: 320rem;
+    margin-top: 12rem;
   }
 
   .delivery-actions {
@@ -235,43 +244,44 @@
     position: relative;
     left: auto;
     top: auto;
-    width: 350rem;
-    height: 350rem;
-    margin: 40rem auto 8rem;
+    width: 365rem;
+    height: 365rem;
+    margin: 39rem auto 0;
   }
 
   .delivery-globe__sphere {
-    width: 262rem;
-    height: 262rem;
+    width: 272rem;
+    height: 272rem;
   }
 
   .globe {
-    width: 300rem;
-  }
-
-  .delivery-list {
-    margin-top: 32rem;
-
-    li {
-      height: auto;
-      min-height: 32rem;
-    }
+    width: 311rem;
   }
 
   .delivery-steps {
-    gap: 32rem;
-    margin-top: 40rem;
+    gap: 28rem;
+    margin-top: 39rem;
   }
 
   .delivery-step {
     min-height: 0;
   }
 
-  .delivery-step__title {
-    margin-top: 10rem;
+  .delivery-step__num {
+    font-size: 16rem;
+    line-height: 24rem;
+  }
+
+  .delivery-step__title,
+  .delivery-step__title.is--s {
+    margin-top: 8rem;
+    font-size: 24rem;
+    line-height: 32rem;
+    letter-spacing: -0.02em;
   }
 
   .delivery-step__desc {
+    max-width: 320rem;
     margin-top: 12rem;
   }
 }
