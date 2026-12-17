@@ -93,40 +93,51 @@
 }
 
 // ---------------------------------------------------------------- мобильный
-// Карточки встают друг под другом, разделитель переезжает наверх карточки.
+// Макет «Main»: карточки друг под другом, у каждой линия сверху. Порядок
+// в карточке другой: фото 268 высотой по центру, под ним подпись, заголовок
+// 32/36 и описание. От линии до фото 20, после описания 27 до следующей линии.
 @include tablet {
   .products {
-    padding: 64rem 0;
+    padding: 56rem 0;
   }
 
   .products-row {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 32rem;
+    margin-top: 39rem;
+    border-top: 0;
   }
 
   .hit-card,
   .hit-card:first-child {
-    padding: 20rem 0 0;
+    padding: 20rem 0 27rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
   }
 
-  .hit-card + .hit-card {
-    margin-top: 32rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  .hit-card:last-child {
+    padding-bottom: 0;
+  }
 
-    &::before {
-      display: none;
-    }
+  .hit-card + .hit-card::before {
+    display: none;
   }
 
   .hit-card__media,
   .hit-card:first-child .hit-card__media {
-    height: 320rem;
-    margin-left: 0;
-    margin-top: 16rem;
+    order: -1;
+    height: 268rem;
+    margin: 0 0 20rem;
 
     img {
       object-fit: contain;
-      object-position: center bottom;
+      object-position: center;
     }
+  }
+
+  .hit-card__title {
+    margin-top: 8rem;
+  }
+
+  .hit-card__desc {
+    max-width: 260rem;
   }
 }

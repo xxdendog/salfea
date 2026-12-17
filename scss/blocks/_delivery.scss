@@ -205,6 +205,11 @@
     padding-block: 56rem;
   }
 
+  // в тёмных секциях мобильного макета заголовок белый целиком
+  .delivery .sec-title__muted {
+    color: inherit;
+  }
+
   .delivery-main { order: 1; }
   .delivery-globe { order: 2; }
   .delivery-list { order: 3; }

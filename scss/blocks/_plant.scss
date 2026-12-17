@@ -88,7 +88,12 @@
   }
 }
 
+// Мобильный: поля секции 56, как во всём мобильном макете «Main»
 @include tablet {
+  .plant--main {
+    padding: 56rem 0;
+  }
+
   .plant-row {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 32rem;

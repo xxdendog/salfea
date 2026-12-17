@@ -147,7 +147,7 @@
 // четыре ссылки, и в строку они на 350 не помещаются.
 @include tablet {
   .footer {
-    padding: 48rem 0 32rem;
+    padding: 56rem 0 32rem;
   }
 
   .footer-top {
@@ -170,31 +170,21 @@
     margin-top: 16rem;
   }
 
+  // кегли — пары мобильного макета «Main» из системы стилей (16/24, 14, 13/21)
   .footer-requisites {
     margin-top: 8rem;
-    font-size: 14rem;
-    line-height: 22rem;
   }
 
   .footer-nav {
-    margin-top: 14rem;
+    margin-top: 12rem;
 
     a {
-      font-size: 16rem;
-      line-height: 26rem;
+      line-height: 24rem; // на десктопе строки ссылок 36
     }
-  }
-
-  .footer-contacts a {
-    font-size: 18rem;
   }
 
   .footer-messengers {
     margin-top: 16rem;
-
-    a {
-      font-size: 15rem;
-    }
   }
 
   // Нижняя строка в столбик: две ссылки документов, под ними с отступом
@@ -204,12 +194,6 @@
     align-items: flex-start;
     gap: 6rem;
     padding-top: 18rem;
-
-    a,
-    .footer-bottom__right {
-      font-size: 14rem;
-      line-height: 22rem;
-    }
   }
 
   // кнопка «наверх» на телефоне 48 в 20 от края, поле контейнера тоже 20

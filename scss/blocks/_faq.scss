@@ -103,7 +103,7 @@
 // отпускаем — на 350 вопрос занимает две строки.
 @include tablet {
   .faq {
-    padding: 48rem 0 56rem;
+    padding: 56rem 0;
   }
 
   .faq-inner {

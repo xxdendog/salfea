@@ -97,46 +97,45 @@
 }
 
 // ---------------------------------------------------------------- мобильный
-// Лента остаётся бесконечной и живой — это дешёвая анимация (один transform
-// на строку) и главный приём блока. Уменьшаем саму карточку: при 256 в кадр
-// попадала бы полторы штуки, при 180 — две с хвостом, и лента читается как лента.
+// Макет «Main»: лента остаётся бесконечной и живой (один transform на строку).
+// Карточка 186x290: подпись 10, фото 141x188 по центру, подвал 11 —
+// код слева, название справа. От описания до ленты 40, поля секции 56.
 @include tablet {
   .skus {
-    padding: 66rem 0 82rem;
+    padding: 56rem 0;
+  }
+
+  // «в розничной продаже» в мобильном макете приглушена, строка описания 300
+  .skus .sec-title__muted {
+    color: $color-muted-dark;
   }
 
   .skus .sec-note {
+    max-width: 300rem;
     margin-left: 0;
   }
 
   .skus-strip {
-    margin-top: 24rem;
+    margin-top: 16rem; // 40 до ленты минус запас 24
   }
 
   .sku-card {
-    width: 185rem;
-    height: 297rem;
-    padding: 16rem 16rem 0;
-  }
-
-  .sku-card__cat {
-    font-size: 11rem;
-    line-height: 11rem;
+    width: 186rem;
+    height: 290rem;
+    padding: 13rem 14rem 0;
   }
 
   .sku-card__media {
-    height: 192rem;
-    margin-top: 20rem;
+    height: 188rem;
+    margin-top: 25rem;
 
     img {
-      width: 130rem;
-      height: 173rem;
+      width: 141rem;
+      height: 188rem;
     }
   }
 
   .sku-card__foot {
-    margin-top: 22rem;
-    font-size: 12rem;
-    line-height: 15rem;
+    margin-top: 20rem;
   }
 }

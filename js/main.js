@@ -20,8 +20,10 @@
  *                         initCardRoll (перекат заголовка карточки хита
  *                         по наведению),
  *                         initMarqueeScrollDirection (лого-ролл и лента SKU),
+ *                         initFeaturesStack (тот же блок на телефоне:
+ *                         стопка карточек),
  *                         initStickyFeatures (блок «Прямая цена»: пин и смена
- *                         слайдов, только от 992 — ниже обычная колонка),
+ *                         слайдов, только от 992),
  *                         initDeliveryGlobe (глобус и орбита в блоке доставки)
  *   Страница продукта     initProductGallery (галерея товара),
  *                         initOptionsSlider (слайдер рулонов и снег
@@ -1014,6 +1016,35 @@ function initMarqueeScrollDirection() {
 // всё равно не даёт того эффекта, ради которого пин затевался.
 const STICKY_MIN = '(min-width: 992px)';
 
+// Блок «Прямая цена» на телефоне — стопка карточек (стили в _features.scss,
+// ветка ниже 992). Карточки прилипают к верху сами, через CSS sticky; здесь
+// только эффект стопки: пока следующая карточка едет к своему месту,
+// предыдущая уменьшается и темнеет (scale и --stack-dim на скрабе — только
+// transform и opacity, без пересчёта раскладки). На десктопе блок собирает
+// initStickyFeatures, а этот эффект снимается вместе с медиазапросом.
+function initFeaturesStack() {
+  const wrap = document.querySelector('.features--main');
+  if (!wrap) return;
+  const items = Array.from(wrap.querySelectorAll('[data-features-item]'));
+  if (items.length < 2) return;
+
+  gsap.matchMedia().add('(max-width: 991px)', () => {
+    items.slice(0, -1).forEach((item, i) => {
+      const next = items[i + 1];
+      // следующая карточка встаёт на 20 + 14·номер от верха экрана
+      const stop = () => `top ${(20 + (i + 1) * 14) * rem()}px`;
+      // чем глубже карточка в стопке, тем сильнее она уменьшается
+      gsap.fromTo(item, { scale: 1, '--stack-dim': 0 }, {
+        scale: 0.94 - (items.length - 2 - i) * 0.03,
+        '--stack-dim': 0.55,
+        ease: 'none',
+        scrollTrigger: { trigger: next, start: 'top bottom', end: stop, scrub: true, invalidateOnRefresh: true }
+      });
+    });
+  });
+}
+
+
 function initStickyFeatures() {
   const wide = window.matchMedia(STICKY_MIN);
   let built = false;
@@ -1655,6 +1686,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Пин создаём ДО параллакс-триггеров: иначе блоки ниже фикс-секции
   // считают свои позиции без учёта добавленной пином прокрутки
   initStickyFeatures();
+  initFeaturesStack();
   initGlobalParallax();
   initTitleRoll();
   initCardRoll();

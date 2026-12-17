@@ -167,45 +167,50 @@
 // Поля крупнее относительно канвы, чем на десктопе: 48 — нижняя граница
 // удобного попадания пальцем, а кегль ровно 16 обязателен — при меньшем
 // Safari на iOS зумит страницу, как только встаёшь в поле.
+// Мобильный (макет «Main»): поля 54 с шагом 10, текстовое поле 158,
+// от поля до согласия 15, от согласия до кнопки 28, согласие 13/18.
+// Форма одна в блоке и в попапе заявки; в попапе до кнопки на 8 больше.
 @include tablet {
-  // Размеры по макету 3.svg. Форма одна и та же в блоке обратной связи
-  // и в попапе заявки, поэтому правила общие — расходятся только поля
-  // контейнеров: панель блока шире, попап во весь экран.
   .form-flat {
-    gap: 29rem;
+    gap: 28rem;
   }
 
   // в попапе заявки от текста согласия до кнопки на 8 больше, чем в блоке
   // на странице (просьба заказчика 17.12.2026)
   .modal-callback .form-flat {
-    gap: 37rem;
+    gap: 36rem;
   }
 
   .form-flat__fields {
-    gap: 20rem;
+    gap: 15rem;
   }
 
   .callback-form__fields {
-    gap: 13rem;
+    gap: 10rem;
   }
 
   .form-field__input {
-    height: 51rem;
-    padding: 16rem 40rem 16rem 12rem;
+    height: 54rem;
+    padding: 15rem 40rem 15rem 12rem;
     font-size: 16rem;
+    font-weight: 500;
 
     &.is--textarea {
-      height: 127rem;
+      height: 158rem;
       padding-block: 16rem;
     }
   }
 
   .form-field__icon {
-    top: 18rem;
+    top: 19rem;
+  }
+
+  .form-check {
+    gap: 9rem;
   }
 
   .form-check__text {
-    font-size: 14rem;
+    font-size: 13rem;
     line-height: 18rem;
   }
 }

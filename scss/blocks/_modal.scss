@@ -443,14 +443,24 @@
     height: 32rem;
   }
 
+  // пары мобильного макета «Main»: 16/24 и 13/21
   .contact-row__value {
     font-size: 16rem;
-    line-height: 20rem;
+    line-height: 24rem;
   }
 
   .contact-row__note {
-    font-size: 14rem;
-    line-height: 18rem;
+    font-size: 13rem;
+    line-height: 21rem;
+  }
+
+  .messenger-link {
+    font-size: 16rem;
+    line-height: 24rem;
+  }
+
+  .modal-contacts__address {
+    line-height: 24rem;
   }
 
   .modal-contacts__messengers,

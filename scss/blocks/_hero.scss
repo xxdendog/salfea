@@ -89,17 +89,26 @@
 // целлюлозы» уходит наверх отдельной приглушённой строкой-подписью, а
 // остальные части перестраиваются. Текст при этом тот же самый и остаётся
 // одним H1 — меняется только порядок и оформление частей.
+// ---------------------------------------------------------------- мобильный
+// Макет «Main» (402x5192, 17.12.2026), первый экран 402x796: лента с лого
+// на 92, заголовок 32/36 с 190, описание 16/24 с 390 (строка не шире 300 —
+// так переносы совпадают с макетом), кнопка 60 на 536. Заголовок читается
+// как на десктопе, сплошным текстом — без перестановки частей.
 @include tablet {
-  // Секция не ниже экрана: содержимое сверху
   .hero {
     display: flex;
     flex-direction: column;
-    min-height: 100svh;
+    min-height: 796rem;
   }
 
-  // Экран занимает ровно столько, сколько нужно содержимому: на высоком
-  // телефоне свободное место остаётся внизу секции, на коротком ничего не
-  // схлопывается — секция просто становится выше экрана.
+  // ткань 1174x928, по центру, приподнята на 66 — как в макете
+  .hero-bg img {
+    top: -66rem;
+    left: calc(50% - 587rem);
+    width: 1174rem;
+    height: 928rem;
+  }
+
   .hero-screen {
     flex: 0 0 auto;
     height: auto;
@@ -113,63 +122,32 @@
 
   .hero-content {
     flex: 0 0 auto;
-    padding-top: 29rem;
+    padding-top: 35rem;
   }
 
-  // Заголовок на телефоне читается в другом порядке: «из микрофибры и
-  // целлюлозы» уходит наверх отдельной подписью, «оптом» — в самый конец.
-  // Собираем его как flex с переносом: части остаются обычными строчными
-  // элементами (на десктопе текст течёт как раньше, слово в слово), а здесь
-  // становятся элементами строки и расставляются через order. Зазор между
-  // ними равен пробелу, поэтому строки читаются сплошным текстом.
   .hero-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 9rem;
-    row-gap: 0;
     max-width: none;
   }
 
-  .hero-title__part.is--stuff { order: 1; flex: 0 0 100%; }
-  .hero-title__part.is--one   { order: 2; }
-  .hero-title__part.is--two   { order: 3; }
-  .hero-title__part.is--roll  { order: 4; }
-  .hero-title__part.is--from  { order: 5; }
-  .hero-title__part.is--bulk  { order: 6; }
-
-  // «из микрофибры и целлюлозы» на телефоне — подпись над заголовком.
-  // Прописную даём через ::first-letter: в разметке строка идёт серединой
-  // предложения и начинаться с большой буквы не может.
-  .hero-title__part.is--stuff {
-    display: block;
-    margin-bottom: 14rem;
-    font-size: 18rem;
-    font-weight: 500;
-    line-height: 23rem;
-    letter-spacing: 0;
-    color: #fff;
-
-    &::first-letter {
-      text-transform: uppercase;
-    }
+  .hero-title__part.is--stuff,
+  .hero-title__part.is--from {
+    display: inline;
   }
 
-  // В макете описание идёт сразу за заголовком, кнопки — под ним
   .hero-desc {
     order: 2;
     align-self: stretch;
     width: auto;
-    margin-top: 20rem;
+    max-width: 300rem;
+    margin-top: 16rem;
     margin-left: 0;
     padding-bottom: 0;
   }
 
-  // 80 — поле под кнопкой до конца секции
   .hero-buttons {
     order: 3;
-    margin-top: 32rem;
-    padding-bottom: 80rem;
+    margin-top: 28rem;
+    padding-bottom: 64rem;
   }
 }
 

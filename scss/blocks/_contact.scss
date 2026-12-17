@@ -95,9 +95,15 @@
 // позиционирование в .btn-calc.is--wide (scss/blocks/_buttons.scss)
 
 // ---------------------------------------------------------------- мобильный
-// Текст, контакты и форма идут друг за другом. Паттерн кадрируем — рисунок
-// абстрактный, обрезка по краям на нём не читается.
+// Макет «Main» (блок 402x906): текст, под ним панель формы 362x550 по полям
+// сетки. Списка контактов под формой в макете нет — они в меню и подвале.
+// Фон светлее десктопного: тёмно-синий сверху, без чёрного (цвета сняты
+// с макета), паттерн кадрируем — рисунок абстрактный, обрезка не читается.
 @include tablet {
+  .contact {
+    background: linear-gradient(170deg, #001144 0%, #{$color-blue} 40%, #7993e4 110%);
+  }
+
   .contact-bg img {
     top: 0;
     width: 100%;
@@ -108,30 +114,31 @@
   .contact-inner {
     display: flex;
     flex-direction: column;
-    padding: 64rem $page-margin-mobile;
+    padding: 56rem $page-margin-mobile;
   }
 
   .contact-info {
     display: contents;
   }
 
+  // в макете заголовок формы белый целиком
+  .contact .sec-title__muted {
+    color: inherit;
+  }
+
   .contact-desc {
     max-width: none;
-    margin-top: 20rem;
+    margin-top: 12rem;
   }
 
-  // Контакты на телефоне — под формой
   .contact-links {
-    order: 3;
-    margin-top: 32rem;
+    display: none;
   }
 
-  // Панель по макету шире контейнера: её края стоят на 12 от края экрана,
-  // а не на 20 — отсюда отрицательные поля
   .contact-panel {
     order: 2;
-    margin-top: 42rem;
-    margin-inline: -8rem;
-    padding: 29rem 20rem 28rem;
+    margin-top: 40rem;
+    padding: 32rem 20rem 33rem;
+    border-radius: 8rem;
   }
 }

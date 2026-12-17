@@ -38,6 +38,13 @@
 //  tag-strong   13/16         600         артикул и название в карточке SKU
 //  req          14/28         600         реквизиты под адресом в футере (макет «Footer»)
 //
+//  Мобильная ветка (ниже 992, макет главной «Main» 402x5192, 17.12.2026):
+//  только пары из макета — 40/44 (заголовок секции), 32/36 (заголовок
+//  первого экрана, карточки, шага; цифра показателя), 18 (кнопка),
+//  16/24 (текст, лид, подписи над заголовком — 600), 14 (подпись
+//  показателя), 13/21 (мелкий текст), 13/18 (согласие в форме), 11 и 10
+//  (карточка SKU). Начертания и трекинг те же, что на десктопе.
+//
 //  Статья блога (длинный текст) — свои размеры, так решено по макету
 //  «One page» 11.12.2026: читать абзац 18/28 легче, чем лид 18/26.
 //  article-lead 24/32         600         вводный абзац статьи
@@ -51,8 +58,9 @@
   letter-spacing: -0.02em;
 
   @include tablet {
-    font-size: 35rem;
-    line-height: 44rem;
+    font-size: 32rem;
+    line-height: 36rem;
+    letter-spacing: -0.025em;
   }
 }
 
@@ -63,9 +71,8 @@
   letter-spacing: -0.03em;
 
   @include tablet {
-    font-size: 35rem;
+    font-size: 40rem;
     line-height: 44rem;
-    letter-spacing: -0.02em;
   }
 }
 
@@ -76,9 +83,8 @@
   letter-spacing: -0.03em;
 
   @include tablet {
-    font-size: 35rem;
+    font-size: 40rem;
     line-height: 44rem;
-    letter-spacing: -0.02em;
   }
 }
 
@@ -89,7 +95,7 @@
   letter-spacing: -0.03em;
 
   @include tablet {
-    font-size: 28rem;
+    font-size: 32rem;
     line-height: 36rem;
   }
 }
@@ -101,8 +107,9 @@
   letter-spacing: -0.02em;
 
   @include tablet {
-    font-size: 24rem;
-    line-height: 32rem;
+    font-size: 32rem;
+    line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -113,8 +120,9 @@
   letter-spacing: -0.02em;
 
   @include tablet {
-    font-size: 24rem;
-    line-height: 32rem;
+    font-size: 32rem;
+    line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -137,8 +145,8 @@
   letter-spacing: -0.015em;
 
   @include tablet {
-    font-size: 40rem;
-    line-height: 48rem;
+    font-size: 32rem;
+    line-height: 36rem;
   }
 }
 
@@ -149,8 +157,10 @@
   letter-spacing: -0.02em;
 
   @include tablet {
-    font-size: 18rem;
-    line-height: 26rem;
+    font-size: 16rem;
+    font-weight: 600;
+    line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -161,8 +171,9 @@
   letter-spacing: 0;
 
   @include tablet {
-    font-size: 18rem;
-    line-height: 26rem;
+    font-size: 16rem;
+    font-weight: 600;
+    line-height: 24rem;
   }
 }
 
@@ -174,7 +185,7 @@
 
   @include tablet {
     font-size: 16rem;
-    line-height: 26rem;
+    line-height: 24rem;
   }
 }
 
@@ -190,6 +201,11 @@
   font-weight: 500;
   line-height: 20rem;
   letter-spacing: 0;
+
+  @include tablet {
+    font-size: 13rem;
+    line-height: 21rem;
+  }
 }
 
 @mixin label {
@@ -197,6 +213,10 @@
   font-weight: 600;
   line-height: 20rem;
   letter-spacing: 0;
+
+  @include tablet {
+    line-height: 24rem;
+  }
 }
 
 @mixin nav {
@@ -213,8 +233,9 @@
   letter-spacing: -0.015em;
 
   @include tablet {
-    font-size: 18rem;
-    line-height: 26rem;
+    font-size: 16rem;
+    line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -238,6 +259,11 @@
   font-weight: 600;
   line-height: 24rem;
   letter-spacing: 0;
+
+  @include tablet {
+    font-size: 18rem;
+    letter-spacing: -0.015em;
+  }
 }
 
 @mixin btn-m {
@@ -252,6 +278,13 @@
   font-weight: 500;
   line-height: 16rem;
   letter-spacing: 0;
+
+  @include tablet {
+    font-size: 10rem;
+    font-weight: 600;
+    line-height: 12rem;
+    letter-spacing: -0.015em;
+  }
 }
 
 @mixin tag-strong {
@@ -259,6 +292,11 @@
   font-weight: 600;
   line-height: 16rem;
   letter-spacing: 0;
+
+  @include tablet {
+    font-size: 11rem;
+    line-height: 14rem;
+  }
 }
 
 @mixin req {
@@ -266,6 +304,10 @@
   font-weight: 600;
   line-height: 28rem;
   letter-spacing: 0;
+
+  @include tablet {
+    line-height: 20rem;
+  }
 }
 
 @mixin article-lead {
