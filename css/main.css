@@ -4530,6 +4530,7 @@ html.lenis body {
 .p-options {
   position: relative;
   overflow: hidden;
+  touch-action: pan-y;
   background: linear-gradient(173deg, #000 0%, #002594 50%, #7993e4 100%);
   color: #fff;
 }
@@ -4569,6 +4570,16 @@ html.lenis body {
   position: absolute;
   inset: 0;
   z-index: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.p-options__stage.is--grabbing {
+  cursor: grabbing;
+}
+.p-options__stage img {
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .p-options__inner {
@@ -4684,6 +4695,7 @@ html.lenis body {
 
 .p-swatch {
   position: relative;
+  cursor: pointer;
   width: 56rem;
   height: 56rem;
   border-radius: 50%;

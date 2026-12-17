@@ -244,6 +244,8 @@
 .p-options {
   position: relative;
   overflow: hidden;
+  // слайды тянутся жестом по всему блоку — горизонталь забираем себе
+  touch-action: pan-y;
   background: linear-gradient(173deg, #000 0%, #{$color-blue} 50%, #7993e4 100%);
   color: #fff;
 }
@@ -280,6 +282,20 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  // слайды тянутся мышью и пальцем: вертикаль отдаём странице,
+  // картинки не хватаются как файлы и не выделяются
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+
+  &.is--grabbing {
+    cursor: grabbing;
+  }
+
+  img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
 }
 
 .p-options__inner {
@@ -404,6 +420,7 @@
 
 .p-swatch {
   position: relative;
+  cursor: pointer; // сцена вокруг тянется (grab), кнопка — обычный клик
   width: 56rem;
   height: 56rem;
   border-radius: 50%;

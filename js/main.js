@@ -1371,8 +1371,9 @@ function initSnowflake(container) {
 // приходит с другой стороны тем же движением. Изинг и длительность те же,
 // что были: 'slideshow-wipe' (0.6, 0.08, 0.02, 0.99), 0.9 с. Направление —
 // по номеру слайда: дальше по списку кнопок — справа налево. Пока переход
-// идёт, новые нажатия не принимаются. Снег на своём слайде идёт, только
-// пока этот слайд открыт и блок на экране.
+// идёт, новые нажатия не принимаются. Слайды можно перетаскивать мышью
+// и пальцем. Снег на своём слайде идёт, только пока этот слайд открыт
+// и блок на экране.
 function initOptionsSlider() {
   const root = document.querySelector('[data-options]');
   if (!root) return;
@@ -1421,9 +1422,11 @@ function initOptionsSlider() {
     syncSnow();
   }
 
-  const go = (target) => {
+  // direction: 1 — новый слайд въезжает справа, -1 — слева. По кнопкам
+  // считается из номеров, при перетаскивании задаётся жестом
+  const go = (target, dir) => {
     if (animating || target === current) return;
-    const direction = target > current ? 1 : -1;
+    const direction = dir || (target > current ? 1 : -1);
     const prev = current;
     current = target;
     animating = true;
@@ -1454,6 +1457,38 @@ function initOptionsSlider() {
   switches.forEach((b) => {
     b.addEventListener('click', () => go(parseInt(b.dataset.optSwitch, 10)));
   });
+
+  // Перетаскивание мышью и пальцем: зажал и повёл по горизонтали больше чем
+  // на 40 px — один шаг в эту сторону (влево — следующий слайд, вправо —
+  // предыдущий, по кругу). Сдвиг считается только от точки нажатия — GSAP
+  // Observer здесь не годится: он меряет от конца прошлого жеста и новый
+  // захват иногда принимал за рывок в обратную сторону. Вертикаль остаётся
+  // странице (touch-action: pan-y у блока).
+  // Тянуть можно за любое место блока, не только за рулон: текст и пункты
+  // лежат поверх сцены. Ссылки и кнопки (в том числе выбор) не перехватываем.
+  const n = slides.length;
+  const area = root.closest('.p-options') || root;
+  let press = null;
+  area.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('a, button, input, textarea')) return;
+    press = { x: e.clientX, y: e.clientY, id: e.pointerId, done: false };
+    root.classList.add('is--grabbing');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!press || press.done || e.pointerId !== press.id) return;
+    const dx = e.clientX - press.x;
+    const dy = e.clientY - press.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    press.done = true;
+    if (dx < 0) go((current + 1) % n, 1);
+    else go((current - 1 + n) % n, -1);
+  });
+  const release = () => {
+    press = null;
+    root.classList.remove('is--grabbing');
+  };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
 }
 
 
