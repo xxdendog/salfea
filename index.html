@@ -8,11 +8,53 @@
        TODO: удалить эту строку при запуске на боевом домене. -->
   <meta name="robots" content="noindex, nofollow">
   <title>Salfea — многоразовые салфетки в рулоне оптом от производителя</title>
-  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <meta name="description" content="Многоразовые салфетки в рулоне оптом из микрофибры и целлюлозы от производителя. Собственный завод в СЭЗ «Бишкек», поставки от 1 фуры в Россию и страны ЕАЭС.">
+  <!-- TODO: при запуске на домене заменить адрес превью (https://xxdendog.github.io/salfea/) и canonical на боевой -->
+  <link rel="canonical" href="https://salfea.com/">
+
+  <!-- Превью ссылки в мессенджерах и соцсетях (картинка 1200x630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Salfea">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Salfea — многоразовые салфетки в рулоне оптом от производителя">
+  <meta property="og:description" content="Многоразовые салфетки в рулоне оптом из микрофибры и целлюлозы от производителя. Собственный завод в СЭЗ «Бишкек», поставки от 1 фуры в Россию и страны ЕАЭС.">
+  <meta property="og:url" content="https://xxdendog.github.io/salfea/">
+  <meta property="og:image" content="https://xxdendog.github.io/salfea/assets/images/og-main.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Иконки: ico — Яндекс и старые браузеры, svg — современные вкладки,
+       apple-touch — ярлык на экране iPhone, manifest — Android -->
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/main.css">
+
+  <!-- Компания для поисковиков: название, адрес, реквизиты, контакты -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ОсОО «Корвет Групп»",
+    "alternateName": "Salfea",
+    "url": "https://salfea.com/",
+    "logo": "https://salfea.com/assets/images/logo-blue.svg",
+    "taxID": "00108202310549",
+    "email": "groupcorvette@gmail.com",
+    "telephone": "+375447703000",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "пр. Ч. Айтматова, 303, СЭЗ «Бишкек»",
+      "addressLocality": "Бишкек",
+      "addressCountry": "KG"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -262,7 +304,7 @@
           <h3 class="hit-card__title">Микрофибра</h3>
           <p class="hit-card__desc">Поставки от&nbsp;1&nbsp;фуры, возможно тиснение на&nbsp;полотне</p>
           <div class="hit-card__media">
-            <img src="assets/images/hit-card-micro.png" alt="Салфетки из микрофибры в рулоне" loading="lazy">
+            <img src="assets/images/hit-card-micro.webp" alt="Салфетки из микрофибры в рулоне" loading="lazy">
           </div>
         </a>
         <a href="product.html" class="hit-card">
@@ -270,16 +312,16 @@
           <h3 class="hit-card__title">Целлюлоза</h3>
           <p class="hit-card__desc">Поставки от&nbsp;1&nbsp;фуры, возможно тиснение на&nbsp;полотне</p>
           <div class="hit-card__media">
-            <img src="assets/images/hit-card-cellu.png" alt="Многоразовые безворсовые салфетки из целлюлозы в рулоне" loading="lazy">
+            <img src="assets/images/hit-card-cellu.webp" alt="Многоразовые безворсовые салфетки из целлюлозы в рулоне" loading="lazy">
           </div>
         </a>
-        <!-- TODO: страницы влажных салфеток пока нет -->
-        <a href="#" class="hit-card">
+        <!-- Страницы влажных салфеток пока нет: карточка открывает окно «в разработке» -->
+        <a href="#" class="hit-card" data-modal-open="#modal-wet">
           <p class="hit-card__cat">В&nbsp;упаковке</p>
           <h3 class="hit-card__title">Влажные</h3>
           <p class="hit-card__desc">Поставки от&nbsp;1&nbsp;фуры, возможно тиснение на&nbsp;полотне</p>
           <div class="hit-card__media">
-            <img src="assets/images/hit-card-wet.png" alt="Влажные салфетки в упаковке" loading="lazy">
+            <img src="assets/images/hit-card-wet.webp" alt="Влажные салфетки в упаковке" loading="lazy">
           </div>
         </a>
       </div>
@@ -382,32 +424,32 @@
           <a href="product.html" class="sku-card">
             <p class="sku-card__cat">Целлюлоза</p>
             <div class="sku-card__media"><img src="assets/images/sku-xmas.webp" alt="Салфетки из целлюлозы с новогодним рисунком" loading="lazy"></div>
-            <div class="sku-card__foot"><span>C101</span><span>Салфетки</span></div>
+            <div class="sku-card__foot"><span>C104</span><span>Новогодний принт</span></div>
           </a>
           <a href="product.html" class="sku-card">
             <p class="sku-card__cat">Целлюлоза</p>
             <div class="sku-card__media"><img src="assets/images/sku-pack.webp" alt="Салфетки из целлюлозы Salfea в упаковке" loading="lazy"></div>
-            <div class="sku-card__foot"><span>C101</span><span>Салфетки</span></div>
+            <div class="sku-card__foot"><span>C101</span><span>Упаковка «Дом»</span></div>
           </a>
           <a href="product.html" class="sku-card">
             <p class="sku-card__cat">Целлюлоза</p>
             <div class="sku-card__media"><img src="assets/images/sku-white.webp" alt="Салфетки из целлюлозы в рулоне" loading="lazy"></div>
-            <div class="sku-card__foot"><span>C101</span><span>Салфетки</span></div>
+            <div class="sku-card__foot"><span>C102</span><span>Белые, соты</span></div>
           </a>
           <a href="product.html" class="sku-card">
             <p class="sku-card__cat">Микрофибра</p>
             <div class="sku-card__media"><img src="assets/images/sku-micro-grey.webp" alt="Салфетки из микрофибры в рулоне, серые" loading="lazy"></div>
-            <div class="sku-card__foot"><span>R102</span><span>Салфетки</span></div>
+            <div class="sku-card__foot"><span>M201</span><span>Серые</span></div>
           </a>
           <a href="product.html" class="sku-card">
             <p class="sku-card__cat">Микрофибра</p>
             <div class="sku-card__media"><img src="assets/images/sku-micro-light.webp" alt="Салфетки из микрофибры в рулоне, светлые" loading="lazy"></div>
-            <div class="sku-card__foot"><span>R102</span><span>Салфетки</span></div>
+            <div class="sku-card__foot"><span>M202</span><span>Светлые</span></div>
           </a>
           <a href="product.html" class="sku-card">
             <p class="sku-card__cat">Целлюлоза</p>
             <div class="sku-card__media"><img src="assets/images/sku-cats.webp" alt="Салфетки из целлюлозы с рисунком" loading="lazy"></div>
-            <div class="sku-card__foot"><span>C101</span><span>Салфетки</span></div>
+            <div class="sku-card__foot"><span>C105</span><span>Принт «Котики»</span></div>
           </a>
         </div>
       </div>
@@ -815,6 +857,34 @@
     </div>
   </div>
 
+  <!--
+    «Влажные салфетки — в разработке»: открывается карточкой «Влажные»
+    в блоке хитов, пока у продукта нет своей страницы. Кнопка внутри
+    переключает на окно заявки.
+  -->
+  <div class="modal" id="modal-wet">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal-soon" role="dialog" aria-modal="true" aria-labelledby="modal-wet-title" data-lenis-prevent>
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">
+        <span class="modal__close-line" aria-hidden="true"><i></i></span>
+        <span class="modal__close-line" aria-hidden="true"><i></i></span>
+      </button>
+      <div class="modal-soon__media" aria-hidden="true">
+        <img src="assets/images/hit-card-wet.webp" alt="" loading="lazy">
+      </div>
+      <div class="modal-soon__body">
+        <p class="modal-soon__label">Скоро в&nbsp;ассортименте</p>
+        <h2 class="modal-soon__title" id="modal-wet-title">Влажные салфетки <span class="sec-title__muted">в&nbsp;разработке</span></h2>
+        <p class="modal-soon__text">Готовим линейку влажных салфеток Salfea для&nbsp;дома и&nbsp;кухни: подбираем пропитку, отрабатываем упаковку с&nbsp;клапаном и&nbsp;оформляем документы. Оставьте заявку&nbsp;— пришлём условия первыми, как только откроем предзаказ.</p>
+        <a href="#" class="btn-calc" data-modal-open="#modal-callback">
+          <span class="btn-calc__bubble"><svg><use href="#i-call"></use></svg></span>
+          <span class="btn-calc__pill">Оставить заявку</span>
+          <span class="btn-calc__bubble is--duplicate"><svg><use href="#i-call"></use></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- NumberFlow: цифры рейтинга прокручиваются одометром (кастомный элемент number-flow) -->
   <script type="module">import './js/vendor/number-flow.js';</script>
 
@@ -839,5 +909,11 @@
   <script src="js/vendor/CustomEase.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
+  <!-- Плашка про cookie (общая для всех страниц): initCookieBanner, _cookie.scss -->
+  <div class="cookie" data-cookie role="region" aria-label="Cookie">
+    <p class="cookie__text">Мы используем cookie, чтобы сайт работал удобнее. Подробнее&nbsp;— в&nbsp;<a href="privacy.html">политике конфиденциальности</a>.</p>
+    <button class="cookie__btn" type="button" data-cookie-accept>Хорошо</button>
+  </div>
+
 </body>
 </html>

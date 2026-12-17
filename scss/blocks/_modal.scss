@@ -1,5 +1,6 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
 // Модалки по макету 3.svg (1440x900):
 // «Контакты» — карточка 417x538 в правом верхнем углу,
@@ -309,6 +310,65 @@
   transform: translate(-50%, -50%);
 }
 
+// ------------------------------------------------- Продукт в разработке
+// Окно «Влажные салфетки — в разработке»: сверху фирменный градиент с пачкой,
+// она выглядывает снизу и обрезается кромкой; ниже текст и кнопка заявки.
+// Пачка тёмно-синяя — на чёрном она бы потерялась, поэтому подложка-градиент.
+.modal-soon {
+  top: 50%;
+  left: 50%;
+  width: 541rem;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+}
+
+.modal-soon__media {
+  position: relative;
+  height: 240rem;
+  overflow: hidden;
+  background: linear-gradient(164deg, #000 0%, #{$color-blue} 50%, #7993e4 100%);
+
+  img {
+    position: absolute;
+    left: 50%;
+    top: 24rem;
+    // в файле пачка занимает середину кадра (~половину ширины), поэтому
+    // сам файл шире окна: видимая пачка выходит около 230
+    width: 460rem;
+    max-width: none;
+    transform: translateX(-50%);
+  }
+}
+
+.modal-soon__body {
+  padding: 36rem 40rem 40rem;
+}
+
+.modal-soon__label {
+  @include type.label;
+  color: $color-muted-light;
+}
+
+.modal-soon__title {
+  margin-top: 12rem;
+  @include type.h4;
+
+  .sec-title__muted {
+    display: block;
+    color: $color-muted-light;
+  }
+}
+
+.modal-soon__text {
+  margin-top: 16rem;
+  @include type.body;
+  color: $color-muted-light;
+}
+
+.modal-soon .btn-calc {
+  margin-top: 32rem;
+}
+
 // ---------------------------------------------------------------- мобильный
 // Оба окна превращаются в почти полноэкранные карточки с полем 12 по краям:
 // «Контакты» прижаты к верху, «Заявка» остаётся по центру и получает
@@ -341,7 +401,8 @@
   }
 
   .modal-contacts,
-  .modal-callback {
+  .modal-callback,
+  .modal-soon {
     inset: 0;
     width: auto;
     max-height: none;
@@ -352,6 +413,21 @@
     flex-direction: column;
     justify-content: center;
     padding: 72rem 20rem 32rem;
+  }
+
+  // окно «в разработке»: картинка во всю ширину сверху, без полей
+  .modal-soon {
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .modal-soon__media {
+    flex-shrink: 0;
+    height: 300rem;
+  }
+
+  .modal-soon__body {
+    padding: 28rem 20rem 32rem;
   }
 
   .contact-row {

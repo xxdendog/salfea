@@ -13,7 +13,13 @@
   <meta name="description" content="Какие персональные данные посетителей собирает сайт Salfea, зачем, как они хранятся и защищаются и как их отозвать.">
   <link rel="canonical" href="https://salfea.com/privacy.html">
 
-  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <!-- Иконки: ico — Яндекс и старые браузеры, svg — современные вкладки,
+       apple-touch — ярлык на экране iPhone, manifest — Android -->
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -171,7 +177,7 @@
               <li>текст сообщения, если посетитель его&nbsp;оставил.</li>
             </ul>
             <p>Оператор не&nbsp;собирает биометрические данные и&nbsp;специальные категории данных (о&nbsp;здоровье, убеждениях и&nbsp;т. п.). Пожалуйста, не&nbsp;указывайте их в&nbsp;сообщениях.</p>
-            <p>При открытии страниц браузер загружает шрифт с&nbsp;серверов Google Fonts, и&nbsp;Google получает IP-адрес и&nbsp;сведения о&nbsp;браузере. Собственных cookie для&nbsp;аналитики и&nbsp;рекламы сайт не&nbsp;использует.</p>
+            <p>При открытии страниц браузер загружает шрифт с&nbsp;серверов Google Fonts, и&nbsp;Google получает IP-адрес и&nbsp;сведения о&nbsp;браузере. Собственных cookie для&nbsp;аналитики и&nbsp;рекламы сайт не&nbsp;использует. В&nbsp;браузере сохраняется только отметка о&nbsp;том, что посетитель закрыл уведомление о&nbsp;cookie.</p>
 
             <h2 id="celi">Цели обработки</h2>
             <ul>
@@ -387,5 +393,11 @@
   <script src="js/vendor/SplitText.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
+  <!-- Плашка про cookie (общая для всех страниц): initCookieBanner, _cookie.scss -->
+  <div class="cookie" data-cookie role="region" aria-label="Cookie">
+    <p class="cookie__text">Мы используем cookie, чтобы сайт работал удобнее. Подробнее&nbsp;— в&nbsp;<a href="privacy.html">политике конфиденциальности</a>.</p>
+    <button class="cookie__btn" type="button" data-cookie-accept>Хорошо</button>
+  </div>
+
 </body>
 </html>

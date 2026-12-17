@@ -172,3 +172,42 @@
     padding-bottom: 80rem;
   }
 }
+
+// ----------------------------------------------------------- страница 404
+// Первый экран главной без изменений, только в бегущей ленте рядом со знаком
+// вместо слова salfea — «404» (набрано шрифтом, высота цифр = высота слова)
+// и свой заголовок. Цифры подогнаны так, чтобы их низ стоял на нижней кромке
+// строки ленты, как у букв логотипа.
+.marquee-item__404 {
+  display: block;
+  font-size: 190rem;
+  font-weight: 600;
+  line-height: 141rem;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.page-404 .hero-title {
+  max-width: span(7);
+}
+
+.hero-title__muted {
+  display: block;
+  color: $color-muted-light;
+}
+
+@include tablet {
+  .marquee-item__404 {
+    font-size: 88rem;
+    line-height: 65rem;
+  }
+
+  .page-404 .hero-title {
+    display: block;
+  }
+
+  .page-404 .hero-desc {
+    order: 2;
+    margin-top: 20rem;
+  }
+}

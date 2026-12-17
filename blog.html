@@ -8,7 +8,7 @@
        TODO: удалить эту строку при запуске на боевом домене. -->
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- TODO: заменить домен salfea.com на реальный в canonical, og:url и JSON-LD -->
+  <!-- TODO: при запуске заменить salfea.com в canonical и JSON-LD и адрес превью https://xxdendog.github.io/salfea/ в og: на боевой домен -->
   <title>Блог о многоразовых салфетках — Salfea</title>
   <meta name="description" content="Как производят многоразовые салфетки, чем микрофибра отличается от целлюлозы, как считать расход и возить партии в ЕАЭС. Блог производителя Salfea.">
   <link rel="canonical" href="https://salfea.com/blog.html">
@@ -18,11 +18,19 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Блог о многоразовых салфетках — Salfea">
   <meta property="og:description" content="Как производят многоразовые салфетки, чем микрофибра отличается от целлюлозы, как считать расход и возить партии в ЕАЭС.">
-  <meta property="og:url" content="https://salfea.com/blog.html">
-  <meta property="og:image" content="https://salfea.com/assets/images/plant-2.jpg">
+  <meta property="og:url" content="https://xxdendog.github.io/salfea/blog.html">
+  <meta property="og:image" content="https://xxdendog.github.io/salfea/assets/images/og-main.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <!-- Иконки: ico — Яндекс и старые браузеры, svg — современные вкладки,
+       apple-touch — ярлык на экране iPhone, manifest — Android -->
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -491,5 +499,11 @@
   <script src="js/vendor/CustomEase.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
+  <!-- Плашка про cookie (общая для всех страниц): initCookieBanner, _cookie.scss -->
+  <div class="cookie" data-cookie role="region" aria-label="Cookie">
+    <p class="cookie__text">Мы используем cookie, чтобы сайт работал удобнее. Подробнее&nbsp;— в&nbsp;<a href="privacy.html">политике конфиденциальности</a>.</p>
+    <button class="cookie__btn" type="button" data-cookie-accept>Хорошо</button>
+  </div>
+
 </body>
 </html>

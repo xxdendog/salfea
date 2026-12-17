@@ -14,6 +14,7 @@
  *                         initModals,
  *                         initFaq, initCallbackForm, initMetricCounters,
  *                         initBackToTop (кнопка «наверх»),
+ *                         initCookieBanner (плашка про cookie),
  *                         initFooterParallax (футер выезжает медленнее)
  *   Блоки главной         initLogoRoll (буквы лого в первом экране),
  *                         initCardRoll (перекат заголовка карточки хита
@@ -506,7 +507,10 @@ function initModals() {
 
   const open = (selector) => {
     const modal = document.querySelector(selector);
-    if (!modal) return;
+    if (!modal || modal === current) return;
+    // кнопка внутри окна может открыть другое окно (из «Влажные — в
+    // разработке» в заявку): текущее схлопывается, новое раскрывается
+    if (current) close();
     current = modal;
     modal.classList.add('is--open');
     lenis.stop();
@@ -835,6 +839,33 @@ function initLogoRoll() {
 // 0.45s power4.out; уход чуть короче и с масштаба 0.6. Обёртка скрыта
 // стилями, снимаем это только здесь — иначе кнопка мигала бы при загрузке.
 const BACK_TOP = { showAt: 50, time: 0.45, back: 0.4, turn: -65 };
+
+// Плашка про cookie: показывается один раз, через секунду после загрузки
+// (чтобы не спорить с первым экраном). «Хорошо» пишет согласие в localStorage
+// и схлопывает плашку тем же движением, что и попапы. Если хранилище
+// недоступно (приватный режим), плашка просто закрывается до перезагрузки.
+const COOKIE_KEY = 'salfea-cookie-ok';
+
+function initCookieBanner() {
+  const banner = document.querySelector('[data-cookie]');
+  if (!banner) return;
+
+  let accepted = false;
+  try { accepted = localStorage.getItem(COOKIE_KEY) === '1'; } catch (e) { /* нет доступа */ }
+  if (accepted) {
+    banner.remove();
+    return;
+  }
+
+  setTimeout(() => banner.classList.add('is--open'), 1000);
+
+  banner.querySelector('[data-cookie-accept]').addEventListener('click', () => {
+    try { localStorage.setItem(COOKIE_KEY, '1'); } catch (e) { /* нет доступа */ }
+    banner.classList.remove('is--open');
+    setTimeout(() => banner.remove(), 900);
+  });
+}
+
 
 function initBackToTop() {
   const wrap = document.querySelector('[data-back-to-top="wrap"]');
@@ -1377,6 +1408,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initModals();
   initFaq();
   initBackToTop();
+  initCookieBanner();
   initFooterParallax();
   initMetricCounters();
   initDeliveryGlobe();
