@@ -16,6 +16,8 @@
  *                         initBackToTop (кнопка «наверх»),
  *                         initFooterParallax (футер выезжает медленнее)
  *   Блоки главной         initLogoRoll (буквы лого в первом экране),
+ *                         initCardRoll (перекат заголовка карточки хита
+ *                         по наведению),
  *                         initMarqueeScrollDirection (лого-ролл и лента SKU),
  *                         initStickyFeatures (блок «Прямая цена»: пин и смена
  *                         слайдов, только от 992 — ниже обычная колонка),
@@ -244,6 +246,68 @@ function createRoll(el, mode) {
 
       return tl;
     }
+  });
+}
+
+
+// Перекат заголовка карточки хита по наведению (блок 2 главной): та же
+// разметка, что у createRoll, но буквы катятся вразнобой по mouseenter и
+// только вперёд. После прохода буквы мгновенно встают в начало — копия
+// неотличима от оригинала, поэтому сброс не виден. Пока перекат идёт,
+// повторное наведение его не перезапускает. Изинг мягкий, как у остального
+// ховера карточки (рост рулона — --ease-out-quart). На тач-экранах ховера
+// нет — там функция выходит.
+const CARD_ROLL_TIME = 0.8;
+const CARD_ROLL_EASE = 'power4.out';
+
+function initCardRoll() {
+  const cards = document.querySelectorAll('.hit-card');
+  if (!cards.length || typeof SplitText === 'undefined') return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  gsap.registerPlugin(SplitText);
+
+  document.fonts.ready.then(() => {
+    cards.forEach((card) => {
+      const title = card.querySelector('.hit-card__title');
+      if (!title) return;
+      title.classList.add('title-roll');
+
+      let chars = [];
+      let path = 0;
+      let busy = false;
+
+      SplitText.create(title, {
+        type: 'lines,words,chars',
+        linesClass: 'line',
+        wordsClass: 'word',
+        charsClass: 'char',
+        mask: 'lines',
+        reduceWhiteSpace: false,
+        autoSplit: true,
+        onSplit(self) {
+          chars = self.chars;
+          path = chars.length ? prepareRoll(chars) : 0;
+          busy = false;
+        }
+      });
+
+      card.addEventListener('mouseenter', () => {
+        if (busy || !chars.length) return;
+        busy = true;
+        const targets = chars;
+        gsap.to(targets, {
+          yPercent: path,
+          duration: CARD_ROLL_TIME,
+          ease: CARD_ROLL_EASE,
+          stagger: { each: 0.025, from: 'random' },
+          onComplete() {
+            gsap.set(targets, { yPercent: 0 });
+            if (targets === chars) busy = false;
+          }
+        });
+      });
+    });
   });
 }
 
@@ -1306,6 +1370,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyFeatures();
   initGlobalParallax();
   initTitleRoll();
+  initCardRoll();
   initNavDropdown();
   initMobileMenu();
   initMobileCallButton();
