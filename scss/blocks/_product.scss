@@ -111,25 +111,44 @@
   bottom: 0;
   left: 50%;
   width: 378rem;
+  overflow: hidden; // шторка смены работает в кадре фото
   transform: translateX(-50%);
 }
 
-// Смену фото ведёт GSAP (initProductGallery): «перекат» со сдвигом,
-// наклоном и масштабом. До запуска JS видно только первое фото.
+// Смена фото — шторка с параллаксом, как у слайдера рулонов ниже
+// (wipeSlides в main.js): слайд обрезает своё содержимое и уезжает,
+// содержимое движется навстречу. Видим только текущий слайд; до запуска
+// JS — первый.
 .p-gallery__slide {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform;
+
+  &.is--current {
+    opacity: 1;
+  }
+
+  // до запуска JS (он ставит .is--ready) виден первый
+  .p-gallery:not(.is--ready) &:first-child {
+    opacity: 1;
+  }
+}
+
+.p-gallery__slide-inner {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.p-gallery__img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   pointer-events: none;
   -webkit-user-drag: none;
-  will-change: transform, opacity;
-
-  &:not(:first-child) {
-    opacity: 0;
-    visibility: hidden;
-  }
 }
 
 // Стрелки — круги 64 с пунктирной обводкой, центр на высоте 240
@@ -301,7 +320,7 @@
   user-select: none;
   -webkit-user-select: none;
 
-  &.is--grabbing {
+  .p-options.is--grabbing & {
     cursor: grabbing;
   }
 

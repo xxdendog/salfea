@@ -4382,22 +4382,37 @@ html.lenis body {
   bottom: 0;
   left: 50%;
   width: 378rem;
+  overflow: hidden;
   transform: translateX(-50%);
 }
 
 .p-gallery__slide {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform;
+}
+.p-gallery__slide.is--current {
+  opacity: 1;
+}
+.p-gallery:not(.is--ready) .p-gallery__slide:first-child {
+  opacity: 1;
+}
+
+.p-gallery__slide-inner {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.p-gallery__img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   pointer-events: none;
   -webkit-user-drag: none;
-  will-change: transform, opacity;
-}
-.p-gallery__slide:not(:first-child) {
-  opacity: 0;
-  visibility: hidden;
 }
 
 .p-gallery__arrow {
@@ -4586,7 +4601,7 @@ html.lenis body {
   user-select: none;
   -webkit-user-select: none;
 }
-.p-options__stage.is--grabbing {
+.p-options.is--grabbing .p-options__stage {
   cursor: grabbing;
 }
 .p-options__stage img {

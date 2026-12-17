@@ -1208,80 +1208,116 @@ function initStickyFeaturesBlock(wrap) {
 }
 
 
-// Галерея товара (блок 2 страницы продукта). Смена фото — не наплыв, а
-// «перекат»: уходящий рулон отъезжает в сторону, уменьшается и наклоняется,
-// новый въезжает с другой стороны с тем же наклоном и выпрямляется с мягким
-// дотягом (expo.out). Направление — по ходу листания: вперёд — справа,
-// назад — слева. Быстрые нажатия не ждут конца анимации: текущие твины
-// гасятся, и переход начинается с того места, где картинки сейчас.
-// Листать можно стрелками, превью и перетаскиванием мышью или пальцем.
+// Общая смена слайдов «шторкой с параллаксом» (приём прежнего конфигуратора,
+// osmo Parallax Image Gallery) — на ней и галерея товара, и слайдер рулонов.
+// Слайд — обрезающая обёртка, внутри него содержимое. Уходящий слайд едет
+// на 100% в сторону, его содержимое — на 50% навстречу; новый приходит
+// с другой стороны тем же движением. direction 1 — новый въезжает справа.
+// Изинг 'slideshow-wipe' (0.6, 0.08, 0.02, 0.99), 0.9 с; где CustomEase
+// не подключён — ближайший встроенный.
+const WIPE_TIME = 0.9;
+
+function wipeEase() {
+  if (!window.CustomEase) return 'power3.inOut';
+  if (!CustomEase.get('slideshow-wipe')) {
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create('slideshow-wipe', '0.6, 0.08, 0.02, 0.99');
+  }
+  return 'slideshow-wipe';
+}
+
+function wipeSlides({ out, outInner, into, intoInner, direction, onStart, onComplete }) {
+  return gsap.timeline({
+    defaults: { duration: WIPE_TIME, ease: wipeEase() },
+    onStart: () => {
+      into.classList.add('is--current');
+      if (onStart) onStart();
+    },
+    onComplete: () => {
+      out.classList.remove('is--current');
+      gsap.set([out, outInner], { xPercent: 0 });
+      if (onComplete) onComplete();
+    }
+  })
+    .to(out, { xPercent: -direction * 100 }, 0)
+    .to(outInner, { xPercent: direction * 50 }, 0)
+    .fromTo(into, { xPercent: direction * 100 }, { xPercent: 0 }, 0)
+    .fromTo(intoInner, { xPercent: -direction * 50 }, { xPercent: 0 }, 0);
+}
+
+// Перетаскивание мышью и пальцем для слайдеров: зажал и повёл по горизонтали
+// больше чем на 40 px — один шаг (step(1) — следующий, step(-1) — предыдущий).
+// Сдвиг считается только от точки нажатия: GSAP Observer здесь не годится,
+// он меряет от конца прошлого жеста и новый захват иногда принимал за рывок
+// в обратную сторону. Ссылки и кнопки не перехватываем; вертикаль отдаём
+// странице — у области должен стоять touch-action: pan-y. На время жеста
+// области ставится is--grabbing (курсор).
+function onSwipe(area, step) {
+  let press = null;
+  area.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('a, button, input, textarea')) return;
+    press = { x: e.clientX, y: e.clientY, id: e.pointerId, done: false };
+    area.classList.add('is--grabbing');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!press || press.done || e.pointerId !== press.id) return;
+    const dx = e.clientX - press.x;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(e.clientY - press.y)) return;
+    press.done = true;
+    step(dx < 0 ? 1 : -1);
+  });
+  const release = () => {
+    press = null;
+    area.classList.remove('is--grabbing');
+  };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+}
+
+
+// Галерея товара (блок 2 страницы продукта): смена фото той же шторкой
+// с параллаксом, что и в слайдере рулонов ниже, с той же логикой — пока
+// переход идёт, новые нажатия не принимаются. Направление — по ходу
+// листания: вперёд — справа, назад — слева, по кругу. Листается стрелками,
+// превью и перетаскиванием мышью или пальцем.
 function initProductGallery() {
   document.querySelectorAll('[data-gallery]').forEach((gallery) => {
     const slides = Array.from(gallery.querySelectorAll('[data-gallery-slide]'));
+    const inners = Array.from(gallery.querySelectorAll('[data-gallery-inner]'));
     const thumbs = Array.from(gallery.querySelectorAll('[data-gallery-thumb]'));
     if (slides.length < 2) return;
     const n = slides.length;
     let current = 0;
+    let animating = false;
 
-    gsap.set(slides, { autoAlpha: 0, transformOrigin: '50% 85%' });
-    gsap.set(slides[0], { autoAlpha: 1 });
+    const mark = () => thumbs.forEach((t, k) => {
+      t.classList.toggle('is--active', k === current);
+      t.setAttribute('aria-current', k === current ? 'true' : 'false');
+    });
+    slides[current].classList.add('is--current');
+    gallery.classList.add('is--ready');
+    mark();
 
-    const show = (target, dir) => {
+    const go = (target, dir) => {
       const i = (target + n) % n;
-      if (i === current) return;
+      if (animating || i === current) return;
       const direction = dir || (i > current ? 1 : -1);
-      const prev = slides[current];
-      const next = slides[i];
+      const prev = current;
       current = i;
-
-      slides.forEach((s, k) => s.classList.toggle('is--active', k === current));
-      thumbs.forEach((t, k) => {
-        t.classList.toggle('is--active', k === current);
-        t.setAttribute('aria-current', k === current ? 'true' : 'false');
+      animating = true;
+      mark();
+      wipeSlides({
+        out: slides[prev], outInner: inners[prev],
+        into: slides[current], intoInner: inners[current],
+        direction,
+        onComplete: () => { animating = false; }
       });
-
-      // всё, что ещё доигрывает с прошлых нажатий, убираем
-      gsap.killTweensOf(slides);
-      slides.forEach((s) => { if (s !== prev && s !== next) gsap.set(s, { autoAlpha: 0 }); });
-
-      gsap.to(prev, {
-        xPercent: -38 * direction, scale: 0.82, rotation: -7 * direction, autoAlpha: 0,
-        duration: 0.6, ease: 'power3.in'
-      });
-      gsap.fromTo(next,
-        { xPercent: 42 * direction, scale: 0.82, rotation: 7 * direction, autoAlpha: 0 },
-        { xPercent: 0, scale: 1, rotation: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out', delay: 0.22 }
-      );
     };
 
-    gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => show(current - 1, -1));
-    gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => show(current + 1, 1));
-    thumbs.forEach((t, k) => t.addEventListener('click', () => show(k)));
-
-    // Перетаскивание мышью и пальцем: сдвиг больше 40 по горизонтали от
-    // точки нажатия — шаг в эту сторону. Вертикаль остаётся странице
-    // (touch-action: pan-y у сцены), стрелки — обычный клик.
-    const stage = gallery.querySelector('.p-gallery__stage');
-    let press = null;
-    stage.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || e.target.closest('button')) return;
-      press = { x: e.clientX, y: e.clientY, id: e.pointerId, done: false };
-      stage.classList.add('is--grabbing');
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!press || press.done || e.pointerId !== press.id) return;
-      const dx = e.clientX - press.x;
-      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(e.clientY - press.y)) return;
-      press.done = true;
-      if (dx < 0) show(current + 1, 1);
-      else show(current - 1, -1);
-    });
-    const release = () => {
-      press = null;
-      stage.classList.remove('is--grabbing');
-    };
-    window.addEventListener('pointerup', release);
-    window.addEventListener('pointercancel', release);
+    gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => go(current - 1, -1));
+    gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => go(current + 1, 1));
+    thumbs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+    onSwipe(gallery.querySelector('.p-gallery__stage'), (d) => go(current + d, d));
   });
 }
 
@@ -1418,13 +1454,6 @@ function initOptionsSlider() {
   const slides = Array.from(root.querySelectorAll('[data-opt-slide]'));
   const inners = Array.from(root.querySelectorAll('[data-opt-inner]'));
   const switches = Array.from(root.querySelectorAll('[data-opt-switch]'));
-  const DURATION = 0.9;
-
-  if (window.CustomEase && !CustomEase.get('slideshow-wipe')) {
-    gsap.registerPlugin(CustomEase);
-    CustomEase.create('slideshow-wipe', '0.6, 0.08, 0.02, 0.99');
-  }
-  const EASE = window.CustomEase ? 'slideshow-wipe' : 'power3.inOut';
 
   let current = parseInt(root.dataset.slide, 10) || 0;
   let animating = false;
@@ -1470,62 +1499,28 @@ function initOptionsSlider() {
     root.dataset.slide = String(current);
     markSwitches();
 
-    gsap.timeline({
-      defaults: { duration: DURATION, ease: EASE },
+    wipeSlides({
+      out: slides[prev], outInner: inners[prev],
+      into: slides[current], intoInner: inners[current],
+      direction,
       // снег на входящем слайде начинается вместе со шторкой, а на уходящем
       // гаснет только после неё — иначе он обрывался бы посреди перехода
-      onStart: () => {
-        slides[current].classList.add('is--current');
-        if (current === snowSlide) syncSnow();
-      },
+      onStart: () => { if (current === snowSlide) syncSnow(); },
       onComplete: () => {
-        slides[prev].classList.remove('is--current');
-        gsap.set([slides[prev], inners[prev]], { xPercent: 0 });
         animating = false;
         syncSnow();
       }
-    })
-      .to(slides[prev], { xPercent: -direction * 100 }, 0)
-      .to(inners[prev], { xPercent: direction * 50 }, 0)
-      .fromTo(slides[current], { xPercent: direction * 100 }, { xPercent: 0 }, 0)
-      .fromTo(inners[current], { xPercent: -direction * 50 }, { xPercent: 0 }, 0);
+    });
   };
 
   switches.forEach((b) => {
     b.addEventListener('click', () => go(parseInt(b.dataset.optSwitch, 10)));
   });
 
-  // Перетаскивание мышью и пальцем: зажал и повёл по горизонтали больше чем
-  // на 40 px — один шаг в эту сторону (влево — следующий слайд, вправо —
-  // предыдущий, по кругу). Сдвиг считается только от точки нажатия — GSAP
-  // Observer здесь не годится: он меряет от конца прошлого жеста и новый
-  // захват иногда принимал за рывок в обратную сторону. Вертикаль остаётся
-  // странице (touch-action: pan-y у блока).
-  // Тянуть можно за любое место блока, не только за рулон: текст и пункты
-  // лежат поверх сцены. Ссылки и кнопки (в том числе выбор) не перехватываем.
+  // Перетаскивание мышью и пальцем за любое место блока, не только за рулон:
+  // текст и пункты лежат поверх сцены. Влево — следующий, вправо — предыдущий.
   const n = slides.length;
-  const area = root.closest('.p-options') || root;
-  let press = null;
-  area.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || e.target.closest('a, button, input, textarea')) return;
-    press = { x: e.clientX, y: e.clientY, id: e.pointerId, done: false };
-    root.classList.add('is--grabbing');
-  });
-  window.addEventListener('pointermove', (e) => {
-    if (!press || press.done || e.pointerId !== press.id) return;
-    const dx = e.clientX - press.x;
-    const dy = e.clientY - press.y;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
-    press.done = true;
-    if (dx < 0) go((current + 1) % n, 1);
-    else go((current - 1 + n) % n, -1);
-  });
-  const release = () => {
-    press = null;
-    root.classList.remove('is--grabbing');
-  };
-  window.addEventListener('pointerup', release);
-  window.addEventListener('pointercancel', release);
+  onSwipe(root.closest('.p-options') || root, (d) => go((current + d + n) % n, d));
 }
 
 
