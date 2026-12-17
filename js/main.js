@@ -251,8 +251,9 @@ function createRoll(el, mode) {
 
 
 // Перекат заголовка карточки хита по наведению (блок 2 главной): та же
-// разметка, что у createRoll, но буквы катятся вразнобой по mouseenter и
-// только вперёд. После прохода буквы мгновенно встают в начало — копия
+// разметка, что у createRoll, но надпись катится целиком (строкой, без
+// разбивки на буквы) по mouseenter и только вперёд. После прохода она
+// мгновенно встаёт в начало — копия
 // неотличима от оригинала, поэтому сброс не виден. Пока перекат идёт,
 // повторное наведение его не перезапускает. Изинг мягкий, как у остального
 // ховера карточки (рост рулона — --ease-out-quart). На тач-экранах ховера
@@ -273,37 +274,34 @@ function initCardRoll() {
       if (!title) return;
       title.classList.add('title-roll');
 
-      let chars = [];
+      let lines = [];
       let path = 0;
       let busy = false;
 
       SplitText.create(title, {
-        type: 'lines,words,chars',
+        type: 'lines',
         linesClass: 'line',
-        wordsClass: 'word',
-        charsClass: 'char',
         mask: 'lines',
         reduceWhiteSpace: false,
         autoSplit: true,
         onSplit(self) {
-          chars = self.chars;
-          path = chars.length ? prepareRoll(chars) : 0;
+          lines = self.lines;
+          path = lines.length ? prepareRoll(lines) : 0;
           busy = false;
         }
       });
 
       card.addEventListener('mouseenter', () => {
-        if (busy || !chars.length) return;
+        if (busy || !lines.length) return;
         busy = true;
-        const targets = chars;
+        const targets = lines;
         gsap.to(targets, {
           yPercent: path,
           duration: CARD_ROLL_TIME,
           ease: CARD_ROLL_EASE,
-          stagger: { each: 0.025, from: 'random' },
           onComplete() {
             gsap.set(targets, { yPercent: 0 });
-            if (targets === chars) busy = false;
+            if (targets === lines) busy = false;
           }
         });
       });
