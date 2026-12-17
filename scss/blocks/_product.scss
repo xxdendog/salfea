@@ -313,26 +313,25 @@
   position: absolute;
   inset: 0;
 
-  // синий фон с «бабочкой» — картинка из макета Delivery (1440x900, вектор);
-  // градиент под ней — на случай окна шире 1920, где картинка не дотягивает
   &.is--blue {
     background: linear-gradient(173deg, #000 0%, #{$color-blue} 50%, #7993e4 100%);
-
-    img {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      width: 1440rem;
-      height: 900rem;
-      max-width: none;
-      transform: translateX(-50%);
-    }
   }
 
   // макет Delivery-2: красный сверху вниз, от тёмного к яркому
   &.is--red {
     background: linear-gradient(180deg, #580200 0%, #ae0b04 100%);
   }
+}
+
+// «Бабочка» за рулоном (макет Delivery): только знак, вектор из макета,
+// 958x740 с 241 / 160 — фон под ним даёт градиент слайда на всю ширину
+.p-options__mark {
+  position: absolute;
+  left: calc(50% - 479rem);
+  top: 160rem;
+  width: 958rem;
+  height: 740rem;
+  max-width: none;
 }
 
 // Рулон 713 шириной стоит на 363 / 188 и уходит под нижний край секции.
@@ -750,14 +749,7 @@
   // рулон 300 по центру внизу: место под него держит нижний отступ контейнера
   .p-options__inner { padding-bottom: 420rem; }
   .p-options__img { left: calc(50% - 150rem); top: auto; bottom: -4rem; width: 300rem; }
-  .p-options__bg.is--blue img {
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center bottom;
-    transform: none;
-  }
+  .p-options__mark { left: calc(50% - 190rem); top: auto; bottom: 0; width: 380rem; height: 294rem; }
 
   .p-options__desc {
     max-width: none;

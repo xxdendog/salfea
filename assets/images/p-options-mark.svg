@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
-<!-- Фон блока «Можно выбрать характеристики» (макет Delivery, 17.12.2026):
-     градиент и знак-«бабочка», вынуты из макета как есть -->
-<rect width="1440" height="900" fill="black"/>
-<rect width="1440" height="900" fill="url(#paint0_linear_1411_838)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="958" height="740" viewBox="241 160 958 740" fill="none">
+<!-- Знак-«бабочка» за рулоном в блоке «Можно выбрать характеристики»
+     (макет Delivery, 17.12.2026), вынут из макета как есть. Координаты
+     и градиенты — в системе кадра 1440x900 (поэтому viewBox смещён, а не
+     обнулён), холст обрезан по самому знаку; фон блока задаёт CSS -->
 <path d="M740.506 416.974C741.617 414.197 742.52 411.251 743.631 408.473C743.631 408.473 800.873 515.005 901.722 574.258C912.944 580.717 929.869 586.988 949.943 593.826C1037.18 623.368 1181.47 664.714 1145.2 795.444C1132.51 841.229 1052.26 960.134 886.263 862.649C863.253 849.183 841.353 831.087 821.658 809.667C737.547 720.495 683.621 568.913 740.506 416.974Z" fill="url(#paint1_linear_1411_838)"/>
 <use xlink:href="#stroke0_1411_838" fill="url(#paint2_linear_1411_838)"/>
 <use xlink:href="#stroke0_1411_838" fill="url(#paint3_linear_1411_838)"/>
@@ -12,11 +12,6 @@
 <use xlink:href="#stroke2_1411_838" fill="url(#paint7_linear_1411_838)"/>
 <use xlink:href="#stroke2_1411_838" fill="url(#paint8_linear_1411_838)"/>
 <defs>
-<linearGradient id="paint0_linear_1411_838" x1="537.5" y1="3.64778e-06" x2="652.327" y2="908.553" gradientUnits="userSpaceOnUse">
-<stop/>
-<stop offset="0.5" stop-color="#002594"/>
-<stop offset="1" stop-color="#7993E4"/>
-</linearGradient>
 <linearGradient id="paint1_linear_1411_838" x1="788.225" y1="368.744" x2="952.811" y2="806.659" gradientUnits="userSpaceOnUse">
 <stop stop-color="#00061A"/>
 <stop offset="0.5" stop-color="#002594"/>
