@@ -1208,43 +1208,80 @@ function initStickyFeaturesBlock(wrap) {
 }
 
 
-// Страница продукта: галерея товара. Фото лежат стопкой и сменяются
-// прозрачностью; листают стрелки, превью и свайп по сцене (на телефоне).
+// Галерея товара (блок 2 страницы продукта). Смена фото — не наплыв, а
+// «перекат»: уходящий рулон отъезжает в сторону, уменьшается и наклоняется,
+// новый въезжает с другой стороны с тем же наклоном и выпрямляется с мягким
+// дотягом (expo.out). Направление — по ходу листания: вперёд — справа,
+// назад — слева. Быстрые нажатия не ждут конца анимации: текущие твины
+// гасятся, и переход начинается с того места, где картинки сейчас.
+// Листать можно стрелками, превью и перетаскиванием мышью или пальцем.
 function initProductGallery() {
   document.querySelectorAll('[data-gallery]').forEach((gallery) => {
     const slides = Array.from(gallery.querySelectorAll('[data-gallery-slide]'));
     const thumbs = Array.from(gallery.querySelectorAll('[data-gallery-thumb]'));
     if (slides.length < 2) return;
+    const n = slides.length;
     let current = 0;
 
-    const show = (i) => {
-      current = (i + slides.length) % slides.length;
+    gsap.set(slides, { autoAlpha: 0, transformOrigin: '50% 85%' });
+    gsap.set(slides[0], { autoAlpha: 1 });
+
+    const show = (target, dir) => {
+      const i = (target + n) % n;
+      if (i === current) return;
+      const direction = dir || (i > current ? 1 : -1);
+      const prev = slides[current];
+      const next = slides[i];
+      current = i;
+
       slides.forEach((s, k) => s.classList.toggle('is--active', k === current));
       thumbs.forEach((t, k) => {
         t.classList.toggle('is--active', k === current);
         t.setAttribute('aria-current', k === current ? 'true' : 'false');
       });
+
+      // всё, что ещё доигрывает с прошлых нажатий, убираем
+      gsap.killTweensOf(slides);
+      slides.forEach((s) => { if (s !== prev && s !== next) gsap.set(s, { autoAlpha: 0 }); });
+
+      gsap.to(prev, {
+        xPercent: -38 * direction, scale: 0.82, rotation: -7 * direction, autoAlpha: 0,
+        duration: 0.6, ease: 'power3.in'
+      });
+      gsap.fromTo(next,
+        { xPercent: 42 * direction, scale: 0.82, rotation: 7 * direction, autoAlpha: 0 },
+        { xPercent: 0, scale: 1, rotation: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out', delay: 0.22 }
+      );
     };
 
-    gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => show(current - 1));
-    gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => show(current + 1));
+    gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => show(current - 1, -1));
+    gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => show(current + 1, 1));
     thumbs.forEach((t, k) => t.addEventListener('click', () => show(k)));
 
-    // свайп: горизонтальный жест длиннее 40 листает, вертикаль отдаём странице
+    // Перетаскивание мышью и пальцем: сдвиг больше 40 по горизонтали от
+    // точки нажатия — шаг в эту сторону. Вертикаль остаётся странице
+    // (touch-action: pan-y у сцены), стрелки — обычный клик.
     const stage = gallery.querySelector('.p-gallery__stage');
-    let x0 = null;
-    let y0 = null;
-    stage.addEventListener('touchstart', (e) => {
-      x0 = e.touches[0].clientX;
-      y0 = e.touches[0].clientY;
-    }, { passive: true });
-    stage.addEventListener('touchend', (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      const dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
-      x0 = null;
-    }, { passive: true });
+    let press = null;
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      press = { x: e.clientX, y: e.clientY, id: e.pointerId, done: false };
+      stage.classList.add('is--grabbing');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!press || press.done || e.pointerId !== press.id) return;
+      const dx = e.clientX - press.x;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(e.clientY - press.y)) return;
+      press.done = true;
+      if (dx < 0) show(current + 1, 1);
+      else show(current - 1, -1);
+    });
+    const release = () => {
+      press = null;
+      stage.classList.remove('is--grabbing');
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
   });
 }
 

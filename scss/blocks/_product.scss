@@ -94,6 +94,15 @@
 .p-gallery__stage {
   position: relative;
   height: 504rem;
+  // фото листаются перетаскиванием (initProductGallery)
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+
+  &.is--grabbing {
+    cursor: grabbing;
+  }
 }
 
 .p-gallery__slides {
@@ -105,17 +114,21 @@
   transform: translateX(-50%);
 }
 
+// Смену фото ведёт GSAP (initProductGallery): «перекат» со сдвигом,
+// наклоном и масштабом. До запуска JS видно только первое фото.
 .p-gallery__slide {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0;
-  transition: opacity 0.5s var(--ease-main);
+  pointer-events: none;
+  -webkit-user-drag: none;
+  will-change: transform, opacity;
 
-  &.is--active {
-    opacity: 1;
+  &:not(:first-child) {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
