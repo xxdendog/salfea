@@ -5723,17 +5723,43 @@ html.lenis body {
     height: 480rem;
     padding: 48rem 20rem;
   }
+  .p-stm {
+    background: linear-gradient(99deg, #000 0%, #002594 68%, #405ebe 100%);
+  }
   .p-stm__inner {
     display: flex;
     flex-direction: column;
-    gap: 40rem;
+    gap: 49rem;
     height: auto;
-    padding-block: 56rem 360rem;
+    padding-block: 56rem 524rem;
   }
   .p-stm__bg {
-    object-position: 62% 50%;
+    inset: auto auto 0 calc(50% - 375rem);
+    width: 750rem;
+    max-width: none;
+    height: 468.75rem;
   }
   .p-stm__desc {
-    max-width: none;
+    max-width: 300rem;
+    margin-top: 12rem;
+  }
+  .p-stm__buttons {
+    margin-top: 28rem;
+  }
+  .p-stm__list .sec-label {
+    font-size: 18rem;
+    line-height: 26rem;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+  .p-stm__list .arrow-list {
+    margin-top: 9rem;
+  }
+  .p-stm__list .arrow-list li {
+    height: 32rem;
+    align-items: center;
+  }
+  .p-stm__list .arrow-list li + li {
+    margin-top: 0;
   }
 }

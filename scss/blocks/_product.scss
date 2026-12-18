@@ -956,19 +956,55 @@
     padding: 48rem $page-margin-mobile;
   }
 
+  // Макет 8.pdf (18.12.2026): фон — градиент от чёрного слева к синему
+  // справа (цвета сняты с макета), фото рулона на постаменте 750 шириной
+  // по центру, прижато к низу секции; текст сверху: описание через 12 (не
+  // шире 300), кнопка через 28, «Что можно изменить:» 18 через 49, список
+  // с шагом 32; от списка до низа секции 524 — там стоит фото
+  .p-stm {
+    background: linear-gradient(99deg, #000 0%, #{$color-blue} 68%, #405ebe 100%);
+  }
+
   .p-stm__inner {
     display: flex;
     flex-direction: column;
-    gap: 40rem;
+    gap: 49rem;
     height: auto;
-    padding-block: 56rem 360rem;
+    padding-block: 56rem 524rem;
   }
 
   .p-stm__bg {
-    object-position: 62% 50%;
+    inset: auto auto 0 calc(50% - 375rem);
+    width: 750rem;
+    max-width: none; // reset режет картинку по ширине секции
+    height: 468.75rem;
   }
 
   .p-stm__desc {
-    max-width: none;
+    max-width: 300rem;
+    margin-top: 12rem;
+  }
+
+  .p-stm__buttons {
+    margin-top: 28rem;
+  }
+
+  .p-stm__list {
+    .sec-label {
+      @include type.set(18, 600);
+    }
+
+    .arrow-list {
+      margin-top: 9rem;
+    }
+
+    .arrow-list li {
+      height: 32rem;
+      align-items: center;
+    }
+
+    .arrow-list li + li {
+      margin-top: 0;
+    }
   }
 }
