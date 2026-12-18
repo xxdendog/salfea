@@ -126,7 +126,7 @@
   .plant-col__media {
     order: -1;
     height: 240rem;
-    margin: 0 0 24rem;
+    margin: 0 0 20rem; // макет 32323.svg (18.12.2026): от фото до подписи 20
   }
 
   // цифра — пара 40/44; маска одометра NumberFlow добавляет 0.15em сверху
@@ -140,5 +140,6 @@
 
   .plant-col__desc {
     max-width: 300rem;
+    margin-top: 8rem;
   }
 }

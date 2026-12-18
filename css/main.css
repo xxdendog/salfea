@@ -2071,7 +2071,13 @@ html.lenis body {
     gap: 40rem;
     padding-bottom: 33rem;
   }
-  .footer-col:first-child {
+  .footer-address {
+    max-width: none;
+    font-size: 18rem;
+    font-weight: 400;
+    line-height: 26rem;
+  }
+  .footer-requisites {
     display: none;
   }
   .footer-col:not(:first-child) {
@@ -2116,6 +2122,7 @@ html.lenis body {
   .footer-bottom a,
   .footer-bottom .footer-bottom__right {
     font-size: 14rem;
+    font-weight: 400;
     line-height: 30rem;
   }
   .footer-bottom__right {
@@ -3401,9 +3408,9 @@ html.lenis body {
     height: auto;
     min-height: 0;
     max-height: none;
-    overflow: visible;
+    overflow: hidden;
     padding: 0;
-    background: #fff;
+    background: #000;
   }
   .features--main .features-text {
     position: static;
@@ -3416,8 +3423,8 @@ html.lenis body {
     display: none;
   }
   .features--main .features-item {
-    position: sticky;
-    top: var(--stack-top, 0px);
+    position: relative;
+    top: auto;
     bottom: auto;
     left: auto;
     width: auto;
@@ -3426,7 +3433,21 @@ html.lenis body {
     gap: 0;
     padding: 56rem 20rem;
     background-color: #000;
-    will-change: opacity;
+    will-change: transform;
+  }
+  .features--main .features-item:nth-child(2) {
+    z-index: 2;
+  }
+  .features--main .features-item:nth-child(3) {
+    z-index: 3;
+  }
+  .features--main .features-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000;
+    opacity: var(--stack-dim, 0);
+    pointer-events: none;
   }
   .features--main .sec-label {
     color: #fff;
@@ -3594,7 +3615,7 @@ html.lenis body {
   .plant-col__media {
     order: -1;
     height: 240rem;
-    margin: 0 0 24rem;
+    margin: 0 0 20rem;
   }
   .plant-col__value {
     margin-top: calc(8rem - 0.15em);
@@ -3605,6 +3626,7 @@ html.lenis body {
   }
   .plant-col__desc {
     max-width: 300rem;
+    margin-top: 8rem;
   }
 }
 .delivery {

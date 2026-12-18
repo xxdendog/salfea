@@ -160,7 +160,16 @@
     padding-bottom: 33rem;
   }
 
-  .footer-col:first-child {
+  // Макет footer.svg (18.12.2026): сверху лого 128 и адрес 18/26 в три
+  // строки (переносы — <br class="only-mobile">), реквизитов на телефоне нет
+  .footer-address {
+    max-width: none;
+    font-size: 18rem;
+    font-weight: 400;
+    line-height: 26rem;
+  }
+
+  .footer-requisites {
     display: none;
   }
 
@@ -214,6 +223,7 @@
     a,
     .footer-bottom__right {
       font-size: 14rem;
+      font-weight: 400;
       line-height: 30rem;
     }
   }
