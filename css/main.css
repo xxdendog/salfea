@@ -2478,6 +2478,12 @@ html.lenis body {
     letter-spacing: -0.03em;
   }
 }
+@media (min-width: 992px) {
+  .hero-title {
+    line-height: 48rem;
+    letter-spacing: -0.02em;
+  }
+}
 
 .hero-title__part.is--stuff,
 .hero-title__part.is--from {
