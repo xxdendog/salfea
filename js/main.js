@@ -919,22 +919,27 @@ function initBackToTop() {
   // когда до неё докатывается линия подвала, кнопка поднимается вместе
   // с линией и держится в 16 над ней. Считаем от фактического положения
   // линии (футер едет параллаксом, не 1:1 со скроллом) и только пока
-  // подвал на экране.
+  // подвал на экране. Только на компьютере: на телефоне копирайт стоит
+  // слева и кнопка его не закрывает, а прокрутку там ведёт браузер —
+  // подъём отставал на кадр, и кнопку дёргало.
   const line = document.querySelector('.footer-bottom');
   if (line) {
-    const lift = () => {
-      const bottom = parseFloat(getComputedStyle(wrap).bottom) || 0;
-      const base = window.innerHeight - bottom; // нижний край кнопки без сдвига
-      const y = Math.min(0, line.getBoundingClientRect().top - 16 * rem() - base);
-      gsap.set(wrap, { y });
-    };
-    ScrollTrigger.create({
-      trigger: line,
-      start: 'top bottom',
-      end: 'max',
-      onUpdate: lift,
-      onRefresh: lift,
-      onLeaveBack: () => gsap.set(wrap, { y: 0 })
+    gsap.matchMedia().add('(min-width: 992px)', () => {
+      const lift = () => {
+        const bottom = parseFloat(getComputedStyle(wrap).bottom) || 0;
+        const base = window.innerHeight - bottom; // нижний край кнопки без сдвига
+        const y = Math.min(0, line.getBoundingClientRect().top - 16 * rem() - base);
+        gsap.set(wrap, { y });
+      };
+      ScrollTrigger.create({
+        trigger: line,
+        start: 'top bottom',
+        end: 'max',
+        onUpdate: lift,
+        onRefresh: lift,
+        onLeaveBack: () => gsap.set(wrap, { y: 0 })
+      });
+      return () => gsap.set(wrap, { y: 0 });
     });
   }
 
