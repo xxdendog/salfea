@@ -5291,6 +5291,11 @@ html.lenis body {
 .p-half.is--delivery {
   background-color: #000;
 }
+@media (min-width: 992px) {
+  .p-half.is--delivery {
+    padding-left: max(56rem, 100% - 720rem + 56rem);
+  }
+}
 .p-half.is--delivery::before {
   background: linear-gradient(133deg, #000 13.5%, rgba(0, 0, 0, 0) 65%);
 }
