@@ -2583,7 +2583,7 @@ html.lenis body {
   .hit-card__media,
   .hit-card:first-child .hit-card__media {
     order: -1;
-    height: 268rem;
+    height: 320rem;
     margin: 0 0 20rem;
   }
   .hit-card__media img,
