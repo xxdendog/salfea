@@ -1519,7 +1519,7 @@ html.lenis body {
   top: 20rem;
   right: 20rem;
   width: 417rem;
-  padding: 64rem 40rem 52rem;
+  padding: 64rem 40rem 48rem;
 }
 
 .modal-contacts__list {
@@ -1562,7 +1562,6 @@ html.lenis body {
 .contact-row__info {
   display: flex;
   flex-direction: column;
-  gap: 4rem;
 }
 
 .contact-row__value {
@@ -1583,8 +1582,8 @@ html.lenis body {
 .modal-contacts__messengers {
   display: flex;
   flex-direction: column;
-  gap: 16rem;
-  margin-top: 40rem;
+  gap: 10rem;
+  margin-top: 37rem;
 }
 
 .messenger-link {
@@ -1609,7 +1608,7 @@ html.lenis body {
 }
 
 .modal-contacts__address {
-  margin-top: 40rem;
+  margin-top: 36rem;
   font-size: 16rem;
   line-height: 24rem;
   letter-spacing: 0;

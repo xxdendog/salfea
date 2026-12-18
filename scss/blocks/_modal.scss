@@ -202,7 +202,8 @@
   top: 20rem;
   right: 20rem;
   width: 417rem;
-  padding: 64rem 40rem 52rem;
+  // снизу 48, а не 52: шаг строк адреса по шкале 24 (был 22), окно не растёт
+  padding: 64rem 40rem 48rem;
 }
 
 .modal-contacts__list {
@@ -245,10 +246,11 @@
   }
 }
 
+// Значение и подпись вплотную: строки 26 и 24 по шкале (были 22 и 20 с
+// зазором 4) — текст стоит там же, где стоял
 .contact-row__info {
   display: flex;
   flex-direction: column;
-  gap: 4rem;
 }
 
 .contact-row__value {
@@ -261,11 +263,12 @@
 }
 
 // Мессенджеры и адрес выровнены по левому краю карточек
+// Мессенджеры: строка 26 по шкале + зазор 10 = прежний шаг 36
 .modal-contacts__messengers {
   display: flex;
   flex-direction: column;
-  gap: 16rem;
-  margin-top: 40rem;
+  gap: 10rem;
+  margin-top: 37rem;
 }
 
 .messenger-link {
@@ -289,7 +292,7 @@
 }
 
 .modal-contacts__address {
-  margin-top: 40rem;
+  margin-top: 36rem;
   @include type.set(16, 500);
   color: $color-muted-light;
 }
