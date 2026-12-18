@@ -743,14 +743,11 @@
     font-weight: 400;
   }
 
-  // начертания легче общих — так в макете 777 (сверено по плотности текста)
+  // подпись и описание легче общих — так в макете 777; заголовок общий, 600
   .p-hero .sec-label {
     font-weight: 500;
   }
 
-  .p-hero .p-hero__title {
-    font-weight: 500;
-  }
 
   .p-hero__buttons {
     margin-top: 28rem;
