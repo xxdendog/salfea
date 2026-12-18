@@ -2577,6 +2577,9 @@ html.lenis body {
   .hit-card:last-child {
     padding-bottom: 0;
   }
+  .hit-card:nth-child(2) {
+    order: -1;
+  }
   .hit-card + .hit-card::before {
     display: none;
   }
