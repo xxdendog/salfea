@@ -60,7 +60,7 @@
   // с viewport-fit=cover в мета-теге). Панель — по видимой высоте экрана:
   // fixed с inset 0 на iOS и так берёт её; если пункты не влезают (iPhone SE
   // с открытыми панелями браузера), у панели своя прокрутка.
-  padding: calc(162rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
+  padding: calc(120rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
   background-color: #000; // макет меню 13317 — чёрная панель
@@ -91,155 +91,97 @@
   gap: 8rem;
   padding-block: 4rem;
 
-  // пункты — прямые ссылки и кнопка «Продукты» (карточки товаров внутри
-  // раскрывашки — тоже ссылки, но со своим видом)
+  // пункты — прямые ссылки и «Продукты» внутри группы с карточками
+  // (карточки товаров — тоже ссылки, но со своим видом)
   > a,
-  .mob-menu__toggle {
+  .mob-menu__item {
     display: block;
     @include type.set(40, 600);
     color: $color-muted-light;
 
-    &[aria-current='page'],
-    &.is--current {
+    &[aria-current='page'] {
       color: #fff;
     }
   }
 }
 
 // ---------------------------------------------- «Продукты»: выбор товаров
-// Мобильная ветка osmo Multilevel Navigation: «Продукты» — кнопка со
-// стрелкой; по нажатию под ней раскрывается список (аккордеон на
-// grid-template-rows 0fr → 1fr), в нём карточки товаров в две колонки —
-// те же, что в выпадающей панели на десктопе. Карточки въезжают справа
-// из прозрачности с шагом, стрелка переворачивается. Тайминги и изинг
-// из сниппета: 0.45 с, cubic-bezier(0.525, 0, 0, 1), задержки 0.18 / 0.24.
-.mob-menu__group {
-  --sub-ease: cubic-bezier(0.525, 0, 0, 1);
-  --sub-time: 0.45s;
-}
-
-.mob-menu__nav .mob-menu__toggle {
-  display: flex;
-  align-items: center;
-  gap: 12rem;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-}
-
-.mob-menu__chevron {
-  flex: none;
-  width: 28rem;
-  height: 28rem;
-  margin-top: 4rem;
-  transition: transform var(--sub-time) var(--sub-ease);
-
-  [aria-expanded='true'] > & {
-    transform: rotate(180deg);
-  }
-}
-
-.mob-menu__sub {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--sub-time) var(--sub-ease);
-
-  [aria-expanded='true'] + & {
-    grid-template-rows: 1fr;
-  }
-}
-
-.mob-menu__sub-inner {
-  min-height: 0;
-  overflow: hidden;
-}
-
+// Макет меню 776767 (18.12.2026): под «Продуктами» сразу две карточки
+// товаров 175x172 с зазором 12 — без раскрывашки и стрелки; от строки
+// «Продукты» до карточек 28, от карточек до «Производства» 28 (20 + общий
+// зазор пунктов 8). Карточки появляются вместе со строками меню.
 .mob-menu__cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12rem;
-  padding: 12rem 0 16rem;
-
-  li {
-    opacity: 0;
-    transform: translateX(40rem);
-    transition: opacity var(--sub-time) var(--sub-ease) 0.18s,
-      transform var(--sub-time) var(--sub-ease) 0.18s;
-
-    & + li {
-      transition-delay: 0.24s;
-    }
-  }
-
-  [aria-expanded='true'] + .mob-menu__sub & li {
-    opacity: 1;
-    transform: none;
-  }
+  padding: 28rem 0 20rem;
 }
 
-// Карточка — уменьшенная копия десктопной (.nav-dropdown__card): тот же
-// градиент, рулон сверху, подпись и кружок со стрелкой. Квадрат, как в сниппете.
+// Карточка: градиент по диагонали (цвета сняты с макета), подпись 14 в 16/12
+// от угла, рулон снизу уходит под край, чёрный кружок 32 со стрелкой в 8
+// от правого нижнего угла
 .mob-menu__card {
   position: relative;
   display: block;
-  aspect-ratio: 1;
+  height: 172rem;
   overflow: hidden;
   border-radius: 8rem;
   color: #fff;
 
   &.is--cellu {
-    background: linear-gradient(180deg, #000 0%, #{$color-blue} 55%, #7993e3 100%);
+    background: linear-gradient(115deg, #000 0%, #{$color-blue} 69%, #3d5cbb 100%);
   }
 
   &.is--micro {
-    background: linear-gradient(180deg, #080808 0%, #93979b 100%);
+    background: linear-gradient(115deg, #000 0%, #4b4b4b 69%, #737373 100%);
   }
 }
 
+// размер подобран по видимому рулону: у фото прозрачные поля, сам рулон —
+// 46% ширины файла; так он выходит 74 шириной, как в макете
 .mob-menu__card-img {
   position: absolute;
-  left: 50%;
-  top: 4rem;
-  width: 196rem;
+  left: 7rem;
+  top: 24rem;
+  width: 161.5rem;
   max-width: none;
-  transform: translateX(-50%);
 }
 
 .mob-menu__card-label {
   position: absolute;
   z-index: 1;
-  left: 12rem;
-  top: 10rem;
-  @include type.set(16, 500);
+  left: 16rem;
+  top: 12rem;
+  @include type.set(14, 500);
 }
 
 .mob-menu__card-arrow {
   position: absolute;
   z-index: 1;
-  right: 10rem;
-  bottom: 10rem;
+  right: 8rem;
+  bottom: 8rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36rem;
-  height: 36rem;
+  width: 32rem;
+  height: 32rem;
   border-radius: 50%;
-  background-color: #fff;
-  color: #000;
+  background-color: #000;
+  color: #fff;
 
   svg {
-    width: 16rem;
-    height: 16rem;
+    width: 12rem;
+    height: 12rem;
   }
 }
 
+// Над контактами линия (белая 50%), до неё 38, после неё 29 — по макету
 .mob-menu__foot {
   display: flex;
   flex-direction: column;
-  margin-top: 40rem;
+  margin-top: 38rem;
+  padding-top: 29rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 .mob-menu__label {
@@ -294,7 +236,7 @@
     }
 
     .mob-menu__nav > a,
-    .mob-menu__toggle {
+    .mob-menu__item {
       @include type.set(32);
     }
   }

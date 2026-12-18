@@ -172,7 +172,7 @@
   // строки (переносы — <br class="only-mobile">), реквизитов на телефоне нет
   .footer-address {
     max-width: none;
-    @include type.set(18);
+    @include type.set(16); // на ступень меньше, чем по макету footer.svg (18) — заказчик 18.12.2026
   }
 
   .footer-requisites {

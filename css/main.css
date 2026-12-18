@@ -1126,7 +1126,7 @@ html.lenis body {
   z-index: 1;
   flex-direction: column;
   justify-content: flex-start;
-  padding: calc(162rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
+  padding: calc(120rem + env(safe-area-inset-top)) 20rem calc(40rem + env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
   background-color: #000;
@@ -1148,7 +1148,7 @@ html.lenis body {
   padding-block: 4rem;
 }
 .mob-menu__nav > a,
-.mob-menu__nav .mob-menu__toggle {
+.mob-menu__nav .mob-menu__item {
   display: block;
   font-size: 40rem;
   line-height: 44rem;
@@ -1156,104 +1156,48 @@ html.lenis body {
   font-weight: 600;
   color: rgba(255, 255, 255, 0.5);
 }
-.mob-menu__nav > a[aria-current=page], .mob-menu__nav > a.is--current,
-.mob-menu__nav .mob-menu__toggle[aria-current=page],
-.mob-menu__nav .mob-menu__toggle.is--current {
+.mob-menu__nav > a[aria-current=page],
+.mob-menu__nav .mob-menu__item[aria-current=page] {
   color: #fff;
-}
-
-.mob-menu__group {
-  --sub-ease: cubic-bezier(0.525, 0, 0, 1);
-  --sub-time: 0.45s;
-}
-
-.mob-menu__nav .mob-menu__toggle {
-  display: flex;
-  align-items: center;
-  gap: 12rem;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-}
-
-.mob-menu__chevron {
-  flex: none;
-  width: 28rem;
-  height: 28rem;
-  margin-top: 4rem;
-  transition: transform var(--sub-time) var(--sub-ease);
-}
-[aria-expanded=true] > .mob-menu__chevron {
-  transform: rotate(180deg);
-}
-
-.mob-menu__sub {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--sub-time) var(--sub-ease);
-}
-[aria-expanded=true] + .mob-menu__sub {
-  grid-template-rows: 1fr;
-}
-
-.mob-menu__sub-inner {
-  min-height: 0;
-  overflow: hidden;
 }
 
 .mob-menu__cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12rem;
-  padding: 12rem 0 16rem;
-}
-.mob-menu__cards li {
-  opacity: 0;
-  transform: translateX(40rem);
-  transition: opacity var(--sub-time) var(--sub-ease) 0.18s, transform var(--sub-time) var(--sub-ease) 0.18s;
-}
-.mob-menu__cards li + li {
-  transition-delay: 0.24s;
-}
-[aria-expanded=true] + .mob-menu__sub .mob-menu__cards li {
-  opacity: 1;
-  transform: none;
+  padding: 28rem 0 20rem;
 }
 
 .mob-menu__card {
   position: relative;
   display: block;
-  aspect-ratio: 1;
+  height: 172rem;
   overflow: hidden;
   border-radius: 8rem;
   color: #fff;
 }
 .mob-menu__card.is--cellu {
-  background: linear-gradient(180deg, #000 0%, #002594 55%, #7993e3 100%);
+  background: linear-gradient(115deg, #000 0%, #002594 69%, #3d5cbb 100%);
 }
 .mob-menu__card.is--micro {
-  background: linear-gradient(180deg, #080808 0%, #93979b 100%);
+  background: linear-gradient(115deg, #000 0%, #4b4b4b 69%, #737373 100%);
 }
 
 .mob-menu__card-img {
   position: absolute;
-  left: 50%;
-  top: 4rem;
-  width: 196rem;
+  left: 7rem;
+  top: 24rem;
+  width: 161.5rem;
   max-width: none;
-  transform: translateX(-50%);
 }
 
 .mob-menu__card-label {
   position: absolute;
   z-index: 1;
-  left: 12rem;
-  top: 10rem;
-  font-size: 16rem;
-  line-height: 24rem;
+  left: 16rem;
+  top: 12rem;
+  font-size: 14rem;
+  line-height: 20rem;
   letter-spacing: 0;
   font-weight: 500;
 }
@@ -1261,26 +1205,28 @@ html.lenis body {
 .mob-menu__card-arrow {
   position: absolute;
   z-index: 1;
-  right: 10rem;
-  bottom: 10rem;
+  right: 8rem;
+  bottom: 8rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36rem;
-  height: 36rem;
+  width: 32rem;
+  height: 32rem;
   border-radius: 50%;
-  background-color: #fff;
-  color: #000;
+  background-color: #000;
+  color: #fff;
 }
 .mob-menu__card-arrow svg {
-  width: 16rem;
-  height: 16rem;
+  width: 12rem;
+  height: 12rem;
 }
 
 .mob-menu__foot {
   display: flex;
   flex-direction: column;
-  margin-top: 40rem;
+  margin-top: 38rem;
+  padding-top: 29rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 .mob-menu__label {
@@ -1339,7 +1285,7 @@ html.lenis body {
     padding-block: 2rem;
   }
   .mob-menu__nav > a,
-  .mob-menu__toggle {
+  .mob-menu__item {
     font-size: 32rem;
     line-height: 36rem;
     letter-spacing: -0.03em;
@@ -2196,8 +2142,8 @@ html.lenis body {
   }
   .footer-address {
     max-width: none;
-    font-size: 18rem;
-    line-height: 26rem;
+    font-size: 16rem;
+    line-height: 24rem;
     letter-spacing: 0;
   }
   .footer-requisites {

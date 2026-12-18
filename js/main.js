@@ -375,13 +375,6 @@ function initMobileMenu() {
 
   const burger = createBurger(toggle);
   const rows = Array.from(menu.querySelectorAll('[data-mob-link]'));
-  // «Продукты» раскрывают выбор товаров (мобильная ветка osmo Multilevel
-  // Navigation): кнопка переключает aria-expanded, остальное делают стили
-  const subToggles = Array.from(menu.querySelectorAll('[data-mob-sub-toggle]'));
-  const closeSubs = () => subToggles.forEach((t) => t.setAttribute('aria-expanded', 'false'));
-  subToggles.forEach((t) => t.addEventListener('click', () => {
-    t.setAttribute('aria-expanded', String(t.getAttribute('aria-expanded') !== 'true'));
-  }));
   let open = false;
 
   const setOpen = (next) => {
@@ -403,7 +396,6 @@ function initMobileMenu() {
       lenis.start();
       gsap.killTweensOf(rows);
       gsap.set(rows, { clearProps: 'all' });
-      closeSubs();
     }
   };
 
