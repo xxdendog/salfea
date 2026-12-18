@@ -951,9 +951,45 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  // Макет 77.pdf (18.12.2026): половины 402x400, текст с 32: подпись,
+  // заголовок 32/36 через 8, описание (не шире 320) через 12. Фото со своим
+  // кадром, как в макете: у доставки 547x456 со сдвигом −145, у документов
+  // 622x493 со сдвигом −51; низ обрезает половина
   .p-half {
-    height: 480rem;
-    padding: 48rem $page-margin-mobile;
+    height: 400rem;
+    padding: 32rem $page-margin-mobile;
+  }
+
+  .p-half__title {
+    margin-top: 8rem;
+  }
+
+  // вторая строка «документов» приглушена, как в макете (на компьютере — нет)
+  .p-half__tail {
+    color: $color-muted-light;
+  }
+
+  .p-half__desc {
+    max-width: 320rem;
+    margin-top: 12rem;
+  }
+
+  .p-half__bg {
+    inset: 0 auto auto 0;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  .p-half.is--delivery .p-half__bg {
+    left: -144.6rem;
+    width: 546.9rem;
+    height: 456rem;
+  }
+
+  .p-half.is--docs .p-half__bg {
+    left: -51rem;
+    width: 622.2rem;
+    height: 493.3rem;
   }
 
   // Макет 8.pdf (18.12.2026): фон — градиент от чёрного слева к синему

@@ -5720,8 +5720,33 @@ html.lenis body {
     grid-template-columns: minmax(0, 1fr);
   }
   .p-half {
-    height: 480rem;
-    padding: 48rem 20rem;
+    height: 400rem;
+    padding: 32rem 20rem;
+  }
+  .p-half__title {
+    margin-top: 8rem;
+  }
+  .p-half__tail {
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .p-half__desc {
+    max-width: 320rem;
+    margin-top: 12rem;
+  }
+  .p-half__bg {
+    inset: 0 auto auto 0;
+    max-width: none;
+    object-fit: cover;
+  }
+  .p-half.is--delivery .p-half__bg {
+    left: -144.6rem;
+    width: 546.9rem;
+    height: 456rem;
+  }
+  .p-half.is--docs .p-half__bg {
+    left: -51rem;
+    width: 622.2rem;
+    height: 493.3rem;
   }
   .p-stm {
     background: linear-gradient(99deg, #000 0%, #002594 68%, #405ebe 100%);
