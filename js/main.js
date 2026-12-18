@@ -1029,11 +1029,14 @@ function initMarqueeScrollDirection() {
 const STICKY_MIN = '(min-width: 992px)';
 
 // Блок «Прямая цена» на телефоне — стопка карточек (стили в _features.scss,
-// ветка ниже 992). Карточки прилипают к верху сами, через CSS sticky; здесь
-// только эффект стопки: пока следующая карточка едет к своему месту,
-// предыдущая уменьшается и темнеет (scale и --stack-dim на скрабе — только
-// transform и opacity, без пересчёта раскладки). На десктопе блок собирает
-// initStickyFeatures, а этот эффект снимается вместе с медиазапросом.
+// ветка ниже 992, макеты aa.svg / 22.svg). Карточки прилипают сами, через
+// CSS sticky; здесь две вещи:
+// 1) точка прилипания: карточка должна побыть на экране целиком, поэтому
+//    та, что выше экрана, прилипает с отрицательным top (низ карточки
+//    у низа экрана) — пересчитывается при каждом refresh ScrollTrigger;
+// 2) эффект стопки: пока следующая карточка едет к своему месту, предыдущая
+//    бледнеет до 0.8 (на скрабе, только opacity). На десктопе блок собирает
+//    initStickyFeatures, а это снимается вместе с медиазапросом.
 function initFeaturesStack() {
   const wrap = document.querySelector('.features--main');
   if (!wrap) return;
@@ -1041,18 +1044,30 @@ function initFeaturesStack() {
   if (items.length < 2) return;
 
   gsap.matchMedia().add('(max-width: 991px)', () => {
+    const topOf = (el) => Math.min(0, window.innerHeight - el.offsetHeight);
+    const place = () => items.forEach((el) => el.style.setProperty('--stack-top', `${topOf(el)}px`));
+    place();
+    ScrollTrigger.addEventListener('refreshInit', place);
+
     items.slice(0, -1).forEach((item, i) => {
       const next = items[i + 1];
-      // следующая карточка встаёт на 20 + 14·номер от верха экрана
-      const stop = () => `top ${(20 + (i + 1) * 14) * rem()}px`;
-      // чем глубже карточка в стопке, тем сильнее она уменьшается
-      gsap.fromTo(item, { scale: 1, '--stack-dim': 0 }, {
-        scale: 0.94 - (items.length - 2 - i) * 0.03,
-        '--stack-dim': 0.55,
+      gsap.fromTo(item, { opacity: 1 }, {
+        opacity: 0.8,
         ease: 'none',
-        scrollTrigger: { trigger: next, start: 'top bottom', end: stop, scrub: true, invalidateOnRefresh: true }
+        scrollTrigger: {
+          trigger: next,
+          start: 'top bottom',
+          end: () => `top ${topOf(next)}px`,
+          scrub: true,
+          invalidateOnRefresh: true
+        }
       });
     });
+
+    return () => {
+      ScrollTrigger.removeEventListener('refreshInit', place);
+      items.forEach((el) => el.style.removeProperty('--stack-top'));
+    };
   });
 }
 

@@ -3402,13 +3402,14 @@ html.lenis body {
     min-height: 0;
     max-height: none;
     overflow: visible;
-    padding: 56rem 20rem;
+    padding: 0;
+    background: #fff;
   }
   .features--main .features-text {
     position: static;
     display: flex;
     flex-direction: column;
-    gap: 24rem;
+    gap: 0;
     padding: 0;
   }
   .features--main .features-visual {
@@ -3416,37 +3417,19 @@ html.lenis body {
   }
   .features--main .features-item {
     position: sticky;
-    top: calc(20rem + var(--stack-i, 0) * 14rem);
+    top: var(--stack-top, 0px);
     bottom: auto;
     left: auto;
     width: auto;
     margin-top: 0;
     justify-content: flex-start;
     gap: 0;
-    padding: 24rem 20rem 20rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8rem;
-    background: linear-gradient(180deg, #000 0%, #262626 100%);
-    transform-origin: 50% 0;
-    will-change: transform;
-  }
-  .features--main .features-item:nth-child(2) {
-    --stack-i: 1;
-  }
-  .features--main .features-item:nth-child(3) {
-    --stack-i: 2;
-  }
-  .features--main .features-item::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
+    padding: 56rem 20rem;
     background-color: #000;
-    opacity: var(--stack-dim, 0);
-    pointer-events: none;
+    will-change: opacity;
   }
   .features--main .sec-label {
-    color: rgba(255, 255, 255, 0.5);
+    color: #fff;
   }
   .features--main .sec-title {
     margin-top: 8rem;
@@ -3463,89 +3446,27 @@ html.lenis body {
   }
 }
 @media (max-width: 991px) {
+  .features--main .sec-title__muted {
+    display: block;
+  }
   .features--main .features-desc {
     max-width: none;
     margin-top: 12rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: #fff;
   }
   .features--main .features-pics {
     order: 4;
-    position: relative;
-    display: block;
-    aspect-ratio: 3/2;
-    margin-top: 24rem;
-    overflow: hidden;
-    border-radius: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 16rem;
+    margin-top: 40rem;
   }
   .features--main .features-pics img {
-    position: absolute;
-    inset: 0;
     display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 362/196.576;
     object-fit: cover;
-  }
-  .features--main .features-pics img + img {
-    animation: features-pics-fade 8s var(--ease-main) infinite;
-    animation-delay: var(--pics-delay, 0s);
-  }
-  .features--main .features-pics::before, .features--main .features-pics::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    bottom: 12rem;
-    width: 6rem;
-    height: 6rem;
-    border-radius: 50%;
-    background-color: #fff;
-    animation: features-pics-dot 8s var(--ease-main) infinite;
-    animation-delay: var(--pics-delay, 0s);
-  }
-  .features--main .features-pics::before {
-    left: calc(50% - 9rem);
-  }
-  .features--main .features-pics::after {
-    left: calc(50% + 3rem);
-    animation-name: features-pics-dot-2;
-  }
-  .features--main .features-item:nth-child(2) .features-pics {
-    --pics-delay: -2.7s;
-  }
-  .features--main .features-item:nth-child(3) .features-pics {
-    --pics-delay: -5.4s;
-  }
-}
-@keyframes features-pics-fade {
-  0%, 40% {
-    opacity: 0;
-  }
-  50%, 90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes features-pics-dot {
-  0%, 40% {
-    opacity: 1;
-  }
-  50%, 90% {
-    opacity: 0.4;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes features-pics-dot-2 {
-  0%, 40% {
-    opacity: 0.4;
-  }
-  50%, 90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.4;
+    border-radius: 4rem;
   }
 }
 .plant {
