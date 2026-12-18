@@ -1121,7 +1121,7 @@ html.lenis body {
   overscroll-behavior: contain;
   background-color: #000;
   color: #fff;
-  clip-path: inset(0 0 0 100%);
+  clip-path: inset(0 100% 0 0);
   transition: clip-path 0.8s var(--ease-main);
   pointer-events: none;
 }
