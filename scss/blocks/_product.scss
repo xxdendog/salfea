@@ -427,7 +427,13 @@
 // Пункты справа — компонент шагов доставки, заголовок мельче (28/36):
 // шаг пунктов 260, как в макете
 .delivery-step__title.is--s {
+  margin-top: 10rem; // как до перехода шагов доставки на макет Delivery.pdf
   @include type.h5;
+}
+
+// ширина описания 280 — только у шагов доставки на главной
+.p-options .delivery-step__desc {
+  max-width: none;
 }
 
 .p-options .delivery-step {

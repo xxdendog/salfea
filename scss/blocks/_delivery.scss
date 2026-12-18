@@ -52,17 +52,17 @@
 .delivery-steps {
   position: absolute;
   left: calc(#{$page-margin} + #{offset(9)});
-  top: 66rem;
+  top: 64rem;
   display: flex;
   flex-direction: column;
-  gap: 66rem;
+  gap: 64rem;
   width: span(3);
 }
 
-// Высота шага по макету (номер, заголовок в две строки, описание в три):
-// шаги стоят с шагом 268, даже если описание короче
+// Высота шага по макету Delivery.pdf (номер 24, 12, заголовок 2×40, 16,
+// описание 3×24): шаги стоят с шагом 268, даже если описание короче
 .delivery-step {
-  min-height: 202rem;
+  min-height: 204rem;
 }
 
 .delivery-step__num {
@@ -70,14 +70,14 @@
   color: $color-muted-light;
 }
 
-// 10, а не 14: строка номера над заголовком по шкале 24 (была 20) —
-// заголовок стоит там же, где до сведения стилей
 .delivery-step__title {
-  margin-top: 10rem;
-  @include type.h4;
+  margin-top: 12rem;
+  @include type.step-title;
 }
 
+// описание в три строки — по макету колонка текста 280
 .delivery-step__desc {
+  max-width: 280rem;
   margin-top: 16rem;
   @include type.body;
   color: $color-muted-light;
