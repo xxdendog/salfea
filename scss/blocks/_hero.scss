@@ -61,7 +61,13 @@
 // Три строки по макету: «…в рулоне оптом» / «из микрофибры и целлюлозы» /
 // «от производителя». Две последние части — блочные, первая течёт строкой.
 .hero-title {
-  @include type.h1;
+  @include type.h3;
+
+  // особая строка: на компьютере 40/48, трекинг −2% (заказчик 18.12.2026)
+  @media (min-width: 992px) {
+    line-height: 48rem;
+    letter-spacing: -0.02em;
+  }
 }
 
 .hero-title__part.is--stuff,
@@ -79,7 +85,12 @@
   margin-top: auto;
   margin-left: offset(8);
   padding-bottom: 64rem;
-  @include type.hero-lead;
+  @include type.lead;
+
+  // особая строка: на компьютере 18/28 (заказчик 18.12.2026)
+  @media (min-width: 992px) {
+    line-height: 28rem;
+  }
 }
 
 // ---------------------------------------------------------------- мобильный

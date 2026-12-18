@@ -254,11 +254,11 @@
 }
 
 .contact-row__value {
-  @include type.set(18, 500);
+  @include type.lead;
 }
 
 .contact-row__note {
-  @include type.set(16, 500);
+  @include type.small;
   color: $color-muted-light;
 }
 
@@ -275,7 +275,7 @@
   display: flex;
   align-items: center;
   gap: 16rem;
-  @include type.set(18, 500);
+  @include type.lead;
   color: #fff;
   transition: opacity 0.2s ease;
 
@@ -293,7 +293,7 @@
 
 .modal-contacts__address {
   margin-top: 36rem;
-  @include type.set(16, 500);
+  @include type.body;
   color: $color-muted-light;
 }
 
@@ -474,19 +474,6 @@
   .contact-row__icon svg {
     width: 32rem;
     height: 32rem;
-  }
-
-  // кегли мобильного макета «Main»: 16 и 13
-  .contact-row__value {
-    @include type.set(16);
-  }
-
-  .contact-row__note {
-    @include type.set(13);
-  }
-
-  .messenger-link {
-    @include type.set(16);
   }
 
   .modal-contacts__messengers,

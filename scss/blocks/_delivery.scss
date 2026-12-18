@@ -66,13 +66,18 @@
 }
 
 .delivery-step__num {
-  @include type.small;
+  @include type.body;
   color: $color-muted-light;
 }
 
 .delivery-step__title {
   margin-top: 12rem;
-  @include type.step-title;
+  @include type.h4;
+
+  // особая строка: на компьютере шаг строк 40 (макет Delivery.pdf, 18.12.2026)
+  @media (min-width: 992px) {
+    line-height: 40rem;
+  }
 }
 
 // описание в три строки — по макету колонка текста 280
@@ -270,10 +275,6 @@
 
   .delivery-step {
     min-height: 0;
-  }
-
-  .delivery-step__num {
-    @include type.set(16);
   }
 
   .delivery-step__title,

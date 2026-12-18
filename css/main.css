@@ -523,6 +523,13 @@ html.lenis body {
   letter-spacing: 0;
   font-weight: 500;
 }
+@media (max-width: 991px) {
+  .arrow-list li {
+    font-size: 16rem;
+    line-height: 24rem;
+    letter-spacing: 0;
+  }
+}
 .arrow-list svg {
   flex-shrink: 0;
   width: 24rem;
@@ -553,9 +560,6 @@ html.lenis body {
     height: auto;
     align-items: flex-start;
     gap: 9rem;
-    font-size: 16rem;
-    line-height: 24rem;
-    letter-spacing: 0;
   }
   .arrow-list li + li {
     margin-top: 6rem;
@@ -1522,12 +1526,28 @@ html.lenis body {
   letter-spacing: 0;
   font-weight: 500;
 }
+@media (max-width: 991px) {
+  .contact-row__value {
+    font-size: 16rem;
+    line-height: 24rem;
+    letter-spacing: 0;
+  }
+}
 
 .contact-row__note {
   font-size: 16rem;
   line-height: 24rem;
   letter-spacing: 0;
   font-weight: 500;
+}
+@media (max-width: 991px) {
+  .contact-row__note {
+    font-size: 13rem;
+    line-height: 20rem;
+    letter-spacing: 0;
+  }
+}
+.contact-row__note {
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -1546,6 +1566,15 @@ html.lenis body {
   line-height: 26rem;
   letter-spacing: 0;
   font-weight: 500;
+}
+@media (max-width: 991px) {
+  .messenger-link {
+    font-size: 16rem;
+    line-height: 24rem;
+    letter-spacing: 0;
+  }
+}
+.messenger-link {
   color: #fff;
   transition: opacity 0.2s ease;
 }
@@ -1714,21 +1743,6 @@ html.lenis body {
   .contact-row__icon svg {
     width: 32rem;
     height: 32rem;
-  }
-  .contact-row__value {
-    font-size: 16rem;
-    line-height: 24rem;
-    letter-spacing: 0;
-  }
-  .contact-row__note {
-    font-size: 13rem;
-    line-height: 20rem;
-    letter-spacing: 0;
-  }
-  .messenger-link {
-    font-size: 16rem;
-    line-height: 24rem;
-    letter-spacing: 0;
   }
   .modal-contacts__messengers,
   .modal-contacts__address {
@@ -2142,9 +2156,6 @@ html.lenis body {
   }
   .footer-address {
     max-width: none;
-    font-size: 16rem;
-    line-height: 24rem;
-    letter-spacing: 0;
   }
   .footer-requisites {
     display: none;
@@ -2368,11 +2379,6 @@ html.lenis body {
     gap: 14rem;
     width: auto;
     padding: 18rem;
-  }
-  .cookie__text {
-    font-size: 13rem;
-    line-height: 20rem;
-    letter-spacing: 0;
   }
   .cookie__btn {
     height: 44rem;
@@ -2878,11 +2884,6 @@ html.lenis body {
   .form-check {
     gap: 9rem;
   }
-  .form-check__text {
-    font-size: 13rem;
-    line-height: 20rem;
-    letter-spacing: 0;
-  }
 }
 .contact {
   position: relative;
@@ -3058,16 +3059,6 @@ html.lenis body {
   line-height: 16rem;
   letter-spacing: 0;
   font-weight: 500;
-}
-@media (max-width: 991px) {
-  .sku-card__cat {
-    font-size: 10rem;
-    line-height: 12rem;
-    letter-spacing: 0;
-    font-weight: 600;
-  }
-}
-.sku-card__cat {
   color: rgba(0, 0, 0, 0.5);
 }
 
@@ -3092,13 +3083,6 @@ html.lenis body {
   line-height: 20rem;
   letter-spacing: 0;
   font-weight: 600;
-}
-@media (max-width: 991px) {
-  .sku-card__foot {
-    font-size: 11rem;
-    line-height: 14rem;
-    letter-spacing: 0;
-  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -3126,6 +3110,12 @@ html.lenis body {
     height: 290rem;
     padding: 13rem 14rem 0;
   }
+  .sku-card__cat {
+    font-size: 10rem;
+    line-height: 12rem;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
   .sku-card__media {
     height: 188rem;
     margin-top: 25rem;
@@ -3136,6 +3126,9 @@ html.lenis body {
   }
   .sku-card__foot {
     margin-top: 20rem;
+    font-size: 11rem;
+    line-height: 14rem;
+    letter-spacing: 0;
   }
 }
 .rating {
@@ -3727,15 +3720,6 @@ html.lenis body {
   line-height: 24rem;
   letter-spacing: 0;
   font-weight: 500;
-}
-@media (max-width: 991px) {
-  .delivery-step__num {
-    font-size: 13rem;
-    line-height: 20rem;
-    letter-spacing: 0;
-  }
-}
-.delivery-step__num {
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -3959,11 +3943,6 @@ html.lenis body {
   }
   .delivery-step {
     min-height: 0;
-  }
-  .delivery-step__num {
-    font-size: 16rem;
-    line-height: 24rem;
-    letter-spacing: 0;
   }
   .delivery-step__title,
   .delivery-step__title.is--s {
@@ -4560,8 +4539,8 @@ html.lenis body {
 }
 .post-body > h2 {
   margin-top: 38rem;
-  font-size: 34rem;
-  line-height: 40rem;
+  font-size: 32rem;
+  line-height: 36rem;
   letter-spacing: -0.03em;
   font-weight: 600;
 }
@@ -4662,8 +4641,8 @@ html.lenis body {
 
 .post-news__title {
   text-align: center;
-  font-size: 34rem;
-  line-height: 40rem;
+  font-size: 32rem;
+  line-height: 36rem;
   letter-spacing: -0.03em;
   font-weight: 600;
 }

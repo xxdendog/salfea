@@ -58,7 +58,13 @@
 
 .metric__desc {
   margin-top: 14rem;
-  @include type.metric-desc;
+  @include type.small;
+
+  // особая строка: на компьютере 15/21 (кегля 15 в шкале нет; заказчик 18.12.2026)
+  @media (min-width: 992px) {
+    font-size: 15rem;
+    line-height: 21rem;
+  }
 }
 
 // Вариант блока «рейтинг» (макет «Main page»): два показателя на 5 колонках,

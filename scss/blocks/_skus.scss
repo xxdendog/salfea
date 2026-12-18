@@ -61,7 +61,7 @@
 }
 
 .sku-card__cat {
-  @include type.tag;
+  @include type.set(12, 500);
   color: $color-muted-dark;
 }
 
@@ -84,7 +84,7 @@
   align-items: center;
   justify-content: space-between;
   margin-top: 26rem;
-  @include type.tag-strong;
+  @include type.set(13, 600);
 }
 
 // На ховере растёт только карточка целиком: фото своим масштабом не добавляет,
@@ -125,6 +125,10 @@
     padding: 13rem 14rem 0;
   }
 
+  .sku-card__cat {
+    @include type.set(10, 600);
+  }
+
   .sku-card__media {
     height: 188rem;
     margin-top: 25rem;
@@ -137,5 +141,6 @@
 
   .sku-card__foot {
     margin-top: 20rem;
+    @include type.set(11);
   }
 }

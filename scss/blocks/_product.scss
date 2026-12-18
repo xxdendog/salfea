@@ -429,6 +429,11 @@
 .delivery-step__title.is--s {
   margin-top: 10rem; // как до перехода шагов доставки на макет Delivery.pdf
   @include type.h5;
+
+  // особая строка: на компьютере 28/36 (заказчик 11.12.2026)
+  @media (min-width: 992px) {
+    line-height: 36rem;
+  }
 }
 
 // ширина описания 280 — только у шагов доставки на главной

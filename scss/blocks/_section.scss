@@ -82,7 +82,7 @@
     align-items: center;
     gap: 10rem;
     height: 32rem;
-    @include type.set(18, 500);
+    @include type.lead;
   }
 
   svg {
@@ -130,7 +130,6 @@
     height: auto;
     align-items: flex-start;
     gap: 9rem;
-    @include type.set(16);
   }
 
   .arrow-list li + li {
