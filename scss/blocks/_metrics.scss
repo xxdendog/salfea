@@ -58,7 +58,7 @@
 
 .metric__desc {
   margin-top: 14rem;
-  @include type.small;
+  @include type.metric-desc;
 }
 
 // Вариант блока «рейтинг» (макет «Main page»): два показателя на 5 колонках,

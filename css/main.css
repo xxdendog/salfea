@@ -628,6 +628,12 @@ html.lenis body {
     letter-spacing: 0;
   }
 }
+@media (min-width: 992px) {
+  .metric__desc {
+    font-size: 15rem;
+    line-height: 21rem;
+  }
+}
 
 .metrics.is--rating {
   display: grid;
