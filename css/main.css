@@ -1659,6 +1659,20 @@ html.lenis body {
     margin-top: 28rem;
   }
 }
+@media (max-width: 991px) {
+  .modal__panel.modal-callback {
+    clip-path: inset(100% 0 0 0);
+  }
+  .modal__panel.modal-callback > * {
+    transform: translateY(40rem);
+  }
+  .modal.is--open .modal__panel.modal-callback {
+    clip-path: inset(0);
+  }
+  .modal.is--open .modal__panel.modal-callback > *:nth-child(n) {
+    transition-delay: var(--modal-fade-delay);
+  }
+}
 .faq {
   padding: 64rem 0 80rem;
   background-color: #fff;

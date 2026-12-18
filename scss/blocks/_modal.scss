@@ -506,3 +506,24 @@
     margin-top: 28rem;
   }
 }
+
+// Окно заявки на телефоне (18.12.2026, просьба заказчика): шторка идёт
+// от нижнего края вверх, содержимое вылетает снизу из прозрачности —
+// всё разом, без очереди. На десктопе окно открывается как прежде.
+@include tablet {
+  .modal__panel.modal-callback {
+    clip-path: inset(100% 0 0 0);
+
+    > * {
+      transform: translateY(40rem);
+    }
+  }
+
+  .modal.is--open .modal__panel.modal-callback {
+    clip-path: inset(0);
+
+    > *:nth-child(n) {
+      transition-delay: var(--modal-fade-delay);
+    }
+  }
+}
