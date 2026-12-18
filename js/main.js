@@ -387,10 +387,10 @@ function initMobileMenu() {
 
     if (open) {
       lenis.stop();
-      // панель раскрывается слева направо, содержимое приходит слева
+      // панель раскрывается справа налево, содержимое приходит справа
       // из прозрачности — все строки разом, без очереди (18.12.2026)
       gsap.fromTo(rows,
-        { x: -40 * rem(), autoAlpha: 0 },
+        { x: 40 * rem(), autoAlpha: 0 },
         { x: 0, autoAlpha: 1, duration: 0.9, ease: 'power2.out', delay: 0.18 });
     } else {
       lenis.start();
