@@ -2,9 +2,9 @@
 @use '../utils/mixins' as *;
 @use '../utils/type';
 
-// Плашка про cookie (17.12.2026). Движение то же, что у попапов (_modal.scss):
-// подложка раскрывается из центра вверх и вниз (clip-path), содержимое
-// проявляется следом. Стоит в левом нижнем углу на тех же 40 от краёв, что
+// Плашка про cookie (17.12.2026). Движение своё (18.12.2026): подложка
+// раскрывается от нижнего края вверх (clip-path), закрывается обратно вниз;
+// содержимое проявляется следом. Стоит в левом нижнем углу на тех же 40 от краёв, что
 // и кнопка «наверх» в правом, — углы экрана заняты симметрично. Показывается
 // один раз: согласие пишется в localStorage (initCookieBanner в main.js).
 .cookie {
@@ -25,7 +25,7 @@
   background-color: #000;
   color: #fff;
   visibility: hidden;
-  clip-path: inset(50% 0 round 8rem);
+  clip-path: inset(100% 0 0 0 round 8rem);
   transition: clip-path var(--cookie-reveal) var(--ease-main),
     visibility 0s linear var(--cookie-reveal);
 

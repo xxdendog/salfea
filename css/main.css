@@ -2342,7 +2342,7 @@ html.lenis body {
   background-color: #000;
   color: #fff;
   visibility: hidden;
-  clip-path: inset(50% 0 round 8rem);
+  clip-path: inset(100% 0 0 0 round 8rem);
   transition: clip-path var(--cookie-reveal) var(--ease-main), visibility 0s linear var(--cookie-reveal);
 }
 .cookie.is--open {
