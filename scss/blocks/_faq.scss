@@ -155,8 +155,10 @@
     }
   }
 
+  // ответ мельче вопроса (вопрос 16): 14/20 по шкале (заказчик 18.12.2026)
   .faq-item__body p {
     max-width: none;
     padding: 0 0 18rem;
+    @include type.set(14);
   }
 }

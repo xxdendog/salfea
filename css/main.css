@@ -1980,6 +1980,9 @@ html.lenis body {
   .faq-item__body p {
     max-width: none;
     padding: 0 0 18rem;
+    font-size: 14rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .footer-wrap {
