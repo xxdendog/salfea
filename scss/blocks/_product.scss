@@ -782,14 +782,20 @@
     width: 270rem;
   }
 
+  // макет 13323 (18.12.2026): круги в 11 от краёв экрана, значок 16×13
   .p-gallery__arrow {
     top: 151rem;
     width: 58rem;
     height: 58rem;
     border-color: #d0d0d0;
 
-    &.is--prev { left: -5rem; }
-    &.is--next { right: -5rem; }
+    &.is--prev { left: -9rem; }
+    &.is--next { right: -9rem; }
+
+    svg {
+      width: 16rem;
+      height: 13rem;
+    }
   }
 
   .p-gallery__thumbs {

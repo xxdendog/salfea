@@ -5562,10 +5562,14 @@ html.lenis body {
     border-color: #d0d0d0;
   }
   .p-gallery__arrow.is--prev {
-    left: -5rem;
+    left: -9rem;
   }
   .p-gallery__arrow.is--next {
-    right: -5rem;
+    right: -9rem;
+  }
+  .p-gallery__arrow svg {
+    width: 16rem;
+    height: 13rem;
   }
   .p-gallery__thumbs {
     gap: 10.67rem;
