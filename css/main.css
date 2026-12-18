@@ -5515,7 +5515,7 @@ html.lenis body {
 @media (max-width: 991px) {
   .p-hero {
     height: auto;
-    min-height: 100svh;
+    min-height: 100lvh;
     max-height: none;
   }
   .p-hero__rolls {
@@ -5524,23 +5524,34 @@ html.lenis body {
     margin-left: 0;
   }
   .p-hero__roll.is--back {
-    left: 160rem;
-    top: 80rem;
-    width: 230rem;
+    left: 90.53rem;
+    top: 456rem;
+    width: 322.6rem;
   }
   .p-hero__roll.is--front {
-    left: 80rem;
-    top: 110rem;
-    width: 230rem;
+    left: 3rem;
+    top: 506.83rem;
+    width: 320.38rem;
   }
   .p-hero__inner {
-    min-height: 100svh;
-    padding-top: 440rem;
-    padding-bottom: 48rem;
+    justify-content: flex-start;
+    height: auto;
+    padding-top: calc(96rem + env(safe-area-inset-top));
+    padding-bottom: 340rem;
+  }
+  .p-hero .sec-label.is--xl + .p-hero__title {
+    max-width: none;
   }
   .p-hero__desc {
-    max-width: none;
-    margin-top: 20rem;
+    max-width: 320rem;
+    margin-top: 12rem;
+    font-weight: 400;
+  }
+  .p-hero .sec-label {
+    font-weight: 500;
+  }
+  .p-hero .p-hero__title {
+    font-weight: 500;
   }
   .p-hero__buttons {
     margin-top: 28rem;

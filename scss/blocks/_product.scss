@@ -693,13 +693,16 @@
 
 // ---------------------------------------------------------------- мобильный
 @include tablet {
+  // Макет 777.svg (402x796, 18.12.2026): сверху текст, под кнопкой два рулона,
+  // нижний край экрана их обрезает. Экран — весь вьюпорт (lvh, как на главной:
+  // плавающая панель Safari прозрачная). Рулоны — те же снимки, что в макете,
+  // и в той же пропорции, поэтому координаты перенесены как есть.
   .p-hero {
     height: auto;
-    min-height: 100svh;
+    min-height: 100lvh;
     max-height: none;
   }
 
-  // Рулоны на телефоне — сверху, за текстом
   .p-hero__rolls {
     left: 0;
     width: 100%;
@@ -708,27 +711,45 @@
 
   .p-hero__roll {
     &.is--back {
-      left: 160rem;
-      top: 80rem;
-      width: 230rem;
+      left: 90.53rem;
+      top: 456rem;
+      width: 322.6rem;
     }
 
     &.is--front {
-      left: 80rem;
-      top: 110rem;
-      width: 230rem;
+      left: 3rem;
+      top: 506.83rem;
+      width: 320.38rem;
     }
   }
 
+  // текст от верха: подпись на 96 (под шапкой), снизу место под рулоны —
+  // кнопка кончается на 456, экран макета 796
   .p-hero__inner {
-    min-height: 100svh;
-    padding-top: 440rem;
-    padding-bottom: 48rem;
+    justify-content: flex-start;
+    height: auto;
+    padding-top: calc(96rem + env(safe-area-inset-top));
+    padding-bottom: 340rem;
+  }
+
+  // «салфетки в рулоне» — 354, общий потолок заголовка 350 её бы перенёс
+  .p-hero .sec-label.is--xl + .p-hero__title {
+    max-width: none;
   }
 
   .p-hero__desc {
-    max-width: none;
-    margin-top: 20rem;
+    max-width: 320rem;
+    margin-top: 12rem;
+    font-weight: 400;
+  }
+
+  // начертания легче общих — так в макете 777 (сверено по плотности текста)
+  .p-hero .sec-label {
+    font-weight: 500;
+  }
+
+  .p-hero .p-hero__title {
+    font-weight: 500;
   }
 
   .p-hero__buttons {
