@@ -1560,6 +1560,21 @@ html.lenis body {
   margin-top: 32rem;
 }
 
+.modal__panel.modal-contacts {
+  clip-path: inset(0 50% round 8rem);
+}
+.modal.is--open .modal__panel.modal-contacts {
+  clip-path: inset(0 round 8rem);
+}
+@media (max-width: 991px) {
+  .modal__panel.modal-contacts {
+    clip-path: inset(0 50% 0 50%);
+  }
+  .modal.is--open .modal__panel.modal-contacts {
+    clip-path: inset(0);
+  }
+}
+
 @media (max-width: 991px) {
   .modal__panel {
     border-radius: 0;
