@@ -3500,6 +3500,9 @@ html.lenis body {
   }
 }
 @media (max-width: 991px) {
+  .features--main .features-item:nth-child(2) .sec-title {
+    max-width: 310rem;
+  }
   .features--main .sec-title__muted {
     display: block;
   }

@@ -286,6 +286,12 @@
       @include type.h3;
     }
 
+    // «Стабильное / качество от партии / к партии» (заказчик 18.12.2026):
+    // уже «Стабильное качество» (329), но шире «качество от партии» (294)
+    .features-item:nth-child(2) .sec-title {
+      max-width: 310rem;
+    }
+
     .sec-title__muted {
       display: block;
     }
