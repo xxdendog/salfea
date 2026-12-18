@@ -3942,7 +3942,6 @@ html.lenis body {
   }
   .delivery .sec-title__muted {
     display: inline;
-    color: inherit;
   }
   .delivery-main {
     order: 1;
