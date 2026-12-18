@@ -90,6 +90,7 @@
     <symbol id="i-chevron-right" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m4 2 4 4-4 4"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M18 18H6V16H14.6L5 6.4L6.4 5L16 14.6V6H18V18Z"/></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 24 24"><path fill="currentColor" d="M11 20V7.825l-5.6 5.6L4 12l8-8 8 8-1.4 1.425-5.6-5.6V20Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path fill="currentColor" d="M11 17H7q-2.075 0-3.537-1.463Q2 14.075 2 12t1.463-3.538Q4.925 7 7 7h4v2H7q-1.25 0-2.125.875T4 12q0 1.25.875 2.125T7 15h4Zm-3-4v-2h8v2Zm5 4v-2h4q1.25 0 2.125-.875T20 12q0-1.25-.875-2.125T17 9h-4V7h4q2.075 0 3.538 1.462Q22 9.925 22 12q0 2.075-1.462 3.537Q19.075 17 17 17Z"/></symbol>
     <symbol id="i-person" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12q-1.65 0-2.825-1.175Q8 9.65 8 8q0-1.65 1.175-2.825Q10.35 4 12 4q1.65 0 2.825 1.175Q16 6.35 16 8q0 1.65-1.175 2.825Q13.65 12 12 12Zm-8 8v-2.8q0-.85.438-1.563.437-.712 1.162-1.087 1.55-.775 3.15-1.163Q10.35 13 12 13t3.25.387q1.6.388 3.15 1.163.725.375 1.163 1.087.437.713.437 1.563V20Z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20q-.825 0-1.412-.587Q2 18.825 2 18V6q0-.825.588-1.412Q3.175 4 4 4h16q.825 0 1.413.588Q22 5.175 22 6v12q0 .825-.587 1.413Q20.825 20 20 20Zm8-7 8-5V6l-8 5-8-5v2Z"/></symbol>
@@ -162,7 +163,30 @@
       <div class="mob-menu" id="mob-menu" data-mob-menu data-lenis-prevent aria-hidden="true">
         <nav class="mob-menu__nav">
           <a href="../index.html" data-mob-link>Главная</a>
-          <a href="../product.html" data-mob-link>Продукты</a>
+          <div class="mob-menu__group" data-mob-link>
+            <!-- «Продукты» раскрывают выбор товаров (osmo Multilevel Navigation, мобильная ветка) -->
+            <button class="mob-menu__toggle" type="button" data-mob-sub-toggle aria-expanded="false" aria-controls="mob-sub-products">Продукты<svg class="mob-menu__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+            <div class="mob-menu__sub" id="mob-sub-products">
+              <div class="mob-menu__sub-inner">
+                <ul class="mob-menu__cards">
+                  <li>
+                    <a class="mob-menu__card is--cellu" href="../product.html">
+                      <img class="mob-menu__card-img" src="../assets/images/hit-cellu.webp" alt="" loading="lazy">
+                      <span class="mob-menu__card-label">Из целлюлозы</span>
+                      <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mob-menu__card is--micro" href="../product.html">
+                      <img class="mob-menu__card-img" src="../assets/images/hit-micro.webp" alt="" loading="lazy">
+                      <span class="mob-menu__card-label">Из микрофибры</span>
+                      <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
           <a href="../index.html#production" data-mob-link>Производство</a>
           <a href="../index.html#faq" data-mob-link>FAQ</a>
           <a href="../blog.html" data-mob-link aria-current="page">Блог</a>
