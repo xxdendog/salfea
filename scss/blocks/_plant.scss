@@ -30,8 +30,9 @@
 
 .plant-col {
   position: relative;
-  // 26 от верха линии: линия 1px входит в эти 26
-  padding-top: calc(26rem - 1px);
+  // 26 от верха линии до подписи (линия 1px входит); 24 — потому что
+  // строка подписи по шкале 24, а была 20: текст стоит там же
+  padding-top: calc(24rem - 1px);
 
   & + &::before {
     content: '';
@@ -49,7 +50,7 @@
 
 // Маска одометра NumberFlow добавляет над цифрами 0.15em — компенсируем
 .plant-col__value {
-  margin-top: calc(10rem - 0.15em);
+  margin-top: calc(8rem - 0.15em); // 10 до сведения: строка подписи выросла на 4
   margin-bottom: -0.15em;
   @include type.set(40, 500);
 

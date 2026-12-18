@@ -3593,7 +3593,7 @@ html.lenis body {
 
 .plant-col {
   position: relative;
-  padding-top: calc(26rem - 1px);
+  padding-top: calc(24rem - 1px);
 }
 .plant-col + .plant-col::before {
   content: "";
@@ -3612,7 +3612,7 @@ html.lenis body {
 }
 
 .plant-col__value {
-  margin-top: calc(10rem - 0.15em);
+  margin-top: calc(8rem - 0.15em);
   margin-bottom: -0.15em;
   font-size: 40rem;
   line-height: 44rem;
