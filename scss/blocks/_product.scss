@@ -857,17 +857,27 @@
     width: auto;
   }
 
+  // Макет 6.pdf (18.12.2026): пункты через 56 от кнопки, заголовок пункта
+  // 24/32 через 8 от номера, пункты вплотную с зазором 28; ниже — капсула
+  // выбора цвета 190x72 и рулон почти во всю ширину (398), который
+  // обрезает низ секции. Сцена во всю секцию (фон и снег за текстом),
+  // место под капсулу и рулон держит нижний отступ контейнера — 548.
   .p-options__main { order: 1; }
-  .p-options__steps { order: 2; margin-top: 40rem; }
-  // Сцена на телефоне тоже во всю секцию (фон и снег за текстом, без шва),
-  // рулон 300 по центру внизу: место под него держит нижний отступ контейнера
-  .p-options__inner { padding-bottom: 420rem; }
-  .p-options__img { left: calc(50% - 150rem); top: auto; bottom: -4rem; width: 300rem; }
-  .p-options__mark { left: calc(50% - 190rem); top: auto; bottom: 0; width: 380rem; height: 294rem; }
+  .p-options__steps { order: 2; margin-top: 56rem; }
+  .p-options .delivery-step { min-height: 0; }
+
+  .delivery-step__title.is--s {
+    margin-top: 8rem;
+    @include type.set(24);
+  }
+
+  .p-options__inner { padding-bottom: 548rem; }
+  .p-options__img { left: calc(50% - 199.25rem); top: auto; bottom: -143rem; width: 398.5rem; }
+  .p-options__mark { left: calc(50% - 280rem); top: auto; bottom: 10rem; width: 560rem; height: 432rem; }
 
   .p-options__desc {
     max-width: none;
-    margin-top: 20rem;
+    margin-top: 12rem;
   }
 
   .p-options__buttons {
@@ -877,29 +887,41 @@
   .p-swatches {
     left: 50%;
     top: auto;
-    bottom: 24rem;
-    gap: 6rem;
-    padding: 7rem;
+    bottom: 418rem;
+    gap: 9rem;
+    padding: 11rem;
     transform: translateX(-50%);
   }
 
   .p-swatch {
-    width: 40rem;
-    height: 40rem;
+    width: 50rem;
+    height: 50rem;
   }
 
   .p-cards {
     padding: 56rem 0;
   }
 
+  // Макет 7.pdf (18.12.2026), так же и «Приглашаем к сотрудничеству»:
+  // карточки столбиком, у каждой линия сверху; фото 362x240 через 24 от
+  // линии, подпись через 20, заголовок 28/34 через 8, описание (не шире
+  // 320) через 8, до следующей линии 27 — шаг карточек 516
+  // «Выгодные условия» — 361, общий потолок заголовка 350 её бы перенёс
+  .p-cards .sec-title {
+    max-width: none;
+  }
+
   .p-cards__row {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 40rem;
-    margin-top: 32rem;
+    row-gap: 27rem;
+    margin-top: 39rem;
+  }
+
+  .p-cards__col {
+    padding-top: 24rem;
   }
 
   .p-cards__col + .p-cards__col {
-    padding-top: 24rem;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
 
     &::before {
@@ -912,7 +934,17 @@
   }
 
   .p-cards__label {
-    margin-top: 24rem;
+    margin-top: 20rem;
+  }
+
+  .p-cards__title {
+    margin-top: 8rem;
+    @include type.set(28, 600);
+  }
+
+  .p-cards__desc {
+    max-width: 320rem;
+    margin-top: 8rem;
   }
 
   .p-halves {

@@ -5633,27 +5633,36 @@ html.lenis body {
   }
   .p-options__steps {
     order: 2;
-    margin-top: 40rem;
+    margin-top: 56rem;
+  }
+  .p-options .delivery-step {
+    min-height: 0;
+  }
+  .delivery-step__title.is--s {
+    margin-top: 8rem;
+    font-size: 24rem;
+    line-height: 32rem;
+    letter-spacing: -0.02em;
   }
   .p-options__inner {
-    padding-bottom: 420rem;
+    padding-bottom: 548rem;
   }
   .p-options__img {
-    left: calc(50% - 150rem);
+    left: calc(50% - 199.25rem);
     top: auto;
-    bottom: -4rem;
-    width: 300rem;
+    bottom: -143rem;
+    width: 398.5rem;
   }
   .p-options__mark {
-    left: calc(50% - 190rem);
+    left: calc(50% - 280rem);
     top: auto;
-    bottom: 0;
-    width: 380rem;
-    height: 294rem;
+    bottom: 10rem;
+    width: 560rem;
+    height: 432rem;
   }
   .p-options__desc {
     max-width: none;
-    margin-top: 20rem;
+    margin-top: 12rem;
   }
   .p-options__buttons {
     margin-top: 28rem;
@@ -5661,25 +5670,30 @@ html.lenis body {
   .p-swatches {
     left: 50%;
     top: auto;
-    bottom: 24rem;
-    gap: 6rem;
-    padding: 7rem;
+    bottom: 418rem;
+    gap: 9rem;
+    padding: 11rem;
     transform: translateX(-50%);
   }
   .p-swatch {
-    width: 40rem;
-    height: 40rem;
+    width: 50rem;
+    height: 50rem;
   }
   .p-cards {
     padding: 56rem 0;
   }
+  .p-cards .sec-title {
+    max-width: none;
+  }
   .p-cards__row {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 40rem;
-    margin-top: 32rem;
+    row-gap: 27rem;
+    margin-top: 39rem;
+  }
+  .p-cards__col {
+    padding-top: 24rem;
   }
   .p-cards__col + .p-cards__col {
-    padding-top: 24rem;
     border-top: 1px solid rgba(0, 0, 0, 0.1);
   }
   .p-cards__col + .p-cards__col::before {
@@ -5689,7 +5703,18 @@ html.lenis body {
     height: 240rem;
   }
   .p-cards__label {
-    margin-top: 24rem;
+    margin-top: 20rem;
+  }
+  .p-cards__title {
+    margin-top: 8rem;
+    font-size: 28rem;
+    line-height: 34rem;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .p-cards__desc {
+    max-width: 320rem;
+    margin-top: 8rem;
   }
   .p-halves {
     grid-template-columns: minmax(0, 1fr);
