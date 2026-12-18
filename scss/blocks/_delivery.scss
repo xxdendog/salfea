@@ -268,16 +268,13 @@
   }
 
   .delivery-step__num {
-    font-size: 16rem;
-    line-height: 24rem;
+    @include type.set(16);
   }
 
   .delivery-step__title,
   .delivery-step__title.is--s {
     margin-top: 8rem;
-    font-size: 24rem;
-    line-height: 32rem;
-    letter-spacing: -0.02em;
+    @include type.set(24);
   }
 
   .delivery-step__desc {

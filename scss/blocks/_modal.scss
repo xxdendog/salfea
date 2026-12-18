@@ -252,15 +252,11 @@
 }
 
 .contact-row__value {
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 22rem;
+  @include type.set(18, 500);
 }
 
 .contact-row__note {
-  font-size: 16rem;
-  font-weight: 400;
-  line-height: 20rem;
+  @include type.set(16, 500);
   color: $color-muted-light;
 }
 
@@ -276,9 +272,7 @@
   display: flex;
   align-items: center;
   gap: 16rem;
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 20rem;
+  @include type.set(18, 500);
   color: #fff;
   transition: opacity 0.2s ease;
 
@@ -296,9 +290,7 @@
 
 .modal-contacts__address {
   margin-top: 40rem;
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 22rem;
+  @include type.set(16, 500);
   color: $color-muted-light;
 }
 
@@ -481,24 +473,17 @@
     height: 32rem;
   }
 
-  // пары мобильного макета «Main»: 16/24 и 13/21
+  // кегли мобильного макета «Main»: 16 и 13
   .contact-row__value {
-    font-size: 16rem;
-    line-height: 24rem;
+    @include type.set(16);
   }
 
   .contact-row__note {
-    font-size: 13rem;
-    line-height: 21rem;
+    @include type.set(13);
   }
 
   .messenger-link {
-    font-size: 16rem;
-    line-height: 24rem;
-  }
-
-  .modal-contacts__address {
-    line-height: 24rem;
+    @include type.set(16);
   }
 
   .modal-contacts__messengers,

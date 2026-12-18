@@ -376,6 +376,6 @@
 
   .blog-more__btn {
     height: 56rem;
-    font-size: 17rem;
+    @include type.set(18);
   }
 }

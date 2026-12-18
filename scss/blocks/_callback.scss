@@ -154,8 +154,7 @@
 .callback-form__status {
   display: none;
   margin-bottom: 16rem;
-  font-size: 16rem;
-  line-height: 1.4;
+  @include type.set(16);
   color: #b9f6ca;
 
   &.is--visible {
@@ -192,8 +191,7 @@
   .form-field__input {
     height: 54rem;
     padding: 15rem 40rem 15rem 12rem;
-    font-size: 16rem;
-    font-weight: 500;
+    @include type.set(16, 500);
 
     &.is--textarea {
       height: 158rem;
@@ -210,7 +208,6 @@
   }
 
   .form-check__text {
-    font-size: 13rem;
-    line-height: 18rem;
+    @include type.set(13);
   }
 }

@@ -1,5 +1,6 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
 // Выпадающее меню «Продукты» (osmo Multilevel Navigation).
 // Белая панель во всю ширину окна выезжает из-под шапки, внутри три карточки.
@@ -82,9 +83,7 @@
   z-index: 2;
   left: 22rem;
   top: 20rem;
-  font-size: 20rem;
-  font-weight: 500;
-  line-height: 28rem;
+  @include type.set(20, 500);
   color: #fff;
   opacity: 0.7; // на ховере карточки выходит в единицу
   transition: opacity var(--nav-normal) var(--nav-ease);

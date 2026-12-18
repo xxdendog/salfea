@@ -86,9 +86,10 @@ html {
 
 body {
   font-family: "Inter", Arial, sans-serif;
-  font-weight: 500;
   font-size: 20rem;
-  line-height: 1.4;
+  line-height: 28rem;
+  letter-spacing: 0;
+  font-weight: 500;
   color: #ffffff;
   background-color: #000;
   -webkit-font-smoothing: antialiased;
@@ -267,14 +268,15 @@ html.lenis body {
   background-color: #fff;
   color: #111111;
   font-size: 20rem;
-  font-weight: 600;
-  line-height: 24rem;
+  line-height: 28rem;
   letter-spacing: 0;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .btn-calc__pill {
     font-size: 18rem;
-    letter-spacing: -0.015em;
+    line-height: 26rem;
+    letter-spacing: 0;
   }
 }
 .btn-calc__pill {
@@ -296,9 +298,9 @@ html.lenis body {
   width: 100%;
   height: 56rem;
   font-size: 18rem;
+  line-height: 26rem;
+  letter-spacing: 0;
   font-weight: 600;
-  line-height: 24rem;
-  letter-spacing: -0.015em;
   transform: none;
   transition: color 0.25s linear 0.12s;
 }
@@ -409,16 +411,16 @@ html.lenis body {
 
 .sec-label {
   font-size: 20rem;
-  font-weight: 500;
   line-height: 28rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .sec-label {
     font-size: 16rem;
-    font-weight: 600;
     line-height: 24rem;
     letter-spacing: 0;
+    font-weight: 600;
   }
 }
 .sec-label {
@@ -426,15 +428,16 @@ html.lenis body {
 }
 .sec-label.is--xl {
   font-size: 24rem;
-  font-weight: 500;
   line-height: 32rem;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .sec-label.is--xl {
     font-size: 16rem;
-    font-weight: 600;
     line-height: 24rem;
+    letter-spacing: 0;
+    font-weight: 600;
   }
 }
 .sec-label.is--xl {
@@ -444,27 +447,29 @@ html.lenis body {
 .sec-title {
   margin-top: 8rem;
   font-size: 52rem;
-  font-weight: 600;
   line-height: 56rem;
   letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .sec-title {
     font-size: 40rem;
     line-height: 44rem;
+    letter-spacing: -0.03em;
   }
 }
 .sec-title.is--xl {
   margin-top: 20rem;
   font-size: 60rem;
-  font-weight: 600;
   line-height: 64rem;
   letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .sec-title.is--xl {
     font-size: 40rem;
     line-height: 44rem;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -483,14 +488,15 @@ html.lenis body {
 .sec-note {
   grid-column: 9/span 4;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .sec-note {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 .sec-note {
@@ -513,8 +519,9 @@ html.lenis body {
   gap: 10rem;
   height: 32rem;
   font-size: 18rem;
+  line-height: 26rem;
+  letter-spacing: 0;
   font-weight: 500;
-  line-height: 28rem;
 }
 .arrow-list svg {
   flex-shrink: 0;
@@ -548,6 +555,7 @@ html.lenis body {
     gap: 9rem;
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
   .arrow-list li + li {
     margin-top: 6rem;
@@ -575,30 +583,24 @@ html.lenis body {
 
 .metric__label {
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .metric__label {
-    line-height: 24rem;
-  }
-}
-.metric__label {
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.5);
 }
 
 .metric__value {
   margin-top: 8rem;
   font-size: 52rem;
-  font-weight: 500;
   line-height: 56rem;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .metric__value {
     font-size: 32rem;
     line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 .metric__value sup {
@@ -615,14 +617,15 @@ html.lenis body {
 .metric__desc {
   margin-top: 14rem;
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .metric__desc {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 
@@ -801,9 +804,9 @@ html.lenis body {
   align-items: center;
   gap: 32rem;
   font-size: 18rem;
+  line-height: 26rem;
+  letter-spacing: 0;
   font-weight: 500;
-  line-height: 24rem;
-  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
@@ -826,9 +829,9 @@ html.lenis body {
   border: 1px solid transparent;
   border-radius: 99rem;
   font-size: 18rem;
+  line-height: 26rem;
+  letter-spacing: 0;
   font-weight: 500;
-  line-height: 24rem;
-  letter-spacing: -0.015em;
   transition: border-color 0.35s var(--ease-main);
 }
 
@@ -1013,8 +1016,9 @@ html.lenis body {
   left: 22rem;
   top: 20rem;
   font-size: 20rem;
-  font-weight: 500;
   line-height: 28rem;
+  letter-spacing: 0;
+  font-weight: 500;
   color: #fff;
   opacity: 0.7;
   transition: opacity var(--nav-normal) var(--nav-ease);
@@ -1134,14 +1138,16 @@ html.lenis body {
 .mob-menu__nav {
   display: flex;
   flex-direction: column;
+  gap: 8rem;
+  padding-block: 4rem;
 }
 .mob-menu__nav > a,
 .mob-menu__nav .mob-menu__toggle {
   display: block;
   font-size: 40rem;
-  font-weight: 600;
-  line-height: 52rem;
+  line-height: 44rem;
   letter-spacing: -0.03em;
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.5);
 }
 .mob-menu__nav > a[aria-current=page], .mob-menu__nav > a.is--current,
@@ -1241,8 +1247,9 @@ html.lenis body {
   left: 12rem;
   top: 10rem;
   font-size: 16rem;
-  font-weight: 500;
   line-height: 24rem;
+  letter-spacing: 0;
+  font-weight: 500;
 }
 
 .mob-menu__card-arrow {
@@ -1272,34 +1279,42 @@ html.lenis body {
 
 .mob-menu__label {
   font-size: 16rem;
-  font-weight: 500;
   line-height: 24rem;
+  letter-spacing: 0;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.5);
 }
 
 .mob-menu__contact {
   font-size: 20rem;
+  line-height: 28rem;
+  letter-spacing: 0;
   font-weight: 500;
-  line-height: 36rem;
   color: #fff;
 }
 
 .mob-menu__label + .mob-menu__contact {
-  margin-top: 12rem;
+  margin-top: 16rem;
+}
+
+.mob-menu__contact + .mob-menu__contact {
+  margin-top: 8rem;
 }
 
 .mob-menu__messengers {
   display: flex;
   flex-direction: column;
-  margin-top: 18rem;
+  margin-top: 22rem;
 }
 .mob-menu__messengers a {
   display: inline-flex;
   align-items: center;
   gap: 16rem;
+  height: 32rem;
   font-size: 16rem;
+  line-height: 24rem;
+  letter-spacing: 0;
   font-weight: 600;
-  line-height: 32rem;
   color: #fff;
 }
 .mob-menu__messengers img {
@@ -1313,10 +1328,15 @@ html.lenis body {
   }
 }
 @media (max-width: 991px) and (max-height: 640px) {
+  .mob-menu__nav {
+    gap: 4rem;
+    padding-block: 2rem;
+  }
   .mob-menu__nav > a,
   .mob-menu__toggle {
     font-size: 32rem;
-    line-height: 40rem;
+    line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 @media (max-width: 991px) {
@@ -1547,14 +1567,16 @@ html.lenis body {
 
 .contact-row__value {
   font-size: 18rem;
+  line-height: 26rem;
+  letter-spacing: 0;
   font-weight: 500;
-  line-height: 22rem;
 }
 
 .contact-row__note {
   font-size: 16rem;
-  font-weight: 400;
-  line-height: 20rem;
+  line-height: 24rem;
+  letter-spacing: 0;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -1570,8 +1592,9 @@ html.lenis body {
   align-items: center;
   gap: 16rem;
   font-size: 18rem;
+  line-height: 26rem;
+  letter-spacing: 0;
   font-weight: 500;
-  line-height: 20rem;
   color: #fff;
   transition: opacity 0.2s ease;
 }
@@ -1588,8 +1611,9 @@ html.lenis body {
 .modal-contacts__address {
   margin-top: 40rem;
   font-size: 16rem;
+  line-height: 24rem;
+  letter-spacing: 0;
   font-weight: 500;
-  line-height: 22rem;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -1630,32 +1654,18 @@ html.lenis body {
 
 .modal-soon__label {
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .modal-soon__label {
-    line-height: 24rem;
-  }
-}
-.modal-soon__label {
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.5);
 }
 
 .modal-soon__title {
   margin-top: 12rem;
   font-size: 32rem;
-  font-weight: 600;
   line-height: 36rem;
-  letter-spacing: -0.02em;
-}
-@media (max-width: 991px) {
-  .modal-soon__title {
-    font-size: 32rem;
-    line-height: 36rem;
-    letter-spacing: -0.03em;
-  }
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 .modal-soon__title .sec-title__muted {
   display: block;
@@ -1665,9 +1675,9 @@ html.lenis body {
 .modal-soon__text {
   margin-top: 16rem;
   font-size: 16rem;
-  font-weight: 500;
   line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -1757,17 +1767,17 @@ html.lenis body {
   .contact-row__value {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
   .contact-row__note {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
   .messenger-link {
     font-size: 16rem;
     line-height: 24rem;
-  }
-  .modal-contacts__address {
-    line-height: 24rem;
+    letter-spacing: 0;
   }
   .modal-contacts__messengers,
   .modal-contacts__address {
@@ -1807,15 +1817,16 @@ html.lenis body {
 
 .faq-label {
   font-size: 24rem;
-  font-weight: 500;
   line-height: 32rem;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .faq-label {
     font-size: 16rem;
-    font-weight: 600;
     line-height: 24rem;
+    letter-spacing: 0;
+    font-weight: 600;
   }
 }
 
@@ -1827,14 +1838,15 @@ html.lenis body {
   max-width: 300rem;
   margin-top: 28rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .faq-note {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -1872,14 +1884,15 @@ html.lenis body {
 .faq-item__num {
   flex: 0 0 20rem;
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .faq-item__num {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .faq-item__num {
@@ -1888,9 +1901,9 @@ html.lenis body {
 
 .faq-item__q {
   font-size: 20rem;
-  font-weight: 500;
   line-height: 28rem;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .faq-item__q {
@@ -1913,9 +1926,9 @@ html.lenis body {
   max-width: 640rem;
   padding: 0 0 24rem 40rem;
   font-size: 16rem;
-  font-weight: 500;
   line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
   color: rgba(0, 0, 0, 0.5);
 }
 
@@ -1946,7 +1959,6 @@ html.lenis body {
   .faq-item__q {
     min-width: 0;
     overflow: hidden;
-    letter-spacing: -0.01em;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
@@ -2020,42 +2032,31 @@ html.lenis body {
   max-width: 300rem;
   margin-top: 28rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .footer-address {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
 .footer-requisites {
   margin-top: 14rem;
   font-size: 14rem;
-  font-weight: 600;
-  line-height: 28rem;
+  line-height: 20rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .footer-requisites {
-    line-height: 20rem;
-  }
+  font-weight: 600;
 }
 
 .footer-col__title {
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .footer-col__title {
-    line-height: 24rem;
-  }
-}
-.footer-col__title {
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -2064,12 +2065,14 @@ html.lenis body {
   flex-direction: column;
   align-items: flex-start;
   margin-top: 14rem;
+  gap: 8rem;
+  padding-block: 4rem;
 }
 .footer-nav a {
   font-size: 20rem;
-  font-weight: 500;
   line-height: 28rem;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .footer-nav a {
@@ -2079,7 +2082,6 @@ html.lenis body {
   }
 }
 .footer-nav a {
-  line-height: 36rem;
   color: #fff;
   transition: opacity 0.2s ease;
 }
@@ -2100,16 +2102,9 @@ html.lenis body {
   gap: 16rem;
   height: 32rem;
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .footer-messengers a {
-    line-height: 24rem;
-  }
-}
-.footer-messengers a {
+  font-weight: 600;
   color: #fff;
   transition: opacity 0.2s ease;
 }
@@ -2133,14 +2128,15 @@ html.lenis body {
 }
 .footer-bottom a {
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .footer-bottom a {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .footer-bottom a {
@@ -2160,14 +2156,15 @@ html.lenis body {
 
 .footer-bottom__right {
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .footer-bottom__right {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .footer-bottom__right {
@@ -2189,8 +2186,8 @@ html.lenis body {
   .footer-address {
     max-width: none;
     font-size: 18rem;
-    font-weight: 400;
     line-height: 26rem;
+    letter-spacing: 0;
   }
   .footer-requisites {
     display: none;
@@ -2200,22 +2197,28 @@ html.lenis body {
   }
   .footer-nav {
     margin-top: 12rem;
+    gap: 4rem;
+    padding-block: 2rem;
   }
   .footer-nav a {
     font-size: 32rem;
-    font-weight: 600;
-    line-height: 40rem;
+    line-height: 36rem;
     letter-spacing: -0.03em;
+    font-weight: 600;
     color: rgba(255, 255, 255, 0.5);
   }
   .footer-nav a[aria-current=page] {
     color: #fff;
   }
+  .footer-contacts {
+    gap: 8rem;
+    padding-block: 4rem;
+  }
   .footer-contacts a {
     font-size: 20rem;
-    font-weight: 500;
-    line-height: 36rem;
+    line-height: 28rem;
     letter-spacing: 0;
+    font-weight: 500;
     color: #fff;
   }
   .footer-messengers {
@@ -2225,20 +2228,20 @@ html.lenis body {
   .footer-messengers a {
     height: 32rem;
     gap: 16rem;
-    line-height: 32rem;
   }
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0;
-    padding-top: 16rem;
+    gap: 10rem;
+    padding-top: 21rem;
+    padding-bottom: 5rem;
     border-top-color: rgba(255, 255, 255, 0.5);
   }
   .footer-bottom a,
   .footer-bottom .footer-bottom__right {
     font-size: 14rem;
-    font-weight: 400;
-    line-height: 30rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
   .footer-bottom__right {
     padding-right: 60rem;
@@ -2246,7 +2249,7 @@ html.lenis body {
   }
   .footer-bottom__left {
     flex-direction: column;
-    gap: 0;
+    gap: 10rem;
   }
 }
 .back-top {
@@ -2359,14 +2362,15 @@ html.lenis body {
 
 .cookie__text {
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .cookie__text {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .cookie__text {
@@ -2387,16 +2391,9 @@ html.lenis body {
   background-color: #fff;
   color: #000;
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .cookie__btn {
-    line-height: 24rem;
-  }
-}
-.cookie__btn {
+  font-weight: 600;
   transition: background-color 0.25s ease;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -2418,7 +2415,8 @@ html.lenis body {
   }
   .cookie__text {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
   .cookie__btn {
     height: 44rem;
@@ -2470,15 +2468,15 @@ html.lenis body {
 
 .hero-title {
   font-size: 40rem;
+  line-height: 44rem;
+  letter-spacing: -0.03em;
   font-weight: 600;
-  line-height: 48rem;
-  letter-spacing: -0.02em;
 }
 @media (max-width: 991px) {
   .hero-title {
     font-size: 32rem;
     line-height: 36rem;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -2497,14 +2495,15 @@ html.lenis body {
   margin-left: 898.6666666667rem;
   padding-bottom: 64rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .hero-desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -2625,27 +2624,23 @@ html.lenis body {
 
 .hit-card__cat {
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .hit-card__cat {
-    line-height: 24rem;
-  }
+  font-weight: 600;
 }
 
 .hit-card__title {
   margin-top: 10rem;
   font-size: 40rem;
-  font-weight: 600;
   line-height: 44rem;
   letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .hit-card__title {
     font-size: 32rem;
     line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -2653,9 +2648,9 @@ html.lenis body {
   max-width: 350rem;
   margin-top: 12rem;
   font-size: 16rem;
-  font-weight: 500;
   line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
   color: rgba(0, 0, 0, 0.5);
 }
 
@@ -2755,16 +2750,9 @@ html.lenis body {
   background: transparent;
   font-family: inherit;
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .form-field__input {
-    line-height: 24rem;
-  }
-}
-.form-field__input {
+  font-weight: 600;
   color: #fff;
   transition: border-color 0.25s ease;
 }
@@ -2856,14 +2844,15 @@ html.lenis body {
 
 .form-check__text {
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .form-check__text {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .form-check__text {
@@ -2883,7 +2872,8 @@ html.lenis body {
   display: none;
   margin-bottom: 16rem;
   font-size: 16rem;
-  line-height: 1.4;
+  line-height: 24rem;
+  letter-spacing: 0;
   color: #b9f6ca;
 }
 .callback-form__status.is--visible {
@@ -2907,6 +2897,8 @@ html.lenis body {
     height: 54rem;
     padding: 15rem 40rem 15rem 12rem;
     font-size: 16rem;
+    line-height: 24rem;
+    letter-spacing: 0;
     font-weight: 500;
   }
   .form-field__input.is--textarea {
@@ -2921,7 +2913,8 @@ html.lenis body {
   }
   .form-check__text {
     font-size: 13rem;
-    line-height: 18rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .contact {
@@ -2965,14 +2958,15 @@ html.lenis body {
   max-width: 400rem;
   margin-top: 28rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .contact-desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -2980,12 +2974,14 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 8rem;
+  padding-block: 4rem;
 }
 .contact-links a {
   font-size: 20rem;
-  font-weight: 500;
   line-height: 28rem;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .contact-links a {
@@ -2994,23 +2990,13 @@ html.lenis body {
     letter-spacing: 0;
   }
 }
-.contact-links a {
-  line-height: 36rem;
-}
 
 .contact-links__label {
   margin-bottom: 14rem;
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .contact-links__label {
-    line-height: 24rem;
-  }
-}
-.contact-links__label {
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -3102,16 +3088,16 @@ html.lenis body {
 
 .sku-card__cat {
   font-size: 12rem;
-  font-weight: 500;
   line-height: 16rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .sku-card__cat {
     font-size: 10rem;
-    font-weight: 600;
     line-height: 12rem;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
+    font-weight: 600;
   }
 }
 .sku-card__cat {
@@ -3136,14 +3122,15 @@ html.lenis body {
   justify-content: space-between;
   margin-top: 26rem;
   font-size: 13rem;
-  font-weight: 600;
-  line-height: 16rem;
+  line-height: 20rem;
   letter-spacing: 0;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .sku-card__foot {
     font-size: 11rem;
     line-height: 14rem;
+    letter-spacing: 0;
   }
 }
 
@@ -3224,14 +3211,15 @@ html.lenis body {
   max-width: 296rem;
   margin-top: 28rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .rating-desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -3283,6 +3271,7 @@ html.lenis body {
   .rating .metric__label {
     font-size: 14rem;
     line-height: 20rem;
+    letter-spacing: 0;
   }
   .rating .metrics.is--rating .metric__desc {
     max-width: none;
@@ -3312,33 +3301,24 @@ html.lenis body {
   visibility: visible;
 }
 
-.features-title {
-  position: absolute;
-  left: 189rem;
-  top: 197rem;
-  max-width: 464rem;
-  font-size: 60rem;
-  font-weight: 500;
-  line-height: 68rem;
-  letter-spacing: -1.8rem;
-}
-
-.features-label {
-  position: absolute;
-  left: 189rem;
-  top: 600rem;
-  font-size: 20rem;
-  line-height: 25rem;
-}
-
 .features-desc {
   position: absolute;
   left: 189rem;
   top: 649rem;
   width: 401rem;
-  font-size: 20rem;
-  font-weight: 400;
-  line-height: 28rem;
+  font-size: 18rem;
+  line-height: 26rem;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@media (max-width: 991px) {
+  .features-desc {
+    font-size: 16rem;
+    line-height: 24rem;
+    letter-spacing: 0;
+  }
+}
+.features-desc {
   color: #e0e0e0;
 }
 
@@ -3395,8 +3375,6 @@ html.lenis body {
     opacity: 1;
     visibility: visible;
   }
-  .features .features-title,
-  .features .features-label,
   .features .features-desc {
     position: static;
     left: auto;
@@ -3404,24 +3382,9 @@ html.lenis body {
     width: auto;
     max-width: none;
   }
-  .features-title {
-    order: 1;
-    margin-top: 0;
-    font-size: 32rem;
-    line-height: 36rem;
-    letter-spacing: -0.03em;
-  }
-  .features-label {
-    order: 2;
-    margin-top: 35rem;
-    font-size: 16rem;
-    line-height: 24rem;
-  }
   .features-desc {
     order: 3;
     margin-top: 16rem;
-    font-size: 16rem;
-    line-height: 24rem;
   }
   .features-img {
     height: 400rem;
@@ -3486,14 +3449,15 @@ html.lenis body {
   width: auto;
   max-width: 360rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .features--main .features-desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 .features--main .features-desc {
@@ -3556,15 +3520,16 @@ html.lenis body {
   .features--main .sec-title {
     margin-top: 8rem;
     font-size: 40rem;
-    font-weight: 600;
     line-height: 44rem;
     letter-spacing: -0.03em;
+    font-weight: 600;
   }
 }
 @media (max-width: 991px) and (max-width: 991px) {
   .features--main .sec-title {
     font-size: 32rem;
     line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 @media (max-width: 991px) {
@@ -3623,33 +3588,18 @@ html.lenis body {
 
 .plant-col__label {
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .plant-col__label {
-    line-height: 24rem;
-  }
+  font-weight: 600;
 }
 
 .plant-col__value {
   margin-top: calc(10rem - 0.15em);
   margin-bottom: -0.15em;
   font-size: 40rem;
-  font-weight: 600;
   line-height: 44rem;
   letter-spacing: -0.03em;
-}
-@media (max-width: 991px) {
-  .plant-col__value {
-    font-size: 32rem;
-    line-height: 36rem;
-  }
-}
-.plant-col__value {
   font-weight: 500;
-  letter-spacing: 0;
 }
 .plant-col__value sup {
   font-size: 0.5em;
@@ -3666,9 +3616,9 @@ html.lenis body {
   max-width: 300rem;
   margin-top: 12rem;
   font-size: 16rem;
-  font-weight: 500;
   line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
   color: rgba(0, 0, 0, 0.5);
 }
 
@@ -3719,9 +3669,9 @@ html.lenis body {
   .plant-col__value {
     margin-top: calc(8rem - 0.15em);
     font-size: 40rem;
-    font-weight: 600;
     line-height: 44rem;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    font-weight: 600;
   }
   .plant-col__desc {
     max-width: 300rem;
@@ -3751,14 +3701,15 @@ html.lenis body {
   max-width: 360rem;
   margin-top: 28rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .delivery-desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -3775,13 +3726,15 @@ html.lenis body {
   height: 32rem;
   gap: 8rem;
   font-size: 18rem;
-  font-weight: 600;
-  line-height: 24rem;
+  line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .delivery-list li {
     font-size: 16rem;
+    line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -3801,14 +3754,15 @@ html.lenis body {
 
 .delivery-step__num {
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .delivery-step__num {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .delivery-step__num {
@@ -3818,24 +3772,17 @@ html.lenis body {
 .delivery-step__title {
   margin-top: 14rem;
   font-size: 32rem;
-  font-weight: 600;
   line-height: 36rem;
-  letter-spacing: -0.02em;
-}
-@media (max-width: 991px) {
-  .delivery-step__title {
-    font-size: 32rem;
-    line-height: 36rem;
-    letter-spacing: -0.03em;
-  }
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 
 .delivery-step__desc {
   margin-top: 16rem;
   font-size: 16rem;
-  font-weight: 500;
   line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -4041,6 +3988,7 @@ html.lenis body {
   .delivery-step__num {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
   .delivery-step__title,
   .delivery-step__title.is--s {
@@ -4098,14 +4046,15 @@ html.lenis body {
 .blog-lead__title {
   margin-top: 10rem;
   font-size: 40rem;
-  font-weight: 600;
   line-height: 44rem;
   letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .blog-lead__title {
     font-size: 32rem;
     line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -4113,14 +4062,15 @@ html.lenis body {
   max-width: 540rem;
   margin-top: 20rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .blog-lead__excerpt {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 .blog-lead__excerpt {
@@ -4131,26 +4081,29 @@ html.lenis body {
   display: inline-block;
   margin-top: 20rem;
   font-size: 18rem;
-  font-weight: 600;
-  line-height: 24rem;
+  line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .blog-lead__more {
     font-size: 16rem;
+    line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
 .blog-meta {
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .blog-meta {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 
@@ -4212,14 +4165,15 @@ html.lenis body {
   overflow: hidden;
   margin-top: 10rem;
   font-size: 24rem;
-  font-weight: 600;
   line-height: 32rem;
   letter-spacing: -0.02em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .blog-card__title {
     font-size: 20rem;
     line-height: 28rem;
+    letter-spacing: 0;
   }
 }
 
@@ -4231,9 +4185,9 @@ html.lenis body {
   overflow: hidden;
   margin-top: 12rem;
   font-size: 16rem;
-  font-weight: 500;
   line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
   color: rgba(0, 0, 0, 0.5);
 }
 
@@ -4268,16 +4222,9 @@ html.lenis body {
   border-radius: 99rem;
   background-color: #fff;
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .blog-cat-badge {
-    line-height: 24rem;
-  }
-}
-.blog-cat-badge {
+  font-weight: 600;
   color: #000;
 }
 
@@ -4286,14 +4233,15 @@ html.lenis body {
   align-items: center;
   gap: 10rem;
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .blog-crumbs {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .blog-crumbs {
@@ -4338,41 +4286,44 @@ html.lenis body {
 .blog-cta__label {
   margin-top: 2rem;
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .blog-cta__label {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 
 .blog-cta__title {
   margin-top: 14rem;
   font-size: 40rem;
-  font-weight: 600;
   line-height: 44rem;
   letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .blog-cta__title {
     font-size: 32rem;
     line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 
 .blog-cta__note {
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .blog-cta__note {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -4395,14 +4346,15 @@ html.lenis body {
   border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 99rem;
   font-size: 20rem;
-  font-weight: 600;
-  line-height: 24rem;
+  line-height: 28rem;
   letter-spacing: 0;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .blog-more__btn {
     font-size: 18rem;
-    letter-spacing: -0.015em;
+    line-height: 26rem;
+    letter-spacing: 0;
   }
 }
 .blog-more__btn {
@@ -4476,7 +4428,9 @@ html.lenis body {
   }
   .blog-more__btn {
     height: 56rem;
-    font-size: 17rem;
+    font-size: 18rem;
+    line-height: 26rem;
+    letter-spacing: 0;
   }
 }
 .post-page {
@@ -4491,14 +4445,15 @@ html.lenis body {
 
 .post-meta {
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .post-meta {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 
@@ -4506,14 +4461,15 @@ html.lenis body {
   max-width: 900rem;
   margin: 10rem auto 0;
   font-size: 52rem;
-  font-weight: 600;
   line-height: 56rem;
   letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .post-title {
     font-size: 40rem;
     line-height: 44rem;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -4549,21 +4505,27 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 4rem;
+}
+@media (max-width: 991px) {
+  .post-toc {
+    gap: 8rem;
+  }
 }
 .post-toc a {
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .post-toc a {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .post-toc a {
-  line-height: 28rem;
   color: rgba(0, 0, 0, 0.5);
   transition: color 0.2s ease;
 }
@@ -4587,14 +4549,15 @@ html.lenis body {
 }
 .post-body > p {
   font-size: 18rem;
-  font-weight: 500;
-  line-height: 28rem;
+  line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .post-body > p {
     font-size: 16rem;
-    line-height: 26rem;
+    line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 .post-body > p {
@@ -4606,14 +4569,15 @@ html.lenis body {
 }
 .post-body > .post-lead {
   font-size: 24rem;
-  font-weight: 600;
   line-height: 32rem;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .post-body > .post-lead {
     font-size: 20rem;
     line-height: 28rem;
+    letter-spacing: 0;
   }
 }
 .post-body > .post-lead {
@@ -4622,14 +4586,15 @@ html.lenis body {
 .post-body > h2 {
   margin-top: 38rem;
   font-size: 34rem;
-  font-weight: 600;
   line-height: 40rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .post-body > h2 {
-    font-size: 26rem;
+    font-size: 24rem;
     line-height: 32rem;
+    letter-spacing: -0.02em;
   }
 }
 .post-body > h2 + p {
@@ -4643,14 +4608,15 @@ html.lenis body {
   position: relative;
   padding-left: 17rem;
   font-size: 18rem;
-  font-weight: 500;
-  line-height: 28rem;
+  line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .post-body li {
     font-size: 16rem;
-    line-height: 26rem;
+    line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 .post-body li + li {
@@ -4722,14 +4688,15 @@ html.lenis body {
 .post-news__title {
   text-align: center;
   font-size: 34rem;
-  font-weight: 600;
   line-height: 40rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .post-news__title {
-    font-size: 26rem;
+    font-size: 24rem;
     line-height: 32rem;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -4818,14 +4785,15 @@ html.lenis body {
   max-width: 500rem;
   margin-top: 28rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .p-hero__desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -4972,30 +4940,23 @@ html.lenis body {
 
 .p-info__label {
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
-  letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .p-info__label {
-    line-height: 24rem;
-  }
-}
-.p-info__label {
   line-height: 24rem;
+  letter-spacing: 0;
+  font-weight: 600;
 }
 
 .p-info__title {
   margin-top: 8rem;
   font-size: 40rem;
-  font-weight: 600;
   line-height: 44rem;
   letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .p-info__title {
     font-size: 32rem;
     line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -5003,14 +4964,15 @@ html.lenis body {
   max-width: 520rem;
   margin-top: 12rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .p-info__desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 .p-info__desc {
@@ -5035,14 +4997,15 @@ html.lenis body {
 .p-specs__row dt {
   flex: 0 0 132rem;
   font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .p-specs__row dt {
     font-size: 13rem;
-    line-height: 21rem;
+    line-height: 20rem;
+    letter-spacing: 0;
   }
 }
 .p-specs__row dt {
@@ -5050,14 +5013,9 @@ html.lenis body {
 }
 .p-specs__row dd {
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .p-specs__row dd {
-    line-height: 24rem;
-  }
+  font-weight: 600;
 }
 
 .p-options {
@@ -5084,14 +5042,15 @@ html.lenis body {
   max-width: 360rem;
   margin-top: 28rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .p-options__desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -5198,9 +5157,9 @@ html.lenis body {
 
 .delivery-step__title.is--s {
   font-size: 28rem;
-  font-weight: 600;
-  line-height: 36rem;
+  line-height: 34rem;
   letter-spacing: -0.02em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .delivery-step__title.is--s {
@@ -5309,38 +5268,26 @@ html.lenis body {
 .p-cards__label {
   margin-top: 42rem;
   font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
+  line-height: 24rem;
   letter-spacing: 0;
-}
-@media (max-width: 991px) {
-  .p-cards__label {
-    line-height: 24rem;
-  }
+  font-weight: 600;
 }
 
 .p-cards__title {
   margin-top: 10rem;
   font-size: 32rem;
-  font-weight: 600;
   line-height: 36rem;
-  letter-spacing: -0.02em;
-}
-@media (max-width: 991px) {
-  .p-cards__title {
-    font-size: 32rem;
-    line-height: 36rem;
-    letter-spacing: -0.03em;
-  }
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 
 .p-cards__desc {
   max-width: 400rem;
   margin-top: 12rem;
   font-size: 16rem;
-  font-weight: 500;
   line-height: 24rem;
   letter-spacing: 0;
+  font-weight: 500;
   color: rgba(0, 0, 0, 0.5);
 }
 
@@ -5395,16 +5342,16 @@ html.lenis body {
 
 .p-half__label {
   font-size: 20rem;
-  font-weight: 500;
   line-height: 28rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .p-half__label {
     font-size: 16rem;
-    font-weight: 600;
     line-height: 24rem;
     letter-spacing: 0;
+    font-weight: 600;
   }
 }
 .p-half__label {
@@ -5414,14 +5361,15 @@ html.lenis body {
 .p-half__title {
   margin-top: 20rem;
   font-size: 40rem;
-  font-weight: 600;
   line-height: 44rem;
   letter-spacing: -0.03em;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .p-half__title {
     font-size: 32rem;
     line-height: 36rem;
+    letter-spacing: -0.03em;
   }
 }
 .p-half__title .sec-title__muted {
@@ -5432,14 +5380,15 @@ html.lenis body {
   max-width: 360rem;
   margin-top: 28rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .p-half__desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -5477,14 +5426,15 @@ html.lenis body {
   max-width: 400rem;
   margin-top: 28rem;
   font-size: 18rem;
-  font-weight: 500;
   line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 500;
 }
 @media (max-width: 991px) {
   .p-stm__desc {
     font-size: 16rem;
     line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 
@@ -5502,13 +5452,15 @@ html.lenis body {
   height: 32rem;
   gap: 8rem;
   font-size: 18rem;
-  font-weight: 600;
-  line-height: 24rem;
+  line-height: 26rem;
   letter-spacing: 0;
+  font-weight: 600;
 }
 @media (max-width: 991px) {
   .p-stm__list li {
     font-size: 16rem;
+    line-height: 24rem;
+    letter-spacing: 0;
   }
 }
 

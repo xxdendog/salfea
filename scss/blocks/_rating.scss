@@ -118,8 +118,7 @@
   }
 
   .rating .metric__label {
-    font-size: 14rem;
-    line-height: 20rem;
+    @include type.set(14);
   }
 
   .rating .metrics.is--rating .metric__desc {

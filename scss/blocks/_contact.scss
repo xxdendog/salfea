@@ -61,14 +61,16 @@
   @include type.lead;
 }
 
+// шаг строк 36: строка 28 по шкале + зазор 8 (и по 4 сверху и снизу списка)
 .contact-links {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 8rem;
+  padding-block: 4rem;
 
   a {
     @include type.contact;
-    line-height: 36rem;
   }
 }
 

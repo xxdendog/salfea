@@ -82,9 +82,7 @@
     align-items: center;
     gap: 10rem;
     height: 32rem;
-    font-size: 18rem;
-    font-weight: 500;
-    line-height: 28rem;
+    @include type.set(18, 500);
   }
 
   svg {
@@ -132,8 +130,7 @@
     height: auto;
     align-items: flex-start;
     gap: 9rem;
-    font-size: 16rem;
-    line-height: 24rem;
+    @include type.set(16);
   }
 
   .arrow-list li + li {

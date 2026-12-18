@@ -67,9 +67,15 @@
   flex-direction: column;
   align-items: flex-start;
 
+  // шаг пунктов 28: строка 24 по шкале + зазор 4 (на телефоне 13/20 + 8)
+  gap: 4rem;
+
+  @include tablet {
+    gap: 8rem;
+  }
+
   a {
     @include type.small;
-    line-height: 28rem;
     color: $color-muted-dark;
     transition: color 0.2s ease;
 

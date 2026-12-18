@@ -51,9 +51,7 @@
 .plant-col__value {
   margin-top: calc(10rem - 0.15em);
   margin-bottom: -0.15em;
-  @include type.h3;
-  font-weight: 500;
-  letter-spacing: 0;
+  @include type.set(40, 500);
 
   sup {
     font-size: 0.5em;
@@ -132,10 +130,7 @@
   // цифра — пара 40/44; маска одометра NumberFlow добавляет 0.15em сверху
   .plant-col__value {
     margin-top: calc(8rem - 0.15em);
-    font-size: 40rem;
-    font-weight: 600;
-    line-height: 44rem;
-    letter-spacing: -0.02em;
+    @include type.set(40, 600);
   }
 
   .plant-col__desc {

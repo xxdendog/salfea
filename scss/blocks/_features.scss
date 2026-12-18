@@ -31,33 +31,12 @@
   }
 }
 
-.features-title {
-  position: absolute;
-  left: 189rem;
-  top: 197rem;
-  max-width: 464rem;
-  font-size: 60rem;
-  font-weight: 500;
-  line-height: 68rem;
-  letter-spacing: -1.8rem;
-}
-
-.features-label {
-  position: absolute;
-  left: 189rem;
-  top: 600rem;
-  font-size: 20rem;
-  line-height: 25rem;
-}
-
 .features-desc {
   position: absolute;
   left: 189rem;
   top: 649rem;
   width: 401rem;
-  font-size: 20rem;
-  font-weight: 400;
-  line-height: 28rem;
+  @include type.lead;
   color: #e0e0e0;
 }
 
@@ -128,8 +107,6 @@
     visibility: visible;
   }
 
-  .features .features-title,
-  .features .features-label,
   .features .features-desc {
     position: static;
     left: auto;
@@ -138,26 +115,9 @@
     max-width: none;
   }
 
-  .features-title {
-    order: 1;
-    margin-top: 0;
-    font-size: 32rem;
-    line-height: 36rem;
-    letter-spacing: -0.03em;
-  }
-
-  .features-label {
-    order: 2;
-    margin-top: 35rem;
-    font-size: 16rem;
-    line-height: 24rem;
-  }
-
   .features-desc {
     order: 3;
     margin-top: 16rem;
-    font-size: 16rem;
-    line-height: 24rem;
   }
 
   .features-img {

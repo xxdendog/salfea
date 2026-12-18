@@ -1,5 +1,6 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
 // Fluid-масштабирование всего макета: 1rem = 1px при ширине 1440.
 // Всё, что задано в rem, пропорционально тянется за шириной окна.
@@ -36,9 +37,7 @@ html {
 
 body {
   font-family: $font-main;
-  font-weight: 500;
-  font-size: 20rem;
-  line-height: 1.4;
+  @include type.set(20, 500);
   color: $color-text;
   background-color: $color-bg-top;
   -webkit-font-smoothing: antialiased;

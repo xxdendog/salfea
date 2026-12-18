@@ -1,347 +1,147 @@
+@use 'sass:map';
+@use 'sass:list';
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Система стилей текста (макет «Main page», 11.12.2026). Шрифт один — Inter.
+// Система стилей текста. Шрифт один — Inter, начертаний два: 500 и 600.
 //
-// Значения сняты с PDF макета: кегль и интерлиньяж — из текстового слоя,
-// начертание — сравнением толщины штриха с Inter 400/500/600, трекинг —
-// по ширине строк (Inter из Google Fonts чуть шире фигмовского, разница
-// вошла в трекинг, поэтому строки совпадают с макетом по длине).
+// Устройство (18.12.2026, по решению заказчика — «одни и те же стили
+// текста во всех макетах»):
+//   1) ШКАЛА: кегль сам задаёт интерлиньяж и трекинг — у каждого кегля
+//      ровно один интерлиньяж, трекинг привязан к кеглю (от 32 и выше −3%,
+//      24–28 −2%, 20 и меньше 0);
+//   2) РОЛИ: стиль = кегль шкалы + начертание, на компьютере и на телефоне
+//      (ниже 992) — свой кегль из той же шкалы.
+// В блоках кегли, интерлиньяжи, трекинг и начертания руками не пишем:
+// только роли (`@include type.h2`) или, где роль на телефоне другая,
+// `@include type.set(40, 600)` — значения всё равно берутся из шкалы.
+// Нужен иной ритм строк (пункты меню, строки подвала) — это зазор между
+// элементами (gap/margin), а не интерлиньяж.
 //
-// Правило: в блоках кегли руками не пишем, только через эти миксины.
-// Мобильный вариант каждого стиля живёт здесь же — блок переопределяет
-// его только там, где телефону нужно что-то своё.
+// Исключения — не текст, а геометрия: кегль бургера и снега (размеры
+// внутри заданы в em), надстрочный «²» (0.5em), цифры «404» в бегущей
+// ленте (графика вместо логотипа), сбросы `font: inherit`.
 //
-//  стиль        кегль/строка  начертание  где
-//  h1           40/48         600         заголовок первого экрана
-//  h2           52/56         600         заголовок светлой секции
-//  h2-xl        60/64         600         заголовок тёмной секции
-//  h3           40/44         600         заголовок карточки (44 — по макету
-//                                         продукта, где он в две-три строки)
-//  h4           32/36         600         заголовок карточки с фото, шага доставки
-//  h5           28/36         600         заголовок пункта «Можно выбрать» (продукт)
-//  h6           24/32         600         заголовок карточки статьи (блог)
-//  num          52/56         500         крупная цифра показателя
-//  eyebrow      20/28         500         надзаголовок светлой секции
-//  eyebrow-xl   24/32         500         надзаголовок тёмной секции
-//  lead         18/26         500         описание рядом с заголовком, текст блока
-//  body         16/24         500         текст карточки
-//  small        16/20         500         подпись под цифрой, согласие в форме
-//  label        16/20         600         подпись над заголовком карточки, поля формы
-//  nav          18/24         500         меню в шапке
-//  text-l       20/28         500         вопрос FAQ, ссылки футера
-//  contact      20/28         500         телефон и почта (= text-l)
-//  item         18/24         600         пункт списка со стрелкой
-//  btn-l        20/24         600         большая кнопка (первый экран)
-//  btn-m        18/24         600         обычная кнопка (формы)
-//  tag          12/16         500         категория в карточке SKU
-//  tag-strong   13/16         600         артикул и название в карточке SKU
-//  req          14/28         600         реквизиты под адресом в футере (макет «Footer»)
+//  ШКАЛА   кегль/строка  трекинг
+//          60/64         −3%
+//          52/56         −3%
+//          40/44         −3%
+//          34/40         −3%    (только подзаголовок статьи)
+//          32/36         −3%
+//          28/34         −2%    (пункты «Можно выбрать»; 34 — по Main.pdf)
+//          24/32         −2%
+//          20/28          0
+//          18/26          0
+//          16/24          0
+//          14/20          0
+//          13/20          0
+//          12/16          0     (карточка SKU)
+//          11/14          0     (карточка SKU, телефон)
+//          10/12          0     (карточка SKU, телефон)
 //
-//  Мобильная ветка (ниже 992, макет главной «Main» 402x5192, 17.12.2026):
-//  только пары из макета — 40/44 (заголовок секции), 32/36 (заголовок
-//  первого экрана, карточки, шага; цифра показателя), 18 (кнопка),
-//  16/24 (текст, лид, подписи над заголовком — 600), 14 (подпись
-//  показателя), 13/21 (мелкий текст), 13/18 (согласие в форме), 11 и 10
-//  (карточка SKU). Начертания и трекинг те же, что на десктопе.
-//
-//  Статья блога (длинный текст) — свои размеры, так решено по макету
-//  «One page» 11.12.2026: читать абзац 18/28 легче, чем лид 18/26.
-//  article-lead 24/32         600         вводный абзац статьи
-//  article-h2   34/40         600         подзаголовок статьи, «Последние новости»
-//  article-text 18/28         500         абзац и пункт списка статьи
+//  РОЛИ         компьютер   телефон     где
+//  h1           40 600      32          заголовок первого экрана
+//  h2           52 600      40          заголовок светлой секции
+//  h2-xl        60 600      40          заголовок тёмной секции
+//  h3           40 600      32          крупный заголовок, цифра производства
+//  h4           32 600      32          заголовок карточки, шага доставки
+//  h5           28 600      32          пункты «Можно выбрать» (продукт)
+//  h6           24 600      20          заголовок карточки статьи
+//  num          52 500      32          крупная цифра показателя
+//  eyebrow      20 500      16 600      подпись над заголовком, светлая секция
+//  eyebrow-xl   24 500      16 600      подпись над заголовком, тёмная секция
+//  lead         18 500      16          описание у заголовка
+//  body         16 500      16          текст карточки
+//  small        16 500      13          подпись под цифрой, согласие, мелкий текст
+//  label        16 600      16          подпись в карточке, поля формы
+//  nav          18 500      —           меню в шапке
+//  text-l       20 500      16          вопрос FAQ, ссылки подвала, контакты
+//  item         18 600      16          пункт списка со стрелкой
+//  btn-l        20 600      18          большая кнопка
+//  btn-m        18 600      18          обычная кнопка
+//  tag          12 500      10 600      категория в карточке SKU
+//  tag-strong   13 600      11          артикул в карточке SKU
+//  req          14 600      14          реквизиты в подвале
+//  article-lead 24 600      20          вводный абзац статьи
+//  article-h2   34 600      24          подзаголовок статьи
+//  article-text 18 500      16          абзац статьи
 
-@mixin h1 {
-  font-size: 40rem;
-  font-weight: 600;
-  line-height: 48rem;
-  letter-spacing: -0.02em;
+$scale: (
+  60: (64, -0.03em),
+  52: (56, -0.03em),
+  40: (44, -0.03em),
+  34: (40, -0.03em),
+  32: (36, -0.03em),
+  28: (34, -0.02em),
+  24: (32, -0.02em),
+  20: (28, 0),
+  18: (26, 0),
+  16: (24, 0),
+  14: (20, 0),
+  13: (20, 0),
+  12: (16, 0),
+  11: (14, 0),
+  10: (12, 0),
+);
 
-  @include tablet {
-    font-size: 32rem;
-    line-height: 36rem;
-    letter-spacing: -0.025em;
+// Кегль из шкалы (с его интерлиньяжем и трекингом) и, если передано,
+// начертание — только 500 или 600
+@mixin set($size, $weight: null) {
+  @if not map.has-key($scale, $size) {
+    @error 'Кегля #{$size} нет в шкале _type.scss';
+  }
+  $v: map.get($scale, $size);
+  font-size: #{$size}rem;
+  line-height: #{list.nth($v, 1)}rem;
+  letter-spacing: list.nth($v, 2);
+
+  @if $weight {
+    @if $weight != 500 and $weight != 600 {
+      @error 'Начертания только 500 и 600, передано #{$weight}';
+    }
+    font-weight: $weight;
   }
 }
 
-@mixin h2 {
-  font-size: 52rem;
-  font-weight: 600;
-  line-height: 56rem;
-  letter-spacing: -0.03em;
+// Роль: кегль и начертание на компьютере, кегль (и начертание, если другое)
+// на телефоне
+@mixin role($size, $weight, $m-size: null, $m-weight: null) {
+  @include set($size, $weight);
 
-  @include tablet {
-    font-size: 40rem;
-    line-height: 44rem;
+  @if $m-size or $m-weight {
+    @include tablet {
+      @if $m-size {
+        @include set($m-size, $m-weight);
+      } @else {
+        font-weight: $m-weight;
+      }
+    }
   }
 }
 
-@mixin h2-xl {
-  font-size: 60rem;
-  font-weight: 600;
-  line-height: 64rem;
-  letter-spacing: -0.03em;
-
-  @include tablet {
-    font-size: 40rem;
-    line-height: 44rem;
-  }
-}
-
-@mixin h3 {
-  font-size: 40rem;
-  font-weight: 600;
-  line-height: 44rem;
-  letter-spacing: -0.03em;
-
-  @include tablet {
-    font-size: 32rem;
-    line-height: 36rem;
-  }
-}
-
-@mixin h4 {
-  font-size: 32rem;
-  font-weight: 600;
-  line-height: 36rem;
-  letter-spacing: -0.02em;
-
-  @include tablet {
-    font-size: 32rem;
-    line-height: 36rem;
-    letter-spacing: -0.03em;
-  }
-}
-
-@mixin h5 {
-  font-size: 28rem;
-  font-weight: 600;
-  line-height: 36rem;
-  letter-spacing: -0.02em;
-
-  @include tablet {
-    font-size: 32rem;
-    line-height: 36rem;
-    letter-spacing: -0.03em;
-  }
-}
-
-@mixin h6 {
-  font-size: 24rem;
-  font-weight: 600;
-  line-height: 32rem;
-  letter-spacing: -0.02em;
-
-  @include tablet {
-    font-size: 20rem;
-    line-height: 28rem;
-  }
-}
-
-@mixin num {
-  font-size: 52rem;
-  font-weight: 500;
-  line-height: 56rem;
-  letter-spacing: -0.015em;
-
-  @include tablet {
-    font-size: 32rem;
-    line-height: 36rem;
-  }
-}
-
-@mixin eyebrow {
-  font-size: 20rem;
-  font-weight: 500;
-  line-height: 28rem;
-  letter-spacing: -0.02em;
-
-  @include tablet {
-    font-size: 16rem;
-    font-weight: 600;
-    line-height: 24rem;
-    letter-spacing: 0;
-  }
-}
-
-@mixin eyebrow-xl {
-  font-size: 24rem;
-  font-weight: 500;
-  line-height: 32rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    font-size: 16rem;
-    font-weight: 600;
-    line-height: 24rem;
-  }
-}
-
-@mixin lead {
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 26rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    font-size: 16rem;
-    line-height: 24rem;
-  }
-}
-
-@mixin body {
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 24rem;
-  letter-spacing: 0;
-}
-
-@mixin small {
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 20rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    font-size: 13rem;
-    line-height: 21rem;
-  }
-}
-
-@mixin label {
-  font-size: 16rem;
-  font-weight: 600;
-  line-height: 20rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    line-height: 24rem;
-  }
-}
-
-@mixin nav {
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 24rem;
-  letter-spacing: -0.015em;
-}
-
-@mixin text-l {
-  font-size: 20rem;
-  font-weight: 500;
-  line-height: 28rem;
-  letter-spacing: -0.015em;
-
-  @include tablet {
-    font-size: 16rem;
-    line-height: 24rem;
-    letter-spacing: 0;
-  }
-}
-
-@mixin contact {
-  @include text-l;
-}
-
-@mixin item {
-  font-size: 18rem;
-  font-weight: 600;
-  line-height: 24rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    font-size: 16rem;
-  }
-}
-
-@mixin btn-l {
-  font-size: 20rem;
-  font-weight: 600;
-  line-height: 24rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    font-size: 18rem;
-    letter-spacing: -0.015em;
-  }
-}
-
-@mixin btn-m {
-  font-size: 18rem;
-  font-weight: 600;
-  line-height: 24rem;
-  letter-spacing: -0.015em;
-}
-
-@mixin tag {
-  font-size: 12rem;
-  font-weight: 500;
-  line-height: 16rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    font-size: 10rem;
-    font-weight: 600;
-    line-height: 12rem;
-    letter-spacing: -0.015em;
-  }
-}
-
-@mixin tag-strong {
-  font-size: 13rem;
-  font-weight: 600;
-  line-height: 16rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    font-size: 11rem;
-    line-height: 14rem;
-  }
-}
-
-@mixin req {
-  font-size: 14rem;
-  font-weight: 600;
-  line-height: 28rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    line-height: 20rem;
-  }
-}
-
-@mixin article-lead {
-  font-size: 24rem;
-  font-weight: 600;
-  line-height: 32rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    font-size: 20rem;
-    line-height: 28rem;
-  }
-}
-
-@mixin article-h2 {
-  font-size: 34rem;
-  font-weight: 600;
-  line-height: 40rem;
-  letter-spacing: -0.02em;
-
-  @include tablet {
-    font-size: 26rem;
-    line-height: 32rem;
-  }
-}
-
-@mixin article-text {
-  font-size: 18rem;
-  font-weight: 500;
-  line-height: 28rem;
-  letter-spacing: 0;
-
-  @include tablet {
-    font-size: 16rem;
-    line-height: 26rem;
-  }
-}
+@mixin h1 { @include role(40, 600, 32); }
+@mixin h2 { @include role(52, 600, 40); }
+@mixin h2-xl { @include role(60, 600, 40); }
+@mixin h3 { @include role(40, 600, 32); }
+@mixin h4 { @include role(32, 600); }
+@mixin h5 { @include role(28, 600, 32); }
+@mixin h6 { @include role(24, 600, 20); }
+@mixin num { @include role(52, 500, 32); }
+@mixin eyebrow { @include role(20, 500, 16, 600); }
+@mixin eyebrow-xl { @include role(24, 500, 16, 600); }
+@mixin lead { @include role(18, 500, 16); }
+@mixin body { @include role(16, 500); }
+@mixin small { @include role(16, 500, 13); }
+@mixin label { @include role(16, 600); }
+@mixin nav { @include role(18, 500); }
+@mixin text-l { @include role(20, 500, 16); }
+@mixin contact { @include text-l; }
+@mixin item { @include role(18, 600, 16); }
+@mixin btn-l { @include role(20, 600, 18); }
+@mixin btn-m { @include role(18, 600); }
+@mixin tag { @include role(12, 500, 10, 600); }
+@mixin tag-strong { @include role(13, 600, 11); }
+@mixin req { @include role(14, 600); }
+@mixin article-lead { @include role(24, 600, 20); }
+@mixin article-h2 { @include role(34, 600, 24); }
+@mixin article-text { @include role(18, 500, 16); }

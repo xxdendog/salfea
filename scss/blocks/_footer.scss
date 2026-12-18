@@ -62,10 +62,12 @@
   flex-direction: column;
   align-items: flex-start;
   margin-top: 14rem;
+  // шаг строк 36: строка 28 по шкале + зазор 8 (и по 4 сверху и снизу)
+  gap: 8rem;
+  padding-block: 4rem;
 
   a {
     @include type.text-l;
-    line-height: 36rem;
     color: #fff;
     transition: opacity 0.2s ease;
 
@@ -164,9 +166,7 @@
   // строки (переносы — <br class="only-mobile">), реквизитов на телефоне нет
   .footer-address {
     max-width: none;
-    font-size: 18rem;
-    font-weight: 400;
-    line-height: 26rem;
+    @include type.set(18);
   }
 
   .footer-requisites {
@@ -177,14 +177,15 @@
     padding-top: 0;
   }
 
+  // пункты 32 по шкале (строка 36), шаг 40 по макету — зазор 4 и по 2
+  // сверху и снизу
   .footer-nav {
     margin-top: 12rem;
+    gap: 4rem;
+    padding-block: 2rem;
 
     a {
-      font-size: 32rem;
-      font-weight: 600;
-      line-height: 40rem;
-      letter-spacing: -0.03em;
+      @include type.set(32, 600);
       color: $color-muted-light;
 
       &[aria-current='page'] {
@@ -194,11 +195,13 @@
   }
 
   // контакты лежат в той же .footer-nav — возвращаем им свой вид
+  .footer-contacts {
+    gap: 8rem;
+    padding-block: 4rem;
+  }
+
   .footer-contacts a {
-    font-size: 20rem;
-    font-weight: 500;
-    line-height: 36rem;
-    letter-spacing: 0;
+    @include type.set(20, 500);
     color: #fff;
   }
 
@@ -209,22 +212,22 @@
     a {
       height: 32rem;
       gap: 16rem;
-      line-height: 32rem;
     }
   }
 
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0;
-    padding-top: 16rem;
+    // строки 14 по шкале (строка 20), шаг 30 по макету — зазор 10 и по 5
+    // сверху и снизу
+    gap: 10rem;
+    padding-top: 21rem;
+    padding-bottom: 5rem;
     border-top-color: rgba(255, 255, 255, 0.5);
 
     a,
     .footer-bottom__right {
-      font-size: 14rem;
-      font-weight: 400;
-      line-height: 30rem;
+      @include type.set(14);
     }
   }
 
@@ -236,6 +239,6 @@
 
   .footer-bottom__left {
     flex-direction: column;
-    gap: 0;
+    gap: 10rem;
   }
 }

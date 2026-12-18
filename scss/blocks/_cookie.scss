@@ -97,8 +97,7 @@
   }
 
   .cookie__text {
-    font-size: 13rem;
-    line-height: 21rem;
+    @include type.set(13);
   }
 
   .cookie__btn {

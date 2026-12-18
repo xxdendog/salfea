@@ -1,5 +1,6 @@
 @use '../utils/variables' as *;
 @use '../utils/mixins' as *;
+@use '../utils/type';
 
 // Мобильное меню: панель во весь экран по кнопке-бургеру в шапке.
 // На десктопе не существует — ни кнопки, ни панели.
@@ -82,19 +83,20 @@
 // Пункты по макету 13317: пара 40/52, текущая страница белая, остальные
 // приглушены. Ниже — «Контакты:», телефон и почта 20/36, мессенджеры 16/32
 // с иконкой 20 (текст на 36 от края иконки) — тот же состав, что в подвале.
+// Пункты 40 по шкале (строка 44), шаг 52 по макету — зазор 8 и по 4
+// сверху и снизу списка
 .mob-menu__nav {
   display: flex;
   flex-direction: column;
+  gap: 8rem;
+  padding-block: 4rem;
 
   // пункты — прямые ссылки и кнопка «Продукты» (карточки товаров внутри
   // раскрывашки — тоже ссылки, но со своим видом)
   > a,
   .mob-menu__toggle {
     display: block;
-    font-size: 40rem;
-    font-weight: 600;
-    line-height: 52rem;
-    letter-spacing: -0.03em;
+    @include type.set(40, 600);
     color: $color-muted-light;
 
     &[aria-current='page'],
@@ -211,9 +213,7 @@
   z-index: 1;
   left: 12rem;
   top: 10rem;
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 24rem;
+  @include type.set(16, 500);
 }
 
 .mob-menu__card-arrow {
@@ -243,35 +243,35 @@
 }
 
 .mob-menu__label {
-  font-size: 16rem;
-  font-weight: 500;
-  line-height: 24rem;
+  @include type.set(16, 500);
   color: $color-muted-light;
 }
 
+// телефон и почта: 20 по шкале (строка 28), шаг 36 по макету — зазоры +4
 .mob-menu__contact {
-  font-size: 20rem;
-  font-weight: 500;
-  line-height: 36rem;
+  @include type.set(20, 500);
   color: #fff;
 }
 
 .mob-menu__label + .mob-menu__contact {
-  margin-top: 12rem;
+  margin-top: 16rem;
+}
+
+.mob-menu__contact + .mob-menu__contact {
+  margin-top: 8rem;
 }
 
 .mob-menu__messengers {
   display: flex;
   flex-direction: column;
-  margin-top: 18rem;
+  margin-top: 22rem;
 
   a {
     display: inline-flex;
     align-items: center;
     gap: 16rem;
-    font-size: 16rem;
-    font-weight: 600;
-    line-height: 32rem;
+    height: 32rem;
+    @include type.set(16, 600);
     color: #fff;
   }
 
@@ -286,12 +286,16 @@
     display: flex;
   }
 
-  // на невысоких экранах пункты меню — пара 32/40 (как в подвале)
+  // на невысоких экранах пункты меню — 32 (как в подвале), шаг 40
   @media (max-height: 640px) {
+    .mob-menu__nav {
+      gap: 4rem;
+      padding-block: 2rem;
+    }
+
     .mob-menu__nav > a,
     .mob-menu__toggle {
-      font-size: 32rem;
-      line-height: 40rem;
+      @include type.set(32);
     }
   }
 
