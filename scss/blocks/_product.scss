@@ -746,8 +746,15 @@
     margin-top: 28rem;
   }
 
+  // Карточка товара — макет Main.pdf (страница товара, 18.12.2026):
+  // кадр 360 в 56 от начала секции, стрелки 58 со светлым пунктиром у краёв
+  // экрана, превью 81 с зазором 11 через 20 под кадром; текст через 40:
+  // заголовок 28 в четыре строки (перенос после «из целлюлозы» —
+  // <br class="only-mobile">), кнопка через 28, таблица через 40 — строки
+  // от 36 (длинное значение переносится и строка растёт), кегль 14,
+  // значения со 112, линия только над строками
   .p-card {
-    padding: 48rem 0 56rem;
+    padding: 56rem 0;
   }
 
   .p-card__inner {
@@ -770,30 +777,57 @@
   }
 
   .p-gallery__arrow {
-    top: 156rem;
-    width: 48rem;
-    height: 48rem;
+    top: 151rem;
+    width: 58rem;
+    height: 58rem;
+    border-color: #d0d0d0;
 
-    &.is--prev { left: 0; }
-    &.is--next { right: 0; }
+    &.is--prev { left: -5rem; }
+    &.is--next { right: -5rem; }
   }
 
   .p-gallery__thumbs {
-    gap: 8rem;
-    margin-top: 24rem;
+    gap: 10.67rem;
+    margin-top: 20rem;
   }
 
   .p-gallery__thumb {
-    width: 60rem;
-    height: 60rem;
+    width: 81.33rem;
+    height: 81.33rem;
+  }
+
+  .p-info__title {
+    @include type.set(28, 600);
   }
 
   .p-info__desc {
     max-width: none;
   }
 
+  .p-info__buttons {
+    margin-top: 28rem;
+  }
+
   .p-specs {
-    margin-top: 32rem;
+    margin-top: 40rem;
+    border-top: 0;
+  }
+
+  .p-specs__row {
+    height: auto;
+    min-height: 36rem;
+    padding-block: 8rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 0;
+
+    dt {
+      flex-basis: 112rem;
+      @include type.set(14, 500);
+    }
+
+    dd {
+      @include type.set(14, 600);
+    }
   }
 
   .p-options__inner {

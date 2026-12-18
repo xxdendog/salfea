@@ -5502,7 +5502,7 @@ html.lenis body {
     margin-top: 28rem;
   }
   .p-card {
-    padding: 48rem 0 56rem;
+    padding: 56rem 0;
   }
   .p-card__inner {
     display: flex;
@@ -5520,29 +5520,60 @@ html.lenis body {
     width: 270rem;
   }
   .p-gallery__arrow {
-    top: 156rem;
-    width: 48rem;
-    height: 48rem;
+    top: 151rem;
+    width: 58rem;
+    height: 58rem;
+    border-color: #d0d0d0;
   }
   .p-gallery__arrow.is--prev {
-    left: 0;
+    left: -5rem;
   }
   .p-gallery__arrow.is--next {
-    right: 0;
+    right: -5rem;
   }
   .p-gallery__thumbs {
-    gap: 8rem;
-    margin-top: 24rem;
+    gap: 10.67rem;
+    margin-top: 20rem;
   }
   .p-gallery__thumb {
-    width: 60rem;
-    height: 60rem;
+    width: 81.33rem;
+    height: 81.33rem;
+  }
+  .p-info__title {
+    font-size: 28rem;
+    line-height: 34rem;
+    letter-spacing: -0.02em;
+    font-weight: 600;
   }
   .p-info__desc {
     max-width: none;
   }
+  .p-info__buttons {
+    margin-top: 28rem;
+  }
   .p-specs {
-    margin-top: 32rem;
+    margin-top: 40rem;
+    border-top: 0;
+  }
+  .p-specs__row {
+    height: auto;
+    min-height: 36rem;
+    padding-block: 8rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 0;
+  }
+  .p-specs__row dt {
+    flex-basis: 112rem;
+    font-size: 14rem;
+    line-height: 20rem;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  .p-specs__row dd {
+    font-size: 14rem;
+    line-height: 20rem;
+    letter-spacing: 0;
+    font-weight: 600;
   }
   .p-options__inner {
     display: flex;
