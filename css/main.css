@@ -3775,7 +3775,7 @@ html.lenis body {
 }
 
 .delivery-step__title {
-  margin-top: 14rem;
+  margin-top: 10rem;
   font-size: 32rem;
   line-height: 36rem;
   letter-spacing: -0.03em;
@@ -5170,6 +5170,11 @@ html.lenis body {
     font-size: 32rem;
     line-height: 36rem;
     letter-spacing: -0.03em;
+  }
+}
+@media (min-width: 992px) {
+  .delivery-step__title.is--s {
+    line-height: 36rem;
   }
 }
 

@@ -70,8 +70,10 @@
   color: $color-muted-light;
 }
 
+// 10, а не 14: строка номера над заголовком по шкале 24 (была 20) —
+// заголовок стоит там же, где до сведения стилей
 .delivery-step__title {
-  margin-top: 14rem;
+  margin-top: 10rem;
   @include type.h4;
 }
 
