@@ -1317,15 +1317,15 @@ function onSwipe(area, step) {
 }
 
 
-// Галерея товара (блок 2 страницы продукта): смена фото той же шторкой
-// с параллаксом, что и в слайдере рулонов ниже, с той же логикой — пока
-// переход идёт, новые нажатия не принимаются. Направление — по ходу
+// Галерея товара (блок 2 страницы продукта): фото без параллакса — уходящее
+// целиком уезжает за край кадра и гаснет, новое въезжает с другой стороны
+// и проявляется (изинг и длительность те же, что у слайдера рулонов).
+// Логика та же: пока переход идёт, новые нажатия не принимаются. Направление — по ходу
 // листания: вперёд — справа, назад — слева, по кругу. Листается стрелками,
 // превью и перетаскиванием мышью или пальцем.
 function initProductGallery() {
   document.querySelectorAll('[data-gallery]').forEach((gallery) => {
     const slides = Array.from(gallery.querySelectorAll('[data-gallery-slide]'));
-    const inners = Array.from(gallery.querySelectorAll('[data-gallery-inner]'));
     const thumbs = Array.from(gallery.querySelectorAll('[data-gallery-thumb]'));
     if (slides.length < 2) return;
     const n = slides.length;
@@ -1348,12 +1348,19 @@ function initProductGallery() {
       current = i;
       animating = true;
       mark();
-      wipeSlides({
-        out: slides[prev], outInner: inners[prev],
-        into: slides[current], intoInner: inners[current],
-        direction,
-        onComplete: () => { animating = false; }
-      });
+      const out = slides[prev];
+      const into = slides[current];
+      gsap.timeline({
+        defaults: { duration: WIPE_TIME, ease: wipeEase() },
+        onStart: () => into.classList.add('is--current'),
+        onComplete: () => {
+          out.classList.remove('is--current');
+          gsap.set(out, { clearProps: 'transform,opacity,visibility' });
+          animating = false;
+        }
+      })
+        .to(out, { xPercent: -direction * 100, autoAlpha: 0 }, 0)
+        .fromTo(into, { xPercent: direction * 100, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1 }, 0);
     };
 
     gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => go(current - 1, -1));
