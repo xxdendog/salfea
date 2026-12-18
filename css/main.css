@@ -5545,10 +5545,6 @@ html.lenis body {
   .p-hero__desc {
     max-width: 320rem;
     margin-top: 12rem;
-    font-weight: 400;
-  }
-  .p-hero .sec-label {
-    font-weight: 500;
   }
   .p-hero__buttons {
     margin-top: 28rem;
