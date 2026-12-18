@@ -1992,7 +1992,7 @@ html.lenis body {
 }
 
 .footer {
-  padding: 64rem 0 68rem;
+  padding: 64rem 0 66rem;
   background-color: #000;
   color: #fff;
 }
@@ -2044,7 +2044,11 @@ html.lenis body {
 }
 
 .footer-requisites {
-  margin-top: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+  margin-top: 18rem;
+  margin-bottom: 4rem;
   font-size: 14rem;
   line-height: 20rem;
   letter-spacing: 0;
@@ -2063,7 +2067,7 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-top: 14rem;
+  margin-top: 10rem;
   gap: 8rem;
   padding-block: 4rem;
 }
@@ -2122,7 +2126,7 @@ html.lenis body {
   align-items: center;
   justify-content: space-between;
   gap: 20rem;
-  padding-top: calc(26rem - 1px);
+  padding-top: calc(24rem - 1px);
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 .footer-bottom a {
@@ -2169,7 +2173,6 @@ html.lenis body {
 .footer-bottom__right {
   color: rgba(255, 255, 255, 0.5);
   text-align: right;
-  padding-right: 68rem;
 }
 
 @media (max-width: 991px) {
@@ -2243,7 +2246,6 @@ html.lenis body {
     letter-spacing: 0;
   }
   .footer-bottom__right {
-    padding-right: 60rem;
     text-align: left;
   }
   .footer-bottom__left {
@@ -2509,6 +2511,11 @@ html.lenis body {
     font-size: 16rem;
     line-height: 24rem;
     letter-spacing: 0;
+  }
+}
+@media (min-width: 992px) {
+  .hero-desc {
+    line-height: 28rem;
   }
 }
 
