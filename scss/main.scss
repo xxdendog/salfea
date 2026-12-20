@@ -21,6 +21,7 @@
 @use 'blocks/footer';
 @use 'blocks/back-top';   // кнопка «наверх»
 @use 'blocks/cookie';     // плашка про cookie
+@use 'blocks/page-transition'; // переход между страницами
 
 // Главная — по файлу на блок макета
 @use 'blocks/hero';       // 1

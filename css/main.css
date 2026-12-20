@@ -1,6 +1,7 @@
 @charset "UTF-8";
 :root {
   --ease-main: cubic-bezier(0.625, 0.05, 0, 1);
+  --ease-parallax: cubic-bezier(0.7, 0.05, 0.13, 1);
   --ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
   --ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
   --ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
@@ -2382,6 +2383,46 @@ html.lenis body {
   }
   .cookie__btn {
     height: 44rem;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 1.2s;
+  animation-timing-function: var(--ease-parallax);
+  animation-fill-mode: both;
+}
+
+::view-transition-old(root) {
+  animation-name: page-leave;
+}
+
+::view-transition-new(root) {
+  animation-name: page-enter;
+}
+
+@keyframes page-leave {
+  from {
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+  to {
+    transform: translateY(-25vh);
+    filter: brightness(0.2);
+  }
+}
+@keyframes page-enter {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }
 .hero {

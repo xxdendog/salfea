@@ -1,0 +1,68 @@
+// Переход между страницами — osmo Overlapping Parallax Page Transition.
+// Новая страница въезжает снизу на весь экран и накрывает текущую, а та
+// уходит вверх медленнее (на 25vh) и темнеет до 80% — эффект глубины.
+// 1.2 с, изинг 'parallax' (0.7, 0.05, 0.13, 1) — значения из снипета.
+//
+// В оригинале переход собран на Barba.js (сайт превращается в одностраничное
+// приложение: страницы подгружаются скриптом, и все init-функции надо
+// заново запускать и гасить на каждом переходе). У нас сайт многостраничный,
+// поэтому то же движение сделано средствами браузера — межстраничный
+// View Transition: при переходе по ссылке браузер снимает кадр уходящей
+// страницы и анимирует его вместе с новой. Скрипты страниц не меняются.
+// Где не поддерживается (Firefox, старые Safari до 18.2) — обычный переход.
+//
+// Затемнение: в снипете поверх уходящей страницы чёрная плашка с opacity
+// 0.8; здесь то же самое даёт brightness(0.2) на её снимке (цвет × 0.2).
+// Шапка лежит в потоке страницы (absolute, не fixed), поэтому едет вместе
+// со своей страницей — отдельного имени перехода ей не нужно.
+
+// Включение перехода — `@view-transition { navigation: auto; }` — стоит
+// инлайном в <head> каждой страницы, а не здесь: браузер решает, делать ли
+// переход, на первом кадре новой страницы, и правило из main.css к этому
+// моменту читалось не всегда — переход срывался через раз.
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  // по умолчанию снимки смешиваются через plus-lighter (под перекрёстное
+  // затухание) — при наезде страниц там, где они перекрываются, светлело бы
+  mix-blend-mode: normal;
+  animation-duration: 1.2s;
+  animation-timing-function: var(--ease-parallax);
+  animation-fill-mode: both;
+}
+
+::view-transition-old(root) {
+  animation-name: page-leave;
+}
+
+::view-transition-new(root) {
+  animation-name: page-enter;
+}
+
+@keyframes page-leave {
+  from {
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+  to {
+    transform: translateY(-25vh);
+    filter: brightness(0.2);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+// при «уменьшить движение» — мгновенная смена, как в снипете
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

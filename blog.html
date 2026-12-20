@@ -2,6 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <!-- переход между страницами (стили — scss/blocks/_page-transition.scss); правило стоит прямо тут, а не в main.css:
+       браузер решает, делать ли переход, на первом кадре новой страницы, и правило из файла к этому моменту иногда ещё не прочитано -->
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <!-- Превью на GitHub Pages: страницы закрыты от поисковиков.
