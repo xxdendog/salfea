@@ -377,6 +377,23 @@ function initMobileMenu() {
   const rows = Array.from(menu.querySelectorAll('[data-mob-link]'));
   let open = false;
 
+  // «Продукты» раскрывают карточки товаров по нажатию (макет 1111); при
+  // закрытии меню раскрывашка сворачивается — без анимации и уже после
+  // шторки, чтобы не дёргать содержимое, пока панель уезжает
+  const subToggle = menu.querySelector('[data-mob-sub-toggle]');
+  const sub = subToggle && document.getElementById(subToggle.getAttribute('aria-controls'));
+  let subReset = 0;
+  const setSub = (next, instant = false) => {
+    if (!sub) return;
+    subToggle.setAttribute('aria-expanded', String(next));
+    sub.classList.toggle('is--instant', instant);
+    sub.classList.toggle('is--open', next);
+    if (instant) requestAnimationFrame(() => sub.classList.remove('is--instant'));
+  };
+  if (sub) {
+    subToggle.addEventListener('click', () => setSub(subToggle.getAttribute('aria-expanded') !== 'true'));
+  }
+
   const setOpen = (next) => {
     if (next === open) return;
     open = next;
@@ -385,8 +402,12 @@ function initMobileMenu() {
     menu.setAttribute('aria-hidden', String(!open));
     if (burger) (open ? burger.open : burger.close)();
 
+    clearTimeout(subReset);
     if (open) {
       lenis.stop();
+      // фото в карточках «Продуктов» ленивые, а в свёрнутом блоке браузер
+      // считает их невидимыми и не грузит — к раскрытию их бы ещё не было
+      if (sub) sub.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
       // панель раскрывается справа налево, содержимое приходит справа
       // из прозрачности — все строки разом, без очереди (18.12.2026)
       gsap.fromTo(rows,
@@ -396,6 +417,7 @@ function initMobileMenu() {
       lenis.start();
       gsap.killTweensOf(rows);
       gsap.set(rows, { clearProps: 'all' });
+      subReset = setTimeout(() => setSub(false, true), 800); // шторка — 0.8 с
     }
   };
 
@@ -731,7 +753,7 @@ function initCounters(group) {
   const flows = Array.from(group.querySelectorAll('[data-count]'));
   if (!flows.length) return;
 
-  let fired = false;
+  const fired = new Set(); // запущенные — им значение ставится заново, если компонент определился позже
 
   const setup = (el) => {
     const digits = Number(el.dataset.digits || 0);
@@ -764,12 +786,9 @@ function initCounters(group) {
     else el.textContent = String(value);
   };
 
-  // карточки трогаются одна за другой, иначе всё проскакивает разом
-  const run = () => {
-    fired = true;
-    flows.forEach((el, i) => {
-      gsap.delayedCall(i * 0.18, () => setValue(el, parseFloat(el.dataset.count)));
-    });
+  const fire = (el, delay = 0) => {
+    fired.add(el);
+    gsap.delayedCall(delay, () => setValue(el, parseFloat(el.dataset.count)));
   };
 
   flows.forEach(setup);
@@ -777,15 +796,29 @@ function initCounters(group) {
   if (window.customElements && !customElements.get('number-flow')) {
     customElements.whenDefined('number-flow').then(() => {
       flows.forEach(setup);
-      if (fired) run();
+      fired.forEach((el) => setValue(el, parseFloat(el.dataset.count)));
     });
+  }
+
+  // На телефоне колонки полосы стоят друг под другом, и общий запуск крутил
+  // нижние цифры ещё за экраном — там каждая стартует сама, входя в кадр
+  // (заказчик 20.12.2026). На компьютере полоса видна целиком: общий
+  // запуск, карточки трогаются одна за другой, иначе всё проскакивает разом.
+  if (window.matchMedia('(max-width: 991px)').matches) {
+    flows.forEach((el) => ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => fire(el)
+    }));
+    return;
   }
 
   ScrollTrigger.create({
     trigger: group,
     start: 'top 80%',
     once: true,
-    onEnter: run
+    onEnter: () => flows.forEach((el, i) => fire(el, i * 0.18))
   });
 }
 

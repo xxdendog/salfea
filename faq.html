@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=4b951868">
+  <link rel="stylesheet" href="css/main.css?v=e8a6f874">
 
   <!-- Микроразметка: вопросы и ответы + хлебные крошки -->
   <script type="application/ld+json">
@@ -123,6 +123,7 @@
   <svg class="icon-sprite" aria-hidden="true">
     <symbol id="i-call" viewBox="0 0 24 24"><path fill="currentColor" d="M19.95 21q-3.125 0-6.175-1.363-3.05-1.362-5.55-3.862T4.363 10.225Q3 7.175 3 4.05q0-.45.3-.75t.75-.3H8.1q.35 0 .625.238.275.237.325.562l.65 3.5q.05.4-.25.687L6.975 10.9q1.05 1.8 2.638 3.375Q11.2 15.85 13.1 16.9l2.35-2.35q.15-.15.388-.225.237-.075.462-.025l3.45.7q.35.075.6.337.25.263.25.613v4.05q0 .45-.3.75t-.75.3Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M18 18H6V16H14.6L5 6.4L6.4 5L16 14.6V6H18V18Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-arrow-left" viewBox="0 0 21 17"><path fill="currentColor" d="M7.74 16.74L0.0 8.37L7.74 0.0L9.54 1.65L4.38 7.14H20.73V9.57H4.38L9.54 15.06L7.74 16.74Z"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 21 17"><path fill="currentColor" d="M12.99 16.74L11.19 15.06L16.35 9.57H0.0V7.14H16.35L11.19 1.65L12.99 0.0L20.73 8.37L12.99 16.74Z"/></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 24 24"><path fill="currentColor" d="M11 20V7.825l-5.6 5.6L4 12l8-8 8 8-1.4 1.425-5.6-5.6V20Z"/></symbol>
@@ -198,24 +199,28 @@
         <nav class="mob-menu__nav">
           <a href="index.html" data-mob-link>Главная</a>
           <div class="mob-menu__group" data-mob-link>
-            <!-- «Продукты» и сразу под ними выбор товаров (макет меню 776767) -->
-            <a class="mob-menu__item" href="product.html">Продукты</a>
-            <ul class="mob-menu__cards">
-              <li>
-                <a class="mob-menu__card is--cellu" href="product.html">
-                  <img class="mob-menu__card-img" src="assets/images/hit-cellu.webp" alt="" loading="lazy">
-                  <span class="mob-menu__card-label">Из целлюлозы</span>
-                  <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
-                </a>
-              </li>
-              <li>
-                <a class="mob-menu__card is--micro" href="product.html">
-                  <img class="mob-menu__card-img" src="assets/images/hit-micro.webp" alt="" loading="lazy">
-                  <span class="mob-menu__card-label">Из микрофибры</span>
-                  <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
-                </a>
-              </li>
-            </ul>
+            <!-- «Продукты» раскрывают выбор товаров по нажатию (макет 1111, 20.12.2026) -->
+            <button class="mob-menu__item mob-menu__toggle" type="button" data-mob-sub-toggle aria-expanded="false" aria-controls="mob-sub-products">Продукты<svg class="mob-menu__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+            <div class="mob-menu__sub" id="mob-sub-products">
+              <div class="mob-menu__sub-inner">
+                <ul class="mob-menu__cards">
+                  <li>
+                    <a class="mob-menu__card is--cellu" href="product.html">
+                      <img class="mob-menu__card-img" src="assets/images/hit-cellu.webp" alt="" loading="lazy">
+                      <span class="mob-menu__card-label">Из целлюлозы</span>
+                      <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mob-menu__card is--micro" href="product.html">
+                      <img class="mob-menu__card-img" src="assets/images/hit-micro.webp" alt="" loading="lazy">
+                      <span class="mob-menu__card-label">Из микрофибры</span>
+                      <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
           <a href="index.html#production" data-mob-link>Производство</a>
           <a href="faq.html" data-mob-link aria-current="page">FAQ</a>
@@ -487,7 +492,7 @@
   <script src="js/vendor/SplitText.min.js" defer></script>
   <script src="js/vendor/CustomEase.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
-  <script src="js/main.js?v=5492fcb9" defer></script>
+  <script src="js/main.js?v=686d7937" defer></script>
   <!-- Плашка про cookie (общая для всех страниц): initCookieBanner, _cookie.scss -->
   <div class="cookie" data-cookie role="region" aria-label="Cookie">
     <p class="cookie__text">Мы используем cookie, чтобы сайт работал удобнее. Подробнее&nbsp;— в&nbsp;<a href="privacy.html">политике конфиденциальности</a>.</p>

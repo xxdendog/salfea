@@ -106,15 +106,76 @@
 }
 
 // ---------------------------------------------- «Продукты»: выбор товаров
-// Макет меню 776767 (18.12.2026): под «Продуктами» сразу две карточки
-// товаров 175x172 с зазором 12 — без раскрывашки и стрелки; от строки
+// Макет 1111 (20.12.2026): «Продукты» — раскрывашка с шевроном, по нажатию
+// под ними открываются две карточки товаров 175x172 с зазором 12; от строки
 // «Продукты» до карточек 28, от карточек до «Производства» 28 (20 + общий
-// зазор пунктов 8). Карточки появляются вместе со строками меню.
+// зазор пунктов 8). В закрытом виде «Производство» идёт сразу следом, с тем
+// же шагом 52, что и остальные пункты. Открыто/закрыто — initMobileMenu.
+// (селектор через nav — перебить display: block общего правила пунктов)
+.mob-menu__nav .mob-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// По макету видимый шеврон 17x11 в 9 от слова, центр на 8 ниже центра
+// строки; у иконки в спрайте поля по 5 из 24 — отсюда коробка 28 и зазор 3.
+// Открыто — разворачивается остриём вверх.
+.mob-menu__chevron {
+  flex-shrink: 0;
+  width: 28rem;
+  height: 28rem;
+  transform: translateY(8rem);
+  transition: transform 0.6s var(--ease-main);
+}
+
+.mob-menu__toggle[aria-expanded='true'] .mob-menu__chevron {
+  transform: translateY(8rem) rotate(180deg);
+}
+
+// Раскрытие высотой: строка сетки 0fr → 1fr (высоту считать не нужно).
+// Отступы карточек лежат внутри обёртки с overflow: hidden — иначе паддинг
+// не дал бы блоку схлопнуться в ноль.
+.mob-menu__sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-main);
+
+  &.is--open {
+    grid-template-rows: 1fr;
+  }
+
+  // сброс при закрытии меню — без анимации (initMobileMenu)
+  &.is--instant,
+  &.is--instant .mob-menu__cards {
+    transition: none;
+  }
+}
+
+.mob-menu__sub-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .mob-menu__cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12rem;
   padding: 28rem 0 20rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+
+  .is--open & {
+    opacity: 1;
+    transition-delay: 0.1s;
+  }
 }
 
 // Карточка: градиент по диагонали (цвета сняты с макета), подпись 14 в 16/12

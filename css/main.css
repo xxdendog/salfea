@@ -1166,11 +1166,59 @@ html.lenis body {
   color: #fff;
 }
 
+.mob-menu__nav .mob-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mob-menu__chevron {
+  flex-shrink: 0;
+  width: 28rem;
+  height: 28rem;
+  transform: translateY(8rem);
+  transition: transform 0.6s var(--ease-main);
+}
+
+.mob-menu__toggle[aria-expanded=true] .mob-menu__chevron {
+  transform: translateY(8rem) rotate(180deg);
+}
+
+.mob-menu__sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-main);
+}
+.mob-menu__sub.is--open {
+  grid-template-rows: 1fr;
+}
+.mob-menu__sub.is--instant, .mob-menu__sub.is--instant .mob-menu__cards {
+  transition: none;
+}
+
+.mob-menu__sub-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .mob-menu__cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12rem;
   padding: 28rem 0 20rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.is--open .mob-menu__cards {
+  opacity: 1;
+  transition-delay: 0.1s;
 }
 
 .mob-menu__card {
@@ -2164,6 +2212,7 @@ html.lenis body {
   }
   .footer-address {
     max-width: none;
+    margin-top: 16rem;
   }
   .footer-requisites {
     display: none;
@@ -3559,7 +3608,7 @@ html.lenis body {
   .features--main .features-pics img {
     display: block;
     width: 100%;
-    aspect-ratio: 362/196.576;
+    aspect-ratio: 362/240;
     object-fit: cover;
     border-radius: 4rem;
   }
