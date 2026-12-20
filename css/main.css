@@ -1770,6 +1770,10 @@ html.lenis body {
   color: #000;
 }
 
+.faq.is--page {
+  padding-top: 160rem;
+}
+
 .faq-inner {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1901,6 +1905,9 @@ html.lenis body {
 @media (max-width: 991px) {
   .faq {
     padding: 56rem 0;
+  }
+  .faq.is--page {
+    padding-top: 104rem;
   }
   .faq-inner {
     display: flex;

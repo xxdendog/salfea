@@ -11,6 +11,12 @@
   color: #000;
 }
 
+// Отдельная страница faq.html: шапка светлая и лежит поверх (104 с линией),
+// до блока ещё 56 — как у ленты блога
+.faq.is--page {
+  padding-top: 160rem;
+}
+
 .faq-inner {
   display: grid;
   grid-template-columns: repeat($columns, minmax(0, 1fr));
@@ -104,6 +110,10 @@
 @include tablet {
   .faq {
     padding: 56rem 0;
+  }
+
+  .faq.is--page {
+    padding-top: 104rem;
   }
 
   .faq-inner {
