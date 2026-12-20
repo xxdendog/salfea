@@ -4821,6 +4821,17 @@ html.lenis body {
   width: 771rem;
 }
 
+.p-hero.is--micro .p-hero__roll.is--back {
+  left: 503.8rem;
+  top: 119rem;
+  width: 802.4rem;
+}
+.p-hero.is--micro .p-hero__roll.is--front {
+  left: 855.9rem;
+  top: max(181rem, 100% - 751.1rem);
+  width: 563.2rem;
+}
+
 .p-hero__inner {
   position: relative;
   z-index: 1;
@@ -5159,6 +5170,12 @@ html.lenis body {
 .p-options__bg.is--red {
   background: linear-gradient(180deg, #580200 0%, #ae0b04 100%);
 }
+.p-options__bg.is--grey {
+  background: linear-gradient(180deg, #010101 0%, #666 100%);
+}
+.p-options__bg.is--pink {
+  background: linear-gradient(180deg, #b80c5e 0%, #f5509c 50%, #fee8f4 100%);
+}
 
 .p-options__mark {
   position: absolute;
@@ -5262,6 +5279,12 @@ html.lenis body {
 }
 .p-swatch.is--red {
   background-color: #be2222;
+}
+.p-swatch.is--grey {
+  background-color: #373737;
+}
+.p-swatch.is--pink {
+  background-color: #ea2c86;
 }
 .p-swatch::after {
   content: "";
@@ -5544,6 +5567,16 @@ html.lenis body {
     left: 3rem;
     top: 506.83rem;
     width: 320.38rem;
+  }
+  .p-hero.is--micro .p-hero__roll.is--back {
+    left: -68.6rem;
+    top: 458.9rem;
+    width: 401.2rem;
+  }
+  .p-hero.is--micro .p-hero__roll.is--front {
+    left: 107.5rem;
+    top: max(489.9rem, 100% - 375.4rem);
+    width: 281.6rem;
   }
   .p-hero__inner {
     justify-content: flex-start;

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- переход между страницами (стили — scss/blocks/_page-transition.scss); правило стоит прямо тут, а не в main.css:
+       браузер решает, делать ли переход, на первом кадре новой страницы, и правило из файла к этому моменту иногда ещё не прочитано -->
+  <style>@view-transition { navigation: auto; }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <!-- Превью на GitHub Pages: страницы закрыты от поисковиков.
+       TODO: удалить эту строку при запуске на боевом домене. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Салфетки из микрофибры в рулоне — Salfea</title>
+  <meta name="description" content="Многоразовые салфетки из микрофибры в рулоне оптом от производителя Salfea: размер листа, плотность, цвет и упаковка под ваш заказ. Поставки от 1 фуры.">
+  <!-- TODO: при запуске на домене заменить адрес превью (https://xxdendog.github.io/salfea/) и canonical на боевой -->
+  <link rel="canonical" href="https://salfea.com/microfiber.html">
+
+  <!-- Превью ссылки в мессенджерах и соцсетях (картинка 1200x630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Salfea">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Салфетки из микрофибры в рулоне — Salfea">
+  <meta property="og:description" content="Многоразовые салфетки из микрофибры в рулоне оптом от производителя Salfea: размер листа, плотность, цвет и упаковка под ваш заказ. Поставки от 1 фуры.">
+  <meta property="og:url" content="https://xxdendog.github.io/salfea/microfiber.html">
+  <meta property="og:image" content="https://xxdendog.github.io/salfea/assets/images/og-microfiber.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Иконки: ico — Яндекс и старые браузеры, svg — современные вкладки,
+       apple-touch — ярлык на экране iPhone, manifest — Android -->
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/main.css?v=4daf91a2">
+</head>
+<body class="page-product page-micro">
+
+
+  <!--
+    Спрайт иконок: вставляются через <svg><use href="#i-..."></use></svg>,
+    цвет наследуется от текста (fill="currentColor").
+  -->
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-call" viewBox="0 0 24 24"><path fill="currentColor" d="M19.95 21q-3.125 0-6.175-1.363-3.05-1.362-5.55-3.862T4.363 10.225Q3 7.175 3 4.05q0-.45.3-.75t.75-.3H8.1q.35 0 .625.238.275.237.325.562l.65 3.5q.05.4-.25.687L6.975 10.9q1.05 1.8 2.638 3.375Q11.2 15.85 13.1 16.9l2.35-2.35q.15-.15.388-.225.237-.075.462-.025l3.45.7q.35.075.6.337.25.263.25.613v4.05q0 .45-.3.75t-.75.3Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M18 18H6V16H14.6L5 6.4L6.4 5L16 14.6V6H18V18Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 21 17"><path fill="currentColor" d="M7.74 16.74L0.0 8.37L7.74 0.0L9.54 1.65L4.38 7.14H20.73V9.57H4.38L9.54 15.06L7.74 16.74Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 21 17"><path fill="currentColor" d="M12.99 16.74L11.19 15.06L16.35 9.57H0.0V7.14H16.35L11.19 1.65L12.99 0.0L20.73 8.37L12.99 16.74Z"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path fill="currentColor" d="M11 20V7.825l-5.6 5.6L4 12l8-8 8 8-1.4 1.425-5.6-5.6V20Z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12q-1.65 0-2.825-1.175Q8 9.65 8 8q0-1.65 1.175-2.825Q10.35 4 12 4q1.65 0 2.825 1.175Q16 6.35 16 8q0 1.65-1.175 2.825Q13.65 12 12 12Zm-8 8v-2.8q0-.85.438-1.563.437-.712 1.162-1.087 1.55-.775 3.15-1.163Q10.35 13 12 13t3.25.387q1.6.388 3.15 1.163.725.375 1.163 1.087.437.713.437 1.563V20Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20q-.825 0-1.412-.587Q2 18.825 2 18V6q0-.825.588-1.412Q3.175 4 4 4h16q.825 0 1.413.588Q22 5.175 22 6v12q0 .825-.587 1.413Q20.825 20 20 20Zm8-7 8-5V6l-8 5-8-5v2Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path fill="currentColor" d="M6 14h8v-2H6v2Zm0-3h12V9H6v2Zm0-3h12V6H6v2ZM2 22V4q0-.825.588-1.413Q3.175 2 4 2h16q.825 0 1.413.587Q22 3.175 22 4v12q0 .825-.587 1.413Q20.825 18 20 18H6l-4 4Z"/></symbol>
+    <symbol id="i-call-40" viewBox="0 0 40 40"><path fill="currentColor" d="M 32.34 34.17 C 29.32 34.17 26.24 33.43 23.09 31.94 C 19.94 30.46 17.02 28.37 14.32 25.67 C 11.63 22.97 9.54 20.05 8.06 16.9 C 6.57 13.76 5.83 10.68 5.83 7.66 C 5.83 7.14 6.01 6.7 6.35 6.36 C 6.7 6.01 7.13 5.83 7.65 5.83 H 12.63 C 13.06 5.83 13.43 5.97 13.73 6.25 C 14.04 6.53 14.25 6.89 14.36 7.33 L 15.34 11.94 C 15.4 12.37 15.39 12.75 15.3 13.08 C 15.21 13.42 15.04 13.69 14.8 13.92 L 10.9 17.72 C 11.6 18.95 12.36 20.1 13.18 21.16 C 13.99 22.22 14.88 23.23 15.83 24.17 C 16.82 25.19 17.88 26.12 19.01 26.97 C 20.13 27.81 21.34 28.59 22.63 29.3 L 26.4 25.44 C 26.67 25.15 26.98 24.95 27.33 24.84 C 27.69 24.74 28.05 24.71 28.44 24.77 L 32.68 25.67 C 33.11 25.78 33.47 26 33.75 26.34 C 34.03 26.68 34.17 27.07 34.17 27.5 V 32.35 C 34.17 32.87 33.99 33.3 33.64 33.65 C 33.3 33.99 32.86 34.17 32.34 34.17 Z M 9.87 15.79 L 13.16 12.62 C 13.2 12.58 13.24 12.52 13.25 12.44 C 13.27 12.37 13.27 12.3 13.25 12.23 L 12.41 8.18 C 12.39 8.1 12.36 8.03 12.3 7.99 C 12.24 7.95 12.17 7.93 12.09 7.93 H 8.16 C 8.1 7.93 8.04 7.95 8 7.99 C 7.96 8.03 7.94 8.09 7.94 8.15 C 7.98 9.3 8.16 10.51 8.48 11.77 C 8.8 13.04 9.27 14.38 9.87 15.79 Z M 24.6 30.29 C 25.73 30.84 26.95 31.26 28.25 31.56 C 29.55 31.86 30.75 32.03 31.85 32.07 C 31.91 32.07 31.97 32.04 32.01 32 C 32.05 31.96 32.07 31.91 32.07 31.84 V 27.95 C 32.07 27.86 32.05 27.79 32.01 27.73 C 31.97 27.68 31.9 27.64 31.82 27.63 L 28.13 26.87 C 28.07 26.85 28.01 26.86 27.96 26.87 C 27.91 26.89 27.86 26.92 27.81 26.97 L 24.6 30.29 Z"/></symbol>
+    <symbol id="i-mail-40" viewBox="0 0 40 40"><path fill="currentColor" d="M 20 2.66 L 34.82 11.5 C 35.17 11.71 35.43 11.99 35.59 12.34 C 35.75 12.69 35.83 13.04 35.83 13.4 V 31.56 C 35.83 32.28 35.58 32.89 35.07 33.4 C 34.56 33.91 33.94 34.17 33.23 34.17 H 6.77 C 6.06 34.17 5.44 33.91 4.93 33.4 C 4.42 32.89 4.17 32.28 4.17 31.56 V 13.4 C 4.17 13.04 4.25 12.69 4.42 12.34 C 4.58 11.99 4.84 11.71 5.18 11.5 L 20 2.66 Z M 20 21.08 L 33.48 13.11 L 20 5.04 L 6.51 13.11 L 20 21.08 Z M 20 23.46 L 6.26 15.32 V 31.56 C 6.26 31.71 6.31 31.83 6.4 31.93 C 6.5 32.02 6.62 32.07 6.77 32.07 H 33.23 C 33.38 32.07 33.5 32.02 33.59 31.93 C 33.69 31.83 33.74 31.71 33.74 31.56 V 15.32 L 20 23.46 Z"/></symbol>
+        <symbol id="i-snowflake" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 2L12 22M3.34 7L20.66 17M3.34 17L20.66 7M15.9 9.75L16.92 6.93M15.9 9.75L18.85 10.27M18.75 8.1L19.47 6.13M18.75 8.1L20.82 8.46M12 7.5L10.07 5.2M12 7.5L13.93 5.2M12 4.2L10.65 2.59M12 4.2L13.35 2.59M8.1 9.75L5.15 10.27M8.1 9.75L7.08 6.93M5.25 8.1L3.18 8.46M5.25 8.1L4.53 6.13M8.1 14.25L7.08 17.07M8.1 14.25L5.15 13.73M5.25 15.9L4.53 17.87M5.25 15.9L3.18 15.54M12 16.5L13.93 18.8M12 16.5L10.07 18.8M12 19.8L13.35 21.41M12 19.8L10.65 21.41M15.9 14.25L18.85 13.73M15.9 14.25L16.92 17.07M18.75 15.9L20.82 15.54M18.75 15.9L19.47 17.87"/></symbol>
+  </svg>
+
+      <header class="header">
+        <div class="container">
+          <div class="header-inner">
+            <a href="index.html" class="header-logo" aria-label="Salfea — на главную">
+              <img src="assets/images/logo.svg" alt="Salfea">
+            </a>
+            <nav class="header-nav">
+              <a href="index.html" data-underline-link>Главная</a>
+              <button class="nav-link" type="button" data-dropdown-toggle="closed">
+                <span class="nav-link__label" data-underline-link>Продукты</span>
+              </button>
+              <a href="index.html#production" data-underline-link>Производство</a>
+              <a href="faq.html" data-underline-link>FAQ</a>
+              <a href="blog.html" data-underline-link>Блог</a>
+            </nav>
+            <div class="header-actions">
+              <a href="#" class="header-contact" data-modal-open="#modal-contacts">
+                <span class="header-contact__icon is--ghost" aria-hidden="true"><svg><use href="#i-call"></use></svg></span>
+              <span class="header-contact__label">Связаться</span>
+              <span class="header-contact__icon" aria-hidden="true"><svg><use href="#i-call"></use></svg></span>
+            </a>
+              <button class="burger" type="button" data-mob-toggle
+                aria-label="Меню" aria-expanded="false" aria-controls="mob-menu">
+                <span class="burger__line" aria-hidden="true"></span>
+                <span class="burger__line" aria-hidden="true"></span>
+                <span class="burger__line" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+</div>
+
+        <!-- Выпадающее меню «Продукты» (osmo Multilevel Navigation) -->
+        <div class="nav-dropdown" data-dropdown-panel aria-hidden="true">
+          <div class="nav-dropdown__inner">
+            <div class="container">
+            <ul class="nav-dropdown__list">
+              <li>
+                <a class="nav-dropdown__card is--cellu" href="product.html">
+                  <span class="nav-dropdown__label">Из целлюлозы</span>
+                  <img class="nav-dropdown__img" src="assets/images/hit-cellu.webp" alt="Многоразовые безворсовые салфетки в рулоне" loading="lazy">
+                  <span class="nav-dropdown__arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-dropdown__card is--micro" href="microfiber.html">
+                  <span class="nav-dropdown__label">Из микрофибры</span>
+                  <img class="nav-dropdown__img" src="assets/images/hit-micro.webp" alt="Салфетки из микрофибры в рулоне" loading="lazy">
+                  <span class="nav-dropdown__arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
+                </a>
+              </li>
+              <li>
+                <span class="nav-dropdown__card is--brand">
+                  <img class="nav-dropdown__brand-img" src="assets/images/nav-card-brand.webp" alt="Salfea" loading="lazy">
+                </span>
+              </li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      <!-- Мобильное меню: во весь экран, открывается бургером в шапке.
+           На десктопе скрыто, пункты дублируют шапку. -->
+      <div class="mob-menu" id="mob-menu" data-mob-menu data-lenis-prevent aria-hidden="true">
+        <nav class="mob-menu__nav">
+          <a href="index.html" data-mob-link>Главная</a>
+          <div class="mob-menu__group" data-mob-link>
+            <!-- «Продукты» раскрывают выбор товаров по нажатию (макет 1111, 20.12.2026) -->
+            <button class="mob-menu__item mob-menu__toggle" type="button" data-mob-sub-toggle aria-expanded="false" aria-controls="mob-sub-products" aria-current="page">Продукты<svg class="mob-menu__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+            <div class="mob-menu__sub" id="mob-sub-products">
+              <div class="mob-menu__sub-inner">
+                <ul class="mob-menu__cards">
+                  <li>
+                    <a class="mob-menu__card is--cellu" href="product.html">
+                      <img class="mob-menu__card-img" src="assets/images/hit-cellu.webp" alt="" loading="lazy">
+                      <span class="mob-menu__card-label">Из целлюлозы</span>
+                      <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="mob-menu__card is--micro" href="microfiber.html">
+                      <img class="mob-menu__card-img" src="assets/images/hit-micro.webp" alt="" loading="lazy">
+                      <span class="mob-menu__card-label">Из микрофибры</span>
+                      <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <a href="index.html#production" data-mob-link>Производство</a>
+          <a href="faq.html" data-mob-link>FAQ</a>
+          <a href="blog.html" data-mob-link>Блог</a>
+        </nav>
+        <div class="mob-menu__foot" data-mob-link>
+          <p class="mob-menu__label">Контакты:</p>
+          <a class="mob-menu__contact" href="tel:+375447703000">+375 (44) 770-30-00</a>
+          <a class="mob-menu__contact" href="mailto:groupcorvette@gmail.com">groupcorvette@gmail.com</a>
+          <div class="mob-menu__messengers">
+            <a href="https://t.me/+375447703000" target="_blank" rel="noopener">
+              <img src="assets/images/icon-telegram.svg" alt="" width="20" height="20">Telegram
+            </a>
+            <a href="https://wa.me/375447703000" target="_blank" rel="noopener">
+              <img src="assets/images/icon-whatsapp.svg" alt="" width="20" height="20">WhatsApp
+            </a>
+            <a href="viber://chat?number=%2B375447703000">
+              <img src="assets/images/icon-viber.svg" alt="" width="20" height="20">Viber
+            </a>
+          </div>
+        </div>
+      </div>
+
+        
+      </header>
+
+
+  <!-- 1. Первый экран продукта (макет «1», 20.12.2026): сзади рулон в этикетке,
+       спереди белый размотанный -->
+  <section class="p-hero is--micro">
+    <div class="p-hero__rolls" aria-hidden="true">
+      <img class="p-hero__roll is--back" src="assets/images/m-roll-pack.webp" alt="" fetchpriority="high">
+      <img class="p-hero__roll is--front" src="assets/images/m-roll-white.webp" alt="" fetchpriority="high">
+    </div>
+    <div class="p-hero__inner container">
+      <p class="sec-label is--xl">Поставки от&nbsp;1-й фуры</p>
+      <h1 class="sec-title is--xl p-hero__title">Многоразовые <br>салфетки в&nbsp;рулоне <span class="sec-title__muted">из&nbsp;микрофибры</span></h1>
+      <p class="p-hero__desc">Салфетки из&nbsp;микрофибры оптом от&nbsp;производителя. Высоту рулона, шаг перфорации, количество листов и&nbsp;упаковку меняем под&nbsp;задачу.</p>
+      <div class="p-hero__buttons btn-row">
+        <a href="#" class="btn-calc" data-modal-open="#modal-callback">
+          <span class="btn-calc__bubble"><svg><use href="#i-call"></use></svg></span>
+          <span class="btn-calc__pill"><span class="only-desktop">Узнать цену</span><span class="only-mobile">Рассчитать</span></span>
+          <span class="btn-calc__bubble is--duplicate"><svg><use href="#i-call"></use></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Карточка товара: галерея и характеристики -->
+  <section class="p-card" id="products">
+    <div class="p-card__inner container">
+      <div class="p-gallery" data-gallery>
+        <div class="p-gallery__stage">
+          <div class="p-gallery__slides">
+            <div class="p-gallery__slide" data-gallery-slide><div class="p-gallery__slide-inner" data-gallery-inner><img class="p-gallery__img" src="assets/images/m-gal-grey.webp" alt="Серые салфетки из микрофибры в рулоне"></div></div>
+            <div class="p-gallery__slide" data-gallery-slide><div class="p-gallery__slide-inner" data-gallery-inner><img class="p-gallery__img" src="assets/images/m-gal-white.webp" alt="Белые салфетки из микрофибры в рулоне" loading="lazy"></div></div>
+            <div class="p-gallery__slide" data-gallery-slide><div class="p-gallery__slide-inner" data-gallery-inner><img class="p-gallery__img" src="assets/images/m-gal-pink.webp" alt="Розовые салфетки из микрофибры в рулоне" loading="lazy"></div></div>
+            <div class="p-gallery__slide" data-gallery-slide><div class="p-gallery__slide-inner" data-gallery-inner><img class="p-gallery__img" src="assets/images/m-gal-pack.webp" alt="Рулон салфеток из микрофибры Salfea в этикетке" loading="lazy"></div></div>
+          </div>
+          <button class="p-gallery__arrow is--prev" type="button" aria-label="Предыдущее фото" data-gallery-prev>
+            <svg aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+          </button>
+          <button class="p-gallery__arrow is--next" type="button" aria-label="Следующее фото" data-gallery-next>
+            <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </div>
+        <div class="p-gallery__thumbs">
+          <button class="p-gallery__thumb is--active" type="button" aria-label="Фото 1" data-gallery-thumb><img src="assets/images/m-gal-grey.webp" alt="" loading="lazy"></button>
+          <button class="p-gallery__thumb" type="button" aria-label="Фото 2" data-gallery-thumb><img src="assets/images/m-gal-white.webp" alt="" loading="lazy"></button>
+          <button class="p-gallery__thumb" type="button" aria-label="Фото 3" data-gallery-thumb><img src="assets/images/m-gal-pink.webp" alt="" loading="lazy"></button>
+          <button class="p-gallery__thumb" type="button" aria-label="Фото 4" data-gallery-thumb><img src="assets/images/m-gal-pack.webp" alt="" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="p-info">
+        <p class="p-info__label">Под заказ</p>
+        <h2 class="p-info__title">Многоразовые салфетки <br>из&nbsp;микрофибры <span class="sec-title__muted">от&nbsp;производителя</span></h2>
+        <p class="p-info__desc">Цена зависит от&nbsp;размера салфетки и&nbsp;количества штук в&nbsp;рулоне, а&nbsp;также от&nbsp;объёма поставки. Позвоните или оставьте заявку. Вышлем вам образцы и&nbsp;рассчитаем стоимость.</p>
+        <div class="p-info__buttons btn-row">
+          <a href="#" class="btn-calc is--blue" data-modal-open="#modal-callback">
+            <span class="btn-calc__bubble"><svg><use href="#i-call"></use></svg></span>
+            <span class="btn-calc__pill">Рассчитать</span>
+            <span class="btn-calc__bubble is--duplicate"><svg><use href="#i-call"></use></svg></span>
+          </a>
+        </div>
+        <!-- Характеристики — типовые для трикотажной микрофибры в рулоне
+             (бытовые и клининговые салфетки, 20.12.2026).
+             TODO: сверить с технологом -->
+        <dl class="p-specs">
+          <div class="p-specs__row"><dt>Состав</dt><dd>Полиэстер 80%, полиамид 20%</dd></div>
+          <div class="p-specs__row"><dt>Материал</dt><dd>Трикотажная микрофибра, мелкая петля</dd></div>
+          <div class="p-specs__row"><dt>Размер</dt><dd>Лист от&nbsp;20×20 до&nbsp;30×30&nbsp;см</dd></div>
+          <div class="p-specs__row"><dt>Плотность</dt><dd>200–300&nbsp;г/м²</dd></div>
+          <div class="p-specs__row"><dt>Цвет</dt><dd>Любой</dd></div>
+          <div class="p-specs__row"><dt>Кол-во, шт</dt><dd>20–50 листов в&nbsp;рулоне</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Можно выбрать характеристики -->
+  <section class="p-options is--light">
+    <!--
+      Слайдер рулонов — та же механика, что на странице целлюлозы
+      (initOptionsSlider). Слайды микрофибры (20.12.2026): серый, в этикетке
+      (по умолчанию), розовый. Фон у каждого свой — градиент и «бабочка»
+      в тон (цвета сняты с присланных заказчиком кадров).
+    -->
+    <div class="p-options__stage" data-options data-slide="1">
+      <div class="p-options__slide" data-opt-slide>
+        <div class="p-options__slide-inner" data-opt-inner>
+          <div class="p-options__bg is--grey" aria-hidden="true"><img class="p-options__mark" src="assets/images/m-options-mark-grey.svg" alt=""></div>
+          <img class="p-options__img" src="assets/images/m-roll-grey.webp" alt="Серый рулон салфеток из микрофибры" loading="lazy">
+        </div>
+      </div>
+      <div class="p-options__slide" data-opt-slide>
+        <div class="p-options__slide-inner" data-opt-inner>
+          <div class="p-options__bg is--blue" aria-hidden="true"><img class="p-options__mark" src="assets/images/p-options-mark.svg" alt=""></div>
+          <img class="p-options__img" src="assets/images/m-roll-pack.webp" alt="Рулон салфеток из микрофибры Salfea в фирменной этикетке" loading="lazy">
+        </div>
+      </div>
+      <div class="p-options__slide" data-opt-slide>
+        <div class="p-options__slide-inner" data-opt-inner>
+          <div class="p-options__bg is--pink" aria-hidden="true"><img class="p-options__mark" src="assets/images/m-options-mark-pink.svg" alt=""></div>
+          <img class="p-options__img" src="assets/images/m-roll-pink.webp" alt="Розовый рулон салфеток из микрофибры" loading="lazy">
+        </div>
+      </div>
+      <div class="p-swatches" role="radiogroup" aria-label="Вариант рулона">
+        <button class="p-swatch is--grey" type="button" role="radio" aria-checked="false" aria-label="Серый" data-opt-switch="0"></button>
+        <button class="p-swatch is--blue is--active" type="button" role="radio" aria-checked="true" aria-label="С этикеткой" data-opt-switch="1"></button>
+        <button class="p-swatch is--pink" type="button" role="radio" aria-checked="false" aria-label="Розовый" data-opt-switch="2"></button>
+      </div>
+    </div>
+    <div class="p-options__inner container">
+      <div class="p-options__main">
+        <p class="sec-label is--xl">Подтверждённый спрос на&nbsp;маркетплейсе</p>
+        <h2 class="sec-title">Можно выбрать <br>характеристики продукта</h2>
+        <p class="p-options__desc">Собираем рулон под&nbsp;ваш канал сбыта: плотность полотна, цвет и&nbsp;рисунок, размер листа и&nbsp;количество салфеток согласуем по&nbsp;спецификации.</p>
+        <div class="p-options__buttons btn-row">
+          <a href="#" class="btn-calc" data-modal-open="#modal-callback">
+            <span class="btn-calc__bubble"><svg><use href="#i-call"></use></svg></span>
+            <span class="btn-calc__pill">Рассчитать</span>
+            <span class="btn-calc__bubble is--duplicate"><svg><use href="#i-call"></use></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="delivery-steps p-options__steps">
+        <div class="delivery-step">
+          <p class="delivery-step__num">01</p>
+          <h3 class="delivery-step__title is--s">Любая <br>плотность</h3>
+          <p class="delivery-step__desc">Подбираем плотность полотна под&nbsp;задачу: от&nbsp;лёгких салфеток до&nbsp;плотных для&nbsp;сложных загрязнений.</p>
+        </div>
+        <div class="delivery-step">
+          <p class="delivery-step__num">02</p>
+          <h3 class="delivery-step__title is--s">Любой цвет<br class="only-desktop"> и<br class="only-mobile"> рисунок</h3>
+          <p class="delivery-step__desc">Вяжем полотно из&nbsp;окрашенной нити нужного цвета, возможно тиснение рисунка или логотипа.</p>
+        </div>
+        <div class="delivery-step">
+          <p class="delivery-step__num">03</p>
+          <h3 class="delivery-step__title is--s">Размеры<br class="only-desktop"> и&nbsp;кол-во<br class="only-mobile"> салфеток</h3>
+          <p class="delivery-step__desc">Размер листа, шаг перфорации и&nbsp;количество салфеток в&nbsp;рулоне&nbsp;— под&nbsp;ваш канал сбыта.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Выгодные условия -->
+  <section class="p-cards">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__main">
+          <p class="sec-label">Приглашаем к&nbsp;сотрудничеству</p>
+          <h2 class="sec-title">Выгодные условия <span class="sec-title__muted">для&nbsp;оптовых партнёров</span></h2>
+        </div>
+        <p class="sec-note">Низкие закупочные цены, стабильное качество от&nbsp;партии к&nbsp;партии и&nbsp;регулярные поставки без&nbsp;посредников.</p>
+      </div>
+      <div class="p-cards__row">
+        <div class="p-cards__col">
+          <div class="p-cards__media"><img src="assets/images/p-benefit-conveyor.webp" alt="Оператор на линии с готовыми рулонами" loading="lazy"></div>
+          <p class="p-cards__label">Лучшая цена</p>
+          <h3 class="p-cards__title">Прямые цены <br>от&nbsp;производителя</h3>
+          <p class="p-cards__desc">Прямые цены производителя без&nbsp;наценок посредников. Больше возможностей для&nbsp;заработка на&nbsp;каждой единице товара.</p>
+        </div>
+        <div class="p-cards__col">
+          <div class="p-cards__media"><img src="assets/images/p-benefit-forklift.webp" alt="Погрузка рулонов на складе" loading="lazy"></div>
+          <p class="p-cards__label">Поставки</p>
+          <h3 class="p-cards__title">Бесперебойные <br>поставки</h3>
+          <p class="p-cards__desc">Собственные производственные мощности для&nbsp;регулярных поставок крупных партий в&nbsp;согласованные сроки.</p>
+        </div>
+        <div class="p-cards__col">
+          <div class="p-cards__media"><img src="assets/images/p-benefit-box.webp" alt="Приёмка коробок с продукцией" loading="lazy"></div>
+          <p class="p-cards__label">Качество</p>
+          <h3 class="p-cards__title">Контроль качества <br>продукции</h3>
+          <p class="p-cards__desc">Контроль производства от&nbsp;полотна до упаковки. Одинаковые характеристики продукции от&nbsp;партии к&nbsp;партии.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Доставка и документы -->
+  <section class="p-halves">
+    <div class="p-half is--delivery">
+      <img class="p-half__bg" src="assets/images/p-delivery-truck.webp" alt="" loading="lazy">
+      <div class="p-half__text">
+        <p class="p-half__label">Доставка</p>
+        <h2 class="p-half__title">Доставка по <span class="sec-title__muted">России и&nbsp;Миру</span></h2>
+        <p class="p-half__desc">Организуем доставку груза любого объёма в&nbsp;удобное для&nbsp;вас время. Гибкие условия для&nbsp;крупных клиентов.</p>
+      </div>
+    </div>
+    <div class="p-half is--docs">
+      <img class="p-half__bg" src="assets/images/p-documents.webp" alt="" loading="lazy">
+      <div class="p-half__text">
+        <p class="p-half__label">Документы</p>
+        <h2 class="p-half__title">Полный пакет <br><span class="p-half__tail">документов</span></h2>
+        <!-- TODO: в макете здесь текст из соседней половины — нужен свой -->
+        <p class="p-half__desc">Готовим полный комплект документов и&nbsp;сертификатов для&nbsp;ввоза и&nbsp;продажи в&nbsp;России и&nbsp;странах ЕАЭС.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Производство под СТМ -->
+  <section class="p-stm is--light" id="stm">
+    <img class="p-stm__bg" src="assets/images/m-stm-bg.webp" alt="" loading="lazy">
+    <div class="p-stm__inner container">
+      <div class="p-stm__main">
+        <p class="sec-label is--xl">Производство под&nbsp;СТМ</p>
+        <h2 class="sec-title">Продукт под&nbsp;вашей <span class="sec-title__muted">торговой маркой</span></h2>
+        <p class="p-stm__desc">Вы получаете готовую производственную базу и&nbsp;можете сосредоточиться на&nbsp;продажах и&nbsp;развитии бренда.</p>
+        <div class="p-stm__buttons btn-row">
+          <a href="#" class="btn-calc" data-modal-open="#modal-callback">
+            <span class="btn-calc__bubble"><svg><use href="#i-call"></use></svg></span>
+            <span class="btn-calc__pill">Рассчитать</span>
+            <span class="btn-calc__bubble is--duplicate"><svg><use href="#i-call"></use></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="p-stm__list">
+        <p class="sec-label is--xl">Что можно изменить:</p>
+        <ul class="arrow-list">
+          <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Название и&nbsp;дизайн продукта</li>
+          <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Цвет салфеток</li>
+          <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Количество и&nbsp;размер листов</li>
+          <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Плотность материала</li>
+          <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Этикетку и&nbsp;групповую упаковку</li>
+          <li><svg aria-hidden="true"><use href="#i-arrow"></use></svg>Штрихкоды и&nbsp;маркировку</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Приглашаем к сотрудничеству -->
+  <section class="p-cards">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-head__main">
+          <p class="sec-label">Успей стать нашим партнёром!</p>
+          <h2 class="sec-title">Приглашаем <span class="sec-title__muted">к&nbsp;сотрудничеству</span></h2>
+        </div>
+        <p class="sec-note">Низкие закупочные цены, стабильное качество от&nbsp;партии к&nbsp;партии и&nbsp;регулярные поставки без&nbsp;посредников.</p>
+      </div>
+      <div class="p-cards__row">
+        <div class="p-cards__col">
+          <div class="p-cards__media"><img src="assets/images/p-partner-retail.webp" alt="Покупательница выбирает салфетки Salfea в магазине" loading="lazy"></div>
+          <p class="p-cards__label">Розничная торговля</p>
+          <h3 class="p-cards__title">Торговые сети <br>и&nbsp;маркетплейсы</h3>
+          <p class="p-cards__desc">Готовая продукция для&nbsp;розничных и&nbsp;онлайн-продаж. Адаптация ассортимента и&nbsp;упаковки под&nbsp;ваш канал сбыта.</p>
+        </div>
+        <div class="p-cards__col">
+          <div class="p-cards__media"><img src="assets/images/p-partner-trucks.webp" alt="Грузовики на трассе" loading="lazy"></div>
+          <p class="p-cards__label">Оптовая торговля</p>
+          <h3 class="p-cards__title">Дистрибьюторы <br>и&nbsp;оптовые компании</h3>
+          <p class="p-cards__desc">Крупнооптовые поставки напрямую от&nbsp;производителя с&nbsp;индивидуальными условиями сотрудничества.</p>
+        </div>
+        <div class="p-cards__col">
+          <div class="p-cards__media"><img src="assets/images/p-partner-cleaning.webp" alt="Средства для профессиональной уборки" loading="lazy"></div>
+          <p class="p-cards__label">Профессиональное применение</p>
+          <h3 class="p-cards__title">Клининг, отели <br>и&nbsp;рестораны</h3>
+          <p class="p-cards__desc">Расходные материалы для&nbsp;ежедневной профессиональной уборки с&nbsp;учётом специфики вашего бизнеса.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 8. Форма обратной связи -->
+  <section class="contact is--light" id="contacts" data-parallax="trigger" data-parallax-start="-10" data-parallax-end="10">
+    <div class="contact-bg" aria-hidden="true">
+      <img src="assets/images/contact-pattern.svg" alt="" data-parallax="target" loading="lazy">
+    </div>
+
+    <div class="contact-inner container">
+      <div class="contact-info">
+        <div>
+          <p class="sec-label is--xl">Связаться с&nbsp;компанией</p>
+          <h2 class="sec-title is--xl">Обсудим вашу <span class="sec-title__muted">оптовую закупку</span></h2>
+          <p class="contact-desc">Оставьте номер&nbsp;— мы&nbsp;подготовим предложение по&nbsp;стоимости и&nbsp;срокам поставки.</p>
+        </div>
+        <div class="contact-links">
+          <p class="contact-links__label">Контакты:</p>
+          <a href="tel:+375447703000" data-underline-link>+375 (44) 770-30-00</a>
+          <a href="mailto:groupcorvette@gmail.com" data-underline-link>groupcorvette@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-panel">
+        <!-- Бэкенда нет: initCallbackForm() валидирует и показывает статус -->
+        <form class="callback-form form-flat" id="cf" data-callback novalidate>
+          <div class="form-flat__fields">
+            <div class="callback-form__fields">
+              <div class="form-field">
+                <input class="form-field__input" type="text" id="cf-name" name="name" placeholder="Компания / Имя" autocomplete="organization" required>
+                <svg class="form-field__icon" aria-hidden="true"><use href="#i-person"></use></svg>
+              </div>
+              <div class="form-field">
+                <input class="form-field__input" type="tel" id="cf-phone" name="phone" placeholder="Ваш телефон" autocomplete="tel" required>
+                <svg class="form-field__icon" aria-hidden="true"><use href="#i-call"></use></svg>
+              </div>
+              <div class="form-field">
+                <input class="form-field__input" type="email" id="cf-email" name="email" placeholder="Email" autocomplete="email" required>
+                <svg class="form-field__icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+              </div>
+              <div class="form-field">
+                <textarea class="form-field__input is--textarea" id="cf-message" name="message" placeholder="Ваше сообщение..."></textarea>
+              </div>
+            </div>
+
+            <label class="form-check">
+              <input type="checkbox" name="agree" required>
+              <span class="form-check__box" aria-hidden="true"></span>
+              <span class="form-check__text">Я&nbsp;даю согласие на&nbsp;обработку <a href="consent.html" target="_blank">персональных данных</a></span>
+            </label>
+          </div>
+
+          <div>
+            <p class="callback-form__status" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn-calc is--wide">
+              <span class="btn-calc__pill">
+                <span class="btn-calc__fill" aria-hidden="true"></span>
+                <span class="btn-mask"><span class="btn-text">Отправить сообщение</span></span>
+              </span>
+              <span class="btn-calc__bubble">
+                <span class="btn-calc__bubble-bg" aria-hidden="true"></span>
+                <span class="btn-calc__icons" aria-hidden="true">
+                  <svg><use href="#i-message"></use></svg>
+                  <svg><use href="#i-message"></use></svg>
+                  <svg><use href="#i-message"></use></svg>
+                </span>
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Вопросы -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faq-inner">
+        <div class="faq-info">
+          <p class="faq-label">FAQ</p>
+          <h2 class="faq-title sec-title">Популярные <span class="sec-title__muted">вопросы</span></h2>
+          <p class="faq-note">Не&nbsp;нашли ответ&nbsp;— оставьте заявку, менеджер свяжется с&nbsp;вами в&nbsp;течение рабочего дня.</p>
+        </div>
+        <!-- Тексты ответов — заглушки по содержанию сайта, уточнить у заказчика -->
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-item__head" type="button" aria-expanded="false">
+              <span class="faq-item__num">01</span>
+              <span class="faq-item__q">Какой минимальный заказ?</span>
+              <img src="assets/images/icon-chevron.svg" alt="" width="32" height="32">
+            </button>
+            <div class="faq-item__body">
+              <p>Поставка от&nbsp;полной фуры. Возможность тестовой партии рассматривается индивидуально&nbsp;— оставьте заявку, и&nbsp;менеджер предложит варианты.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__head" type="button" aria-expanded="false">
+              <span class="faq-item__num">02</span>
+              <span class="faq-item__q">Можно ли&nbsp;выпустить товар под&nbsp;нашей торговой маркой?</span>
+              <img src="assets/images/icon-chevron.svg" alt="" width="32" height="32">
+            </button>
+            <div class="faq-item__body">
+              <p>Да, мы&nbsp;производим продукцию под&nbsp;СТМ: название, дизайн, цвет салфеток, этикетка и&nbsp;упаковка согласуются с&nbsp;вами.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__head" type="button" aria-expanded="false">
+              <span class="faq-item__num">03</span>
+              <span class="faq-item__q">Какие документы предоставляются?</span>
+              <img src="assets/images/icon-chevron.svg" alt="" width="32" height="32">
+            </button>
+            <div class="faq-item__body">
+              <p>Полный комплект документов и&nbsp;сертификатов для&nbsp;ввоза и&nbsp;продажи в&nbsp;России и&nbsp;странах ЕАЭС.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__head" type="button" aria-expanded="false">
+              <span class="faq-item__num">04</span>
+              <span class="faq-item__q">Сколько продукции помещается в&nbsp;фуру?</span>
+              <img src="assets/images/icon-chevron.svg" alt="" width="32" height="32">
+            </button>
+            <div class="faq-item__body">
+              <p>Объём зависит от&nbsp;формата рулона и&nbsp;групповой упаковки. Менеджер подготовит точный расчёт под&nbsp;ваш заказ.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-item__head" type="button" aria-expanded="false">
+              <span class="faq-item__num">05</span>
+              <span class="faq-item__q">Как быстро производится заказ?</span>
+              <img src="assets/images/icon-chevron.svg" alt="" width="32" height="32">
+            </button>
+            <div class="faq-item__body">
+              <p>Срок производства и&nbsp;поставки&nbsp;— 1–2&nbsp;недели от&nbsp;производства до&nbsp;вашего склада.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер выезжает параллаксом: osmo Footer Parallax Effect -->
+  <div class="footer-wrap" data-footer-parallax>
+    <div class="footer-wrap__inner" data-footer-parallax-inner>
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-col">
+              <a href="index.html" class="footer-logo" aria-label="Salfea — на главную">
+                <img src="assets/images/logo.svg" alt="Salfea">
+              </a>
+              <p class="footer-address">Кыргызская Республика,<br class="only-mobile"> г.&nbsp;Бишкек, пр.&nbsp;Ч.&nbsp;Айтматова,&nbsp;303<br class="only-mobile"> СЭЗ&nbsp;«Бишкек»</p>
+              <p class="footer-requisites"><span>ИНН: 00108202310549</span><span>ОКПО: 32077369</span></p>
+            </div>
+            <div class="footer-col">
+              <p class="footer-col__title">Разделы:</p>
+              <nav class="footer-nav">
+                <a href="index.html">Главная</a>
+                <a href="index.html#products" aria-current="page">Продукты</a>
+                <a href="index.html#production">Производство</a>
+                <a href="faq.html">FAQ</a>
+                <a href="blog.html">Блог</a>
+              </nav>
+            </div>
+            <div class="footer-col">
+              <p class="footer-col__title">Контакты:</p>
+              <div class="footer-nav footer-contacts">
+                <a href="tel:+375447703000">+375 (44) 770-30-00</a>
+                <a href="mailto:groupcorvette@gmail.com">groupcorvette@gmail.com</a>
+              </div>
+              <!-- TODO: заменить на реальные ссылки мессенджеров -->
+              <div class="footer-messengers">
+                <a href="https://t.me/+375447703000" target="_blank" rel="noopener">
+                  <img src="assets/images/icon-telegram.svg" alt="" width="20" height="20">Telegram
+                </a>
+                <a href="https://wa.me/375447703000" target="_blank" rel="noopener">
+                  <img src="assets/images/icon-whatsapp.svg" alt="" width="20" height="20">WhatsApp
+                </a>
+                <a href="viber://chat?number=%2B375447703000">
+                  <img src="assets/images/icon-viber.svg" alt="" width="20" height="20">Viber
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <div class="footer-bottom__left">
+              <a href="privacy.html">Политика конфиденциальности</a>
+              <a href="consent.html">Согласие на&nbsp;обработку данных</a>
+            </div>
+            <p class="footer-bottom__right"><span class="only-desktop">© 2027 ОсОО «Корвет Групп»</span><span class="only-mobile">©2027 «Корвет Групп»</span></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <div class="footer-wrap__dark" data-footer-parallax-dark></div>
+  </div>
+
+  <!-- Модалка «Контакты»: чёрная панель справа, открывается кнопками «Связаться» -->
+  <div class="modal" id="modal-contacts">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal-contacts" role="dialog" aria-modal="true" aria-label="Контакты" data-lenis-prevent>
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">
+        <span class="modal__close-line" aria-hidden="true"><i></i></span>
+        <span class="modal__close-line" aria-hidden="true"><i></i></span>
+      </button>
+      <div class="modal-contacts__list">
+        <a class="contact-row" href="tel:+375447703000">
+          <span class="contact-row__icon" aria-hidden="true"><svg><use href="#i-call-40"></use></svg></span>
+          <span class="contact-row__info">
+            <span class="contact-row__value">+375 (44) 770-30-00</span>
+            <span class="contact-row__note">Ежедневно с&nbsp;9:00 до&nbsp;17:00</span>
+          </span>
+        </a>
+        <a class="contact-row" href="mailto:groupcorvette@gmail.com">
+          <span class="contact-row__icon" aria-hidden="true"><svg><use href="#i-mail-40"></use></svg></span>
+          <span class="contact-row__info">
+            <span class="contact-row__value">groupcorvette@gmail.com</span>
+            <span class="contact-row__note">Ответим в&nbsp;течении дня</span>
+          </span>
+        </a>
+      </div>
+      <!-- TODO: заменить на реальные ссылки мессенджеров -->
+      <div class="modal-contacts__messengers">
+        <a class="messenger-link" href="https://t.me/+375447703000" target="_blank" rel="noopener">
+          <img src="assets/images/icon-telegram.svg" alt="" width="20" height="20">Telegram
+        </a>
+        <a class="messenger-link" href="https://wa.me/375447703000" target="_blank" rel="noopener">
+          <img src="assets/images/icon-whatsapp.svg" alt="" width="20" height="20">WhatsApp
+        </a>
+        <a class="messenger-link" href="viber://chat?number=%2B375447703000">
+          <img src="assets/images/icon-viber.svg" alt="" width="20" height="20">Viber
+        </a>
+      </div>
+      <p class="modal-contacts__address">Кыргызская Республика,<br>г.&nbsp;Бишкек, пр.&nbsp;Ч.&nbsp;Айтматова,&nbsp;303<br>СЭЗ&nbsp;«Бишкек»</p>
+    </div>
+  </div>
+
+  <!--
+    Заявка (макет 1440x900): чёрная панель справа, как окно контактов.
+    Открывается кнопками «Связаться», «Купить оптом», «Рассчитать».
+  -->
+  <div class="modal" id="modal-callback">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__panel modal-callback" role="dialog" aria-modal="true" aria-label="Оставить заявку" data-lenis-prevent>
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">
+        <span class="modal__close-line" aria-hidden="true"><i></i></span>
+        <span class="modal__close-line" aria-hidden="true"><i></i></span>
+      </button>
+      <form class="callback-form form-flat" id="pf" data-callback novalidate>
+        <div class="form-flat__fields">
+          <div class="callback-form__fields">
+            <div class="form-field">
+              <input class="form-field__input" type="text" id="pf-name" name="name" placeholder="Компания / Имя" autocomplete="organization" required>
+              <svg class="form-field__icon" aria-hidden="true"><use href="#i-person"></use></svg>
+            </div>
+            <div class="form-field">
+              <input class="form-field__input" type="tel" id="pf-phone" name="phone" placeholder="Ваш телефон" autocomplete="tel" required>
+              <svg class="form-field__icon" aria-hidden="true"><use href="#i-call"></use></svg>
+            </div>
+            <div class="form-field">
+              <input class="form-field__input" type="email" id="pf-email" name="email" placeholder="Email" autocomplete="email" required>
+              <svg class="form-field__icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+            </div>
+            <div class="form-field">
+              <textarea class="form-field__input is--textarea" id="pf-message" name="message" placeholder="Ваше сообщение..."></textarea>
+            </div>
+          </div>
+
+          <label class="form-check">
+            <input type="checkbox" name="agree" required>
+            <span class="form-check__box" aria-hidden="true"></span>
+            <span class="form-check__text">Я&nbsp;даю согласие на&nbsp;обработку <a href="consent.html" target="_blank">персональных данных</a></span>
+          </label>
+        </div>
+
+        <div>
+          <p class="callback-form__status" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn-calc is--wide">
+            <span class="btn-calc__pill">
+              <span class="btn-calc__fill" aria-hidden="true"></span>
+              <span class="btn-mask"><span class="btn-text">Отправить сообщение</span></span>
+            </span>
+            <span class="btn-calc__bubble">
+              <span class="btn-calc__bubble-bg" aria-hidden="true"></span>
+              <span class="btn-calc__icons" aria-hidden="true">
+                <svg><use href="#i-message"></use></svg>
+                <svg><use href="#i-message"></use></svg>
+                <svg><use href="#i-message"></use></svg>
+              </span>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NumberFlow: цифры рейтинга прокручиваются одометром (кастомный элемент number-flow) -->
+  <script type="module">import './js/vendor/number-flow.js';</script>
+
+  <!--
+    Кнопка «наверх» (osmo Back To Top). Появляется, когда страница прокручена
+    на половину экрана, и прячется обратно. Стрелка внутри меняется тем же
+    приёмом, что иконки в стрелках слайдера производства: уезжает вверх,
+    её место занимает копия. Логика — initBackToTop() в js/main.js.
+  -->
+  <div class="back-top" data-back-to-top="wrap">
+    <button class="back-top__btn" type="button" data-back-to-top="button" aria-label="Наверх">
+      <span class="back-top__icons">
+        <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+        <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+      </span>
+    </button>
+  </div>
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/CustomEase.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/main.js?v=686d7937" defer></script>
+  <!-- Плашка про cookie (общая для всех страниц): initCookieBanner, _cookie.scss -->
+  <div class="cookie" data-cookie role="region" aria-label="Cookie">
+    <p class="cookie__text">Мы используем cookie, чтобы сайт работал удобнее. Подробнее&nbsp;— в&nbsp;<a href="privacy.html">политике конфиденциальности</a>.</p>
+    <button class="cookie__btn" type="button" data-cookie-accept>Хорошо</button>
+  </div>
+
+</body>
+</html>
