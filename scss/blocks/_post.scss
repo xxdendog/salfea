@@ -130,25 +130,42 @@
     }
   }
 
+  // Список (заказчик 22.12.2026: точка стояла вплотную к тексту). Текст
+  // пунктов сдвинут на 28 от края колонки, точка — нарисованный кружок 6
+  // в 8 от края, до текста от неё 14; по высоте стоит на середине первой
+  // строки. Сверху и снизу список отступает как абзац, между пунктами 12
   > ul {
-    margin-top: 26rem;
+    margin-top: 24rem;
     list-style: none;
   }
 
   li {
     position: relative;
-    padding-left: 17rem;
+    padding-left: 28rem;
     @include type.lead;
 
     & + li {
-      margin-top: 10rem;
+      margin-top: 12rem;
     }
 
     &::before {
-      content: '•';
+      content: '';
       position: absolute;
-      left: 6rem;
-      top: 0;
+      left: 8rem;
+      top: 11rem; // (28 − 6) / 2
+      width: 6rem;
+      height: 6rem;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    @include tablet {
+      padding-left: 24rem;
+
+      &::before {
+        left: 6rem;
+        top: 10rem; // (26 − 6) / 2
+      }
     }
   }
 
