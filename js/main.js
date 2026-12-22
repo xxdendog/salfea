@@ -767,7 +767,7 @@ function initCounters(group) {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
       minimumIntegerDigits: pad,
-      useGrouping: false // в макете число слитно: 5270, а не 5 270
+      useGrouping: false // в макете число слитно: 9000, а не 9 000
     };
     el.transformTiming = { duration: 2200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
     el.spinTiming = { duration: 2200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
