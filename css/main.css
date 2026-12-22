@@ -4751,6 +4751,11 @@ html.lenis body {
 .post-body.is--interview > figure + p {
   margin-top: 64rem;
 }
+@media (max-width: 991px) {
+  .post-body.is--interview > figure + p {
+    margin-top: 40rem;
+  }
+}
 
 .post.is--doc .post-layout {
   margin-top: 0;
@@ -4841,6 +4846,12 @@ html.lenis body {
   }
   .post-body > figure img {
     height: auto;
+  }
+  .post-body > figure {
+    margin-top: 40rem;
+  }
+  .post-body > figure + h2 {
+    margin-top: 40rem;
   }
 }
 .p-hero {
