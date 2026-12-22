@@ -4721,6 +4721,23 @@ html.lenis body {
   margin-top: 64rem;
 }
 
+.post-body.is--interview > h2 {
+  font-size: 28rem;
+  line-height: 34rem;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+@media (max-width: 991px) {
+  .post-body.is--interview > h2 {
+    font-size: 20rem;
+    line-height: 28rem;
+    letter-spacing: 0;
+  }
+}
+.post-body.is--interview > h2 + p {
+  margin-top: 16rem;
+}
+
 .post.is--doc .post-layout {
   margin-top: 0;
 }
