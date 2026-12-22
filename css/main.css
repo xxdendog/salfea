@@ -4738,6 +4738,10 @@ html.lenis body {
   margin-top: 16rem;
 }
 
+.post-body.is--interview > figure + p {
+  margin-top: 64rem;
+}
+
 .post.is--doc .post-layout {
   margin-top: 0;
 }
