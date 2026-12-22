@@ -4708,6 +4708,15 @@ html.lenis body {
   aspect-ratio: 16/9;
   background: #000;
 }
+.post-body > figure figcaption {
+  max-width: 732rem;
+  margin-top: 12rem;
+  font-size: 14rem;
+  line-height: 20rem;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: #000;
+}
 .post-body > figure + h2 {
   margin-top: 64rem;
 }

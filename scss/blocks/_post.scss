@@ -185,6 +185,15 @@
       background: #000;
     }
 
+    // подпись под фото или роликом: мельче текста статьи и чёрная,
+    // чтобы не сливалась с абзацами
+    figcaption {
+      max-width: 732rem;
+      margin-top: 12rem;
+      @include type.set(14, 500);
+      color: #000;
+    }
+
     + h2 {
       margin-top: 64rem;
     }
