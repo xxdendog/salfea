@@ -176,6 +176,15 @@
       object-fit: cover;
     }
 
+    // ролик в тексте (статья-интервью): кадр 16:9 на всю колонку, высота от пропорции
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
     + h2 {
       margin-top: 64rem;
     }
