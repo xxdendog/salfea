@@ -321,12 +321,16 @@
   .header--dark.is--menu {
     color: #fff;
 
+    // лого на светлых страницах — синий файл (logo-blue.svg), снять фильтр
+    // мало: красим в белый сами
     .header-logo img {
-      filter: none;
+      filter: brightness(0) invert(1);
     }
 
+    // у кружка в тёмной шапке фон — градиент (background-image), поэтому
+    // перебиваем `background` целиком, а не один цвет
     .header-contact__icon {
-      background-color: #fff;
+      background: #fff;
       color: $color-dark;
     }
   }

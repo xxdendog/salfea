@@ -1355,10 +1355,10 @@ html.lenis body {
     color: #fff;
   }
   .header--dark.is--menu .header-logo img {
-    filter: none;
+    filter: brightness(0) invert(1);
   }
   .header--dark.is--menu .header-contact__icon {
-    background-color: #fff;
+    background: #fff;
     color: #111111;
   }
 }
@@ -4510,15 +4510,15 @@ html.lenis body {
 .post-title {
   max-width: 900rem;
   margin: 10rem auto 0;
-  font-size: 52rem;
-  line-height: 56rem;
+  font-size: 40rem;
+  line-height: 44rem;
   letter-spacing: -0.03em;
   font-weight: 600;
 }
 @media (max-width: 991px) {
   .post-title {
-    font-size: 40rem;
-    line-height: 44rem;
+    font-size: 32rem;
+    line-height: 36rem;
     letter-spacing: -0.03em;
   }
 }
@@ -4678,6 +4678,16 @@ html.lenis body {
   left: 6rem;
   top: 0;
 }
+.post-body > p:not(.post-lead),
+.post-body li {
+  line-height: 28rem;
+}
+@media (max-width: 991px) {
+  .post-body > p:not(.post-lead),
+  .post-body li {
+    line-height: 26rem;
+  }
+}
 .post-body p a,
 .post-body li a {
   color: #000;
@@ -4722,15 +4732,15 @@ html.lenis body {
 }
 
 .post-body.is--interview > h2 {
-  font-size: 28rem;
-  line-height: 34rem;
+  font-size: 24rem;
+  line-height: 32rem;
   letter-spacing: -0.02em;
   font-weight: 600;
 }
 @media (max-width: 991px) {
   .post-body.is--interview > h2 {
-    font-size: 20rem;
-    line-height: 28rem;
+    font-size: 18rem;
+    line-height: 26rem;
     letter-spacing: 0;
   }
 }
@@ -4752,6 +4762,17 @@ html.lenis body {
 .post.is--doc .post-title {
   max-width: 732rem;
   margin: 10rem 0 0;
+  font-size: 52rem;
+  line-height: 56rem;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+@media (max-width: 991px) {
+  .post.is--doc .post-title {
+    font-size: 40rem;
+    line-height: 44rem;
+    letter-spacing: -0.03em;
+  }
 }
 .post.is--doc .post-body {
   margin-top: 48rem;
