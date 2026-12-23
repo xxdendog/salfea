@@ -1,105 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO: заменить домен salfea.com на реальный; новую статью или страницу
-     дописывать сюда. 404 в карту не входит. -->
+<!-- Новую статью или страницу дописывать сюда. 404 в карту не входит. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://salfea.com/</loc>
+    <loc>https://salfea.kg/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://salfea.com/product.html</loc>
+    <loc>https://salfea.kg/product.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://salfea.com/microfiber.html</loc>
+    <loc>https://salfea.kg/microfiber.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://salfea.com/faq.html</loc>
+    <loc>https://salfea.kg/faq.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog.html</loc>
+    <loc>https://salfea.kg/blog.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/korvet-group-wildberries.html</loc>
+    <loc>https://salfea.kg/blog/korvet-group-wildberries.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/liniya-salfetok-iz-cellyulozy.html</loc>
+    <loc>https://salfea.kg/blog/liniya-salfetok-iz-cellyulozy.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/sez-bishkek-istorii-uspeha.html</loc>
+    <loc>https://salfea.kg/blog/sez-bishkek-istorii-uspeha.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/pechat-tisnenie-aromatizaciya.html</loc>
+    <loc>https://salfea.kg/blog/pechat-tisnenie-aromatizaciya.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/sdelano-v-kyrgyzstane.html</loc>
+    <loc>https://salfea.kg/blog/sdelano-v-kyrgyzstane.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/wildberries-ecomday-2026.html</loc>
+    <loc>https://salfea.kg/blog/wildberries-ecomday-2026.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/kyrgyzstan-expo-2026.html</loc>
+    <loc>https://salfea.kg/blog/kyrgyzstan-expo-2026.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/100-let-chuyskoy-oblasti.html</loc>
+    <loc>https://salfea.kg/blog/100-let-chuyskoy-oblasti.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/kyrgyzsko-belorusskiy-forum.html</loc>
+    <loc>https://salfea.kg/blog/kyrgyzsko-belorusskiy-forum.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/blog/otkrytie-korvet-grupp-sez-bishkek.html</loc>
+    <loc>https://salfea.kg/blog/otkrytie-korvet-grupp-sez-bishkek.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://salfea.com/privacy.html</loc>
+    <loc>https://salfea.kg/privacy.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://salfea.com/consent.html</loc>
+    <loc>https://salfea.kg/consent.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>

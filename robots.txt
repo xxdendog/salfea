@@ -1,8 +1,7 @@
 # Сайт пока на превью и закрыт метатегом noindex на каждой странице.
-# TODO: при запуске на домене заменить salfea.com на реальный адрес.
 User-agent: *
 Allow: /
 # служебные страницы, в выдаче не нужны
 Disallow: /404.html
 
-Sitemap: https://salfea.com/sitemap.xml
+Sitemap: https://salfea.kg/sitemap.xml
