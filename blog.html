@@ -283,12 +283,6 @@
       </div>
 
       <div class="blog-grid" data-blog-list>
-        <a href="blog/novogodniy-korporativ-2026.html" class="blog-card">
-          <div class="blog-card__media"><img src="assets/images/post-novogodniy-korporativ-2026-card.webp" alt="Именные грамоты сотрудникам «Корвет Групп» по итогам 2026 года" loading="lazy"></div>
-          <p class="blog-meta"><time datetime="2026-12-21">21 декабря 2026</time> · 2&nbsp;мин</p>
-          <h2 class="blog-card__title">«Корвет Групп» подвела итоги года и&nbsp;наградила команду</h2>
-          <p class="blog-card__excerpt">Итоги 2026&nbsp;года подвели на&nbsp;новогоднем празднике: грамоты с&nbsp;личными словами благодарности и&nbsp;подарки для&nbsp;всех.</p>
-        </a>
         <a href="blog/pechat-tisnenie-aromatizaciya.html" class="blog-card">
           <div class="blog-card__media"><img src="assets/images/post-pechat-tisnenie-aromatizaciya-card.webp" alt="Рулон универсальных салфеток Salfea «Дом» с тиснением «соты» в окружении лаванды" loading="lazy"></div>
           <p class="blog-meta"><time datetime="2026-11-19">19 ноября 2026</time> · 3&nbsp;мин</p>
@@ -301,7 +295,7 @@
           <h2 class="blog-card__title">Salfea на&nbsp;выставке KYRGYZSTAN EXPO 2026</h2>
           <p class="blog-card__excerpt">Компания третий год подряд на&nbsp;выставке: салфетки из&nbsp;микрофибры и&nbsp;целлюлозы, выпуск под&nbsp;СТМ.</p>
         </a>
-        <a href="blog/100-let-chuyskoy-oblasti.html" class="blog-card is--hidden">
+        <a href="blog/100-let-chuyskoy-oblasti.html" class="blog-card">
           <div class="blog-card__media"><img src="assets/images/post-100-let-chuyskoy-oblasti-card.webp" alt="Кругловязальная машина в цехе «Корвет Групп»" loading="lazy"></div>
           <p class="blog-meta"><time datetime="2026-10-12">12 октября 2026</time> · 2&nbsp;мин</p>
           <h2 class="blog-card__title">«Корвет Групп» на&nbsp;выставке к&nbsp;100-летию Чуйской области</h2>
@@ -309,8 +303,8 @@
         </a>
       </div>
 
-      <!-- Кнопка открывает карточки с классом is--hidden: в ленте сразу видны девять статей, остальные — по кнопке. -->
-      <div class="blog-more" data-blog-more>
+      <!-- Кнопка скрыта (is--done), пока все статьи видны сразу. Когда статей станет больше девяти: лишним карточкам класс is--hidden, здесь убрать is--done. -->
+      <div class="blog-more is--done" data-blog-more>
         <button class="blog-more__btn" type="button">Загрузить ещё</button>
       </div>
     </div>
