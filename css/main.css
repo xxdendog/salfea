@@ -966,12 +966,14 @@ html.lenis body {
   overflow: hidden;
   pointer-events: none;
   transform: translateX(-50%);
-  transition: height var(--nav-normal) var(--nav-ease);
+  box-shadow: 0 12rem 40rem rgba(0, 0, 0, 0);
+  transition: height var(--nav-normal) var(--nav-ease), box-shadow var(--nav-normal) var(--nav-ease);
 }
 
 .nav-dropdown.is--open {
   height: 484rem;
   pointer-events: auto;
+  box-shadow: 0 12rem 40rem rgba(0, 0, 0, 0.06);
 }
 
 .nav-dropdown__inner {
