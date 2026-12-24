@@ -1,0 +1,21 @@
+# Настройки сервера для хостинга (Plesk: nginx перед Apache).
+# На превью GitHub Pages этот файл ничего не делает.
+
+# Страница «не найдено» по любому несуществующему адресу
+ErrorDocument 404 /404.html
+
+# Список файлов папки не показываем
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Один адрес сайта: https://salfea.kg, без www
+  RewriteCond %{HTTP_HOST} ^www\.salfea\.kg$ [NC]
+  RewriteRule ^ https://salfea.kg%{REQUEST_URI} [R=301,L]
+
+  # Исходники и служебные файлы снаружи не отдаём
+  RewriteRule ^(scss|tools|snippets|rich)(/|$) - [R=404,L]
+  RewriteRule ^(CLAUDE\.md|dev-share\.cmd)$ - [R=404,L]
+  RewriteRule (^|/)\.(git|vscode|claude) - [R=404,L]
+</IfModule>
