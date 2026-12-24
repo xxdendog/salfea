@@ -10,7 +10,7 @@
   <!-- Сайт на домене, но пока закрыт от поисковиков.
        TODO: удалить эту строку, когда сайт решено открыть для поиска. -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Салфетки из микрофибры в рулоне — Salfea</title>
+  <title>Салфетки из микрофибры в рулоне оптом — Salfea</title>
   <meta name="description" content="Многоразовые салфетки из микрофибры в рулоне оптом от производителя Salfea: размер листа, плотность, цвет и упаковка под ваш заказ. Поставки от 1 фуры.">
   <link rel="canonical" href="https://salfea.kg/microfiber.html">
 
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Salfea">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Салфетки из микрофибры в рулоне — Salfea">
+  <meta property="og:title" content="Салфетки из микрофибры в рулоне оптом — Salfea">
   <meta property="og:description" content="Многоразовые салфетки из микрофибры в рулоне оптом от производителя Salfea: размер листа, плотность, цвет и упаковка под ваш заказ. Поставки от 1 фуры.">
   <meta property="og:url" content="https://salfea.kg/microfiber.html">
   <meta property="og:image" content="https://salfea.kg/assets/images/og-microfiber.jpg">
@@ -35,7 +35,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=ec1b3b12">
+  <link rel="stylesheet" href="css/main.css?v=326a6d7e">
+  <!-- Хлебные крошки для поисковиков. Разметки Product нет намеренно: без цены она считается ошибочной -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://salfea.kg/" },
+      { "@type": "ListItem", "position": 2, "name": "Салфетки из микрофибры", "item": "https://salfea.kg/microfiber.html" }
+    ]
+  }
+  </script>
 </head>
 <body class="page-product page-micro">
 
@@ -62,15 +73,15 @@
       <header class="header">
         <div class="container">
           <div class="header-inner">
-            <a href="index.html" class="header-logo" aria-label="Salfea — на главную">
+            <a href="./" class="header-logo" aria-label="Salfea — на главную">
               <img src="assets/images/logo.svg" alt="Salfea">
             </a>
             <nav class="header-nav">
-              <a href="index.html" data-underline-link>Главная</a>
+              <a href="./" data-underline-link>Главная</a>
               <button class="nav-link" type="button" data-dropdown-toggle="closed">
                 <span class="nav-link__label" data-underline-link>Продукты</span>
               </button>
-              <a href="index.html#production" data-underline-link>Производство</a>
+              <a href="./#production" data-underline-link>Производство</a>
               <a href="faq.html" data-underline-link>FAQ</a>
               <a href="blog.html" data-underline-link>Блог</a>
             </nav>
@@ -122,7 +133,7 @@
            На десктопе скрыто, пункты дублируют шапку. -->
       <div class="mob-menu" id="mob-menu" data-mob-menu data-lenis-prevent aria-hidden="true">
         <nav class="mob-menu__nav">
-          <a href="index.html" data-mob-link>Главная</a>
+          <a href="./" data-mob-link>Главная</a>
           <div class="mob-menu__group" data-mob-link>
             <!-- «Продукты» раскрывают выбор товаров по нажатию (макет 1111, 20.12.2026) -->
             <button class="mob-menu__item mob-menu__toggle" type="button" data-mob-sub-toggle aria-expanded="false" aria-controls="mob-sub-products" aria-current="page">Продукты<svg class="mob-menu__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
@@ -131,14 +142,14 @@
                 <ul class="mob-menu__cards">
                   <li>
                     <a class="mob-menu__card is--cellu" href="product.html">
-                      <img class="mob-menu__card-img" src="assets/images/hit-cellu.webp" alt="" loading="lazy">
+                      <img class="mob-menu__card-img" src="assets/images/hit-cellu-m.webp" alt="" loading="lazy">
                       <span class="mob-menu__card-label">Из целлюлозы</span>
                       <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
                     </a>
                   </li>
                   <li>
                     <a class="mob-menu__card is--micro" href="microfiber.html">
-                      <img class="mob-menu__card-img" src="assets/images/hit-micro.webp" alt="" loading="lazy">
+                      <img class="mob-menu__card-img" src="assets/images/hit-micro-m.webp" alt="" loading="lazy">
                       <span class="mob-menu__card-label">Из микрофибры</span>
                       <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
                     </a>
@@ -147,7 +158,7 @@
               </div>
             </div>
           </div>
-          <a href="index.html#production" data-mob-link>Производство</a>
+          <a href="./#production" data-mob-link>Производство</a>
           <a href="faq.html" data-mob-link>FAQ</a>
           <a href="blog.html" data-mob-link>Блог</a>
         </nav>
@@ -177,8 +188,8 @@
        спереди белый размотанный -->
   <section class="p-hero is--micro">
     <div class="p-hero__rolls" aria-hidden="true">
-      <img class="p-hero__roll is--back" src="assets/images/m-roll-pack.webp" alt="" fetchpriority="high">
-      <img class="p-hero__roll is--front" src="assets/images/m-roll-white.webp" alt="" fetchpriority="high">
+      <picture><source media="(max-width: 767px)" srcset="assets/images/m-roll-pack-m.webp"><img class="p-hero__roll is--back" src="assets/images/m-roll-pack.webp" alt="Рулон салфеток Salfea из микрофибры в этикетке" fetchpriority="high"></picture>
+      <picture><source media="(max-width: 767px)" srcset="assets/images/m-roll-white-m.webp"><img class="p-hero__roll is--front" src="assets/images/m-roll-white.webp" alt="Белый рулон салфеток из микрофибры" fetchpriority="high"></picture>
     </div>
     <div class="p-hero__inner container">
       <p class="sec-label is--xl">Поставки от&nbsp;1-й фуры</p>
@@ -200,7 +211,7 @@
       <div class="p-gallery" data-gallery>
         <div class="p-gallery__stage">
           <div class="p-gallery__slides">
-            <div class="p-gallery__slide" data-gallery-slide><div class="p-gallery__slide-inner" data-gallery-inner><img class="p-gallery__img" src="assets/images/m-gal-grey.webp" alt="Серые салфетки из микрофибры в рулоне"></div></div>
+            <div class="p-gallery__slide" data-gallery-slide><div class="p-gallery__slide-inner" data-gallery-inner><img class="p-gallery__img" src="assets/images/m-gal-grey.webp" alt="Серые салфетки из микрофибры в рулоне" loading="lazy"></div></div>
             <div class="p-gallery__slide" data-gallery-slide><div class="p-gallery__slide-inner" data-gallery-inner><img class="p-gallery__img" src="assets/images/m-gal-white.webp" alt="Белые салфетки из микрофибры в рулоне" loading="lazy"></div></div>
             <div class="p-gallery__slide" data-gallery-slide><div class="p-gallery__slide-inner" data-gallery-inner><img class="p-gallery__img" src="assets/images/m-gal-pink.webp" alt="Розовые салфетки из микрофибры в рулоне" loading="lazy"></div></div>
             <div class="p-gallery__slide" data-gallery-slide><div class="p-gallery__slide-inner" data-gallery-inner><img class="p-gallery__img" src="assets/images/m-gal-pack.webp" alt="Рулон салфеток из микрофибры Salfea в этикетке" loading="lazy"></div></div>
@@ -349,7 +360,7 @@
   <!-- 5. Доставка и документы -->
   <section class="p-halves">
     <div class="p-half is--delivery">
-      <img class="p-half__bg" src="assets/images/p-delivery-truck.webp" alt="" loading="lazy">
+      <img class="p-half__bg" src="assets/images/p-delivery-truck.webp" alt="Фура с синим контейнером на трассе" loading="lazy">
       <div class="p-half__text">
         <p class="p-half__label">Доставка</p>
         <h2 class="p-half__title">Доставка по <span class="sec-title__muted">России и&nbsp;Миру</span></h2>
@@ -357,7 +368,7 @@
       </div>
     </div>
     <div class="p-half is--docs">
-      <img class="p-half__bg" src="assets/images/p-documents.webp" alt="" loading="lazy">
+      <img class="p-half__bg" src="assets/images/p-documents.webp" alt="Человек с карандашом проверяет документы за столом" loading="lazy">
       <div class="p-half__text">
         <p class="p-half__label">Документы</p>
         <h2 class="p-half__title">Полный пакет <br><span class="p-half__tail">документов</span></h2>
@@ -369,7 +380,7 @@
 
   <!-- 6. Производство под СТМ -->
   <section class="p-stm is--light" id="stm">
-    <img class="p-stm__bg" src="assets/images/m-stm-bg.webp" alt="" loading="lazy">
+    <img class="p-stm__bg" src="assets/images/m-stm-bg.webp" alt="Рулон универсальных салфеток Salfea «Дом» из микрофибры" loading="lazy">
     <div class="p-stm__inner container">
       <div class="p-stm__main">
         <p class="sec-label is--xl">Производство под&nbsp;СТМ</p>
@@ -575,7 +586,7 @@
         <div class="container">
           <div class="footer-top">
             <div class="footer-col">
-              <a href="index.html" class="footer-logo" aria-label="Salfea — на главную">
+              <a href="./" class="footer-logo" aria-label="Salfea — на главную">
                 <img src="assets/images/logo.svg" alt="Salfea">
               </a>
               <p class="footer-address">Кыргызская Республика,<br class="only-mobile"> г.&nbsp;Бишкек, пр.&nbsp;Ч.&nbsp;Айтматова,&nbsp;303<br class="only-mobile"> СЭЗ&nbsp;«Бишкек»</p>
@@ -584,9 +595,9 @@
             <div class="footer-col">
               <p class="footer-col__title">Разделы:</p>
               <nav class="footer-nav">
-                <a href="index.html">Главная</a>
-                <a href="index.html#products" aria-current="page">Продукты</a>
-                <a href="index.html#production">Производство</a>
+                <a href="./">Главная</a>
+                <a href="./#products" aria-current="page">Продукты</a>
+                <a href="./#production">Производство</a>
                 <a href="faq.html">FAQ</a>
                 <a href="blog.html">Блог</a>
               </nav>
@@ -746,7 +757,7 @@
   <script src="js/vendor/SplitText.min.js" defer></script>
   <script src="js/vendor/CustomEase.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
-  <script src="js/main.js?v=403f819a" defer></script>
+  <script src="js/main.js?v=81ab3cda" defer></script>
   <!-- Плашка про cookie (общая для всех страниц): initCookieBanner, _cookie.scss -->
   <div class="cookie" data-cookie role="region" aria-label="Cookie">
     <p class="cookie__text">Мы используем cookie, чтобы сайт работал удобнее. Подробнее&nbsp;— в&nbsp;<a href="privacy.html">политике конфиденциальности</a>.</p>

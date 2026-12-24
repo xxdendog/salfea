@@ -22,6 +22,12 @@ video {
   height: auto;
 }
 
+// обёртка лёгкого файла для телефона: в раскладке не участвует,
+// картинка внутри ведёт себя так, будто её нет
+picture {
+  display: contents;
+}
+
 button,
 input,
 textarea,

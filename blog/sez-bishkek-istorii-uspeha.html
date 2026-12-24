@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../css/main.css?v=ec1b3b12">
+  <link rel="stylesheet" href="../css/main.css?v=326a6d7e">
 
   <!-- Микроразметка статьи + хлебные крошки -->
   <script type="application/ld+json">
@@ -60,13 +60,15 @@
         },
         "author": {
           "@type": "Organization",
+          "@id": "https://salfea.kg/#organization",
           "name": "Salfea"
         },
         "publisher": {
           "@type": "Organization",
+          "@id": "https://salfea.kg/#organization",
           "name": "Salfea",
           "url": "https://salfea.kg/",
-          "logo": "https://salfea.kg/assets/images/logo.svg"
+          "logo": "https://salfea.kg/assets/images/logo-blue.svg"
         }
       },
       {
@@ -118,15 +120,15 @@
     <header class="header header--dark">
       <div class="container">
         <div class="header-inner">
-          <a href="../index.html" class="header-logo" aria-label="Salfea — на главную">
+          <a href="../" class="header-logo" aria-label="Salfea — на главную">
             <img src="../assets/images/logo-blue.svg" alt="Salfea">
           </a>
           <nav class="header-nav">
-            <a href="../index.html" data-underline-link>Главная</a>
+            <a href="../" data-underline-link>Главная</a>
             <button class="nav-link" type="button" data-dropdown-toggle="closed">
                 <span class="nav-link__label" data-underline-link>Продукты</span>
               </button>
-            <a href="../index.html#production" data-underline-link>Производство</a>
+            <a href="../#production" data-underline-link>Производство</a>
             <a href="../faq.html" data-underline-link>FAQ</a>
             <a href="../blog.html" data-underline-link>Блог</a>
           </nav>
@@ -178,7 +180,7 @@
            На десктопе скрыто, пункты дублируют шапку. -->
       <div class="mob-menu" id="mob-menu" data-mob-menu data-lenis-prevent aria-hidden="true">
         <nav class="mob-menu__nav">
-          <a href="../index.html" data-mob-link>Главная</a>
+          <a href="../" data-mob-link>Главная</a>
           <div class="mob-menu__group" data-mob-link>
             <!-- «Продукты» раскрывают выбор товаров по нажатию (макет 1111, 20.12.2026) -->
             <button class="mob-menu__item mob-menu__toggle" type="button" data-mob-sub-toggle aria-expanded="false" aria-controls="mob-sub-products">Продукты<svg class="mob-menu__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
@@ -187,14 +189,14 @@
                 <ul class="mob-menu__cards">
                   <li>
                     <a class="mob-menu__card is--cellu" href="../product.html">
-                      <img class="mob-menu__card-img" src="../assets/images/hit-cellu.webp" alt="" loading="lazy">
+                      <img class="mob-menu__card-img" src="../assets/images/hit-cellu-m.webp" alt="" loading="lazy">
                       <span class="mob-menu__card-label">Из целлюлозы</span>
                       <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
                     </a>
                   </li>
                   <li>
                     <a class="mob-menu__card is--micro" href="../microfiber.html">
-                      <img class="mob-menu__card-img" src="../assets/images/hit-micro.webp" alt="" loading="lazy">
+                      <img class="mob-menu__card-img" src="../assets/images/hit-micro-m.webp" alt="" loading="lazy">
                       <span class="mob-menu__card-label">Из микрофибры</span>
                       <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
                     </a>
@@ -203,7 +205,7 @@
               </div>
             </div>
           </div>
-          <a href="../index.html#production" data-mob-link>Производство</a>
+          <a href="../#production" data-mob-link>Производство</a>
           <a href="../faq.html" data-mob-link>FAQ</a>
           <a href="../blog.html" data-mob-link aria-current="page">Блог</a>
         </nav>
@@ -245,7 +247,7 @@
         </header>
 
         <figure class="post-cover">
-          <img src="../assets/images/post-sez-bishkek-istorii-uspeha-cover.webp" alt="Представитель «Корвет Групп» во время интервью на складе компании">
+          <picture><source media="(max-width: 767px)" srcset="../assets/images/post-sez-bishkek-istorii-uspeha-cover-m.webp"><img src="../assets/images/post-sez-bishkek-istorii-uspeha-cover.webp" alt="Представитель «Корвет Групп» во время интервью на складе компании" fetchpriority="high"></picture>
         </figure>
 
         <div class="post-layout">
@@ -305,19 +307,19 @@
         <h2 class="post-news__title">Последние новости:</h2>
         <div class="blog-grid">
         <a href="sdelano-v-kyrgyzstane.html" class="blog-card">
-          <div class="blog-card__media"><img src="../assets/images/post-sdelano-v-kyrgyzstane-card.webp" alt="Солнце с тюндюком, как на флаге Кыргызстана, вышитое на синей ткани" loading="lazy"></div>
+          <div class="blog-card__media"><picture><source media="(max-width: 767px)" srcset="../assets/images/post-sdelano-v-kyrgyzstane-card-m.webp"><img src="../assets/images/post-sdelano-v-kyrgyzstane-card.webp" alt="Солнце с тюндюком, как на флаге Кыргызстана, вышитое на синей ткани" loading="lazy"></picture></div>
           <p class="blog-meta"><time datetime="2026-12-22">22 декабря 2026</time> · 4&nbsp;мин</p>
           <h3 class="blog-card__title">Продукция Salfea получила знак «Сделано в&nbsp;Кыргызстане»</h3>
           <p class="blog-card__excerpt">Это подтверждает, что&nbsp;«Корвет Групп» имеет собственное производство в&nbsp;Кыргызстане, а&nbsp;качество проверено.</p>
         </a>
         <a href="wildberries-ecomday-2026.html" class="blog-card">
-          <div class="blog-card__media"><img src="../assets/images/post-wildberries-ecomday-2026-card.webp" alt="Три статуэтки Wildberries Ecomday 2026: «Марафон продвижения», «Экспортёр года» и «Конверсия года»" loading="lazy"></div>
+          <div class="blog-card__media"><picture><source media="(max-width: 767px)" srcset="../assets/images/post-wildberries-ecomday-2026-card-m.webp"><img src="../assets/images/post-wildberries-ecomday-2026-card.webp" alt="Три статуэтки Wildberries Ecomday 2026: «Марафон продвижения», «Экспортёр года» и «Конверсия года»" loading="lazy"></picture></div>
           <p class="blog-meta"><time datetime="2026-12-22">22 декабря 2026</time> · 3&nbsp;мин</p>
           <h3 class="blog-card__title">«Корвет Групп»&nbsp;— «Экспортёр года» на&nbsp;Wildberries Ecomday 2026</h3>
           <p class="blog-card__excerpt">Победа в&nbsp;трёх номинациях Wildberries Ecomday 2026: за&nbsp;объём поставок, CTR рекламы и&nbsp;непрерывность продвижения.</p>
         </a>
         <a href="kyrgyzsko-belorusskiy-forum.html" class="blog-card">
-          <div class="blog-card__media"><img src="../assets/images/post-kyrgyzsko-belorusskiy-forum-card.webp" alt="Участники форума «Кыргызстан — Беларусь» идут к площадке в Бишкеке" loading="lazy"></div>
+          <div class="blog-card__media"><picture><source media="(max-width: 767px)" srcset="../assets/images/post-kyrgyzsko-belorusskiy-forum-card-m.webp"><img src="../assets/images/post-kyrgyzsko-belorusskiy-forum-card.webp" alt="Участники форума «Кыргызстан — Беларусь» идут к площадке в Бишкеке" loading="lazy"></picture></div>
           <p class="blog-meta"><time datetime="2026-12-22">22 декабря 2026</time> · 4&nbsp;мин</p>
           <h3 class="blog-card__title">«Корвет Групп» в&nbsp;экономической повестке Кыргызстана и&nbsp;Беларуси</h3>
           <p class="blog-card__excerpt">Компания участвовала в&nbsp;форуме двух стран в&nbsp;Бишкеке, где&nbsp;формируются будущие проекты и&nbsp;партнёрства.</p>
@@ -333,7 +335,7 @@
         <div class="container">
           <div class="footer-top">
             <div class="footer-col">
-              <a href="../index.html" class="footer-logo" aria-label="Salfea — на главную">
+              <a href="../" class="footer-logo" aria-label="Salfea — на главную">
                 <img src="../assets/images/logo.svg" alt="Salfea">
               </a>
               <p class="footer-address">Кыргызская Республика,<br class="only-mobile"> г.&nbsp;Бишкек, пр.&nbsp;Ч.&nbsp;Айтматова,&nbsp;303<br class="only-mobile"> СЭЗ&nbsp;«Бишкек»</p>
@@ -342,9 +344,9 @@
             <div class="footer-col">
               <p class="footer-col__title">Разделы:</p>
               <nav class="footer-nav">
-                <a href="../index.html">Главная</a>
-                <a href="../index.html#products">Продукты</a>
-                <a href="../index.html#production">Производство</a>
+                <a href="../">Главная</a>
+                <a href="../#products">Продукты</a>
+                <a href="../#production">Производство</a>
                 <a href="../faq.html">FAQ</a>
                 <a href="../blog.html" aria-current="page">Блог</a>
               </nav>
@@ -497,7 +499,7 @@
   <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../js/vendor/SplitText.min.js" defer></script>
   <script src="../js/vendor/lenis.min.js" defer></script>
-  <script src="../js/main.js?v=403f819a" defer></script>
+  <script src="../js/main.js?v=81ab3cda" defer></script>
   <!-- Плашка про cookie (общая для всех страниц): initCookieBanner, _cookie.scss -->
   <div class="cookie" data-cookie role="region" aria-label="Cookie">
     <p class="cookie__text">Мы используем cookie, чтобы сайт работал удобнее. Подробнее&nbsp;— в&nbsp;<a href="../privacy.html">политике конфиденциальности</a>.</p>

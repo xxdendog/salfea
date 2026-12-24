@@ -14,8 +14,31 @@ Options -Indexes
   RewriteCond %{HTTP_HOST} ^www\.salfea\.kg$ [NC]
   RewriteRule ^ https://salfea.kg%{REQUEST_URI} [R=301,L]
 
+  # У главной и ленты блога по одному адресу, без дублей
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://salfea.kg/ [R=301,L]
+  RewriteRule ^blog/?$ https://salfea.kg/blog.html [R=301,L]
+
+  # Иконку часть роботов ищет только в корне
+  RewriteRule ^favicon\.ico$ /assets/favicon/favicon.ico [L]
+
   # Исходники и служебные файлы снаружи не отдаём
   RewriteRule ^(scss|tools|snippets|rich)(/|$) - [R=404,L]
   RewriteRule ^(CLAUDE\.md|dev-share\.cmd)$ - [R=404,L]
   RewriteRule (^|/)\.(git|vscode|claude) - [R=404,L]
+</IfModule>
+
+# Сколько браузер держит файлы у себя. Стили и скрипты — месяц: в ссылках на них
+# стоит номер версии. Картинки — сутки: их меняют под тем же именем.
+# Страницы проверяет каждый раз, иначе после выкладки видно старые.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpe?g|png|svg|ico|mp4)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>

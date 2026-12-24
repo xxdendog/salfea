@@ -14,6 +14,22 @@
   color: #fff;
 }
 
+// Закрепление на экране: секция прилипает к верху, пока под ней прокручивается
+// пустой хвост (длину задаёт initStickyFeatures). Класс ставит тот же скрипт —
+// без него секция просто идёт в потоке. Ниже 992 хвоста нет: там своя стопка.
+.features-pin.is--built .features {
+  @media (min-width: 992px) {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.features-pin__run {
+  @include tablet {
+    display: none;
+  }
+}
+
 // Координаты внутри считаем от сетки 1440, а не от края окна
 .features-item {
   position: absolute;

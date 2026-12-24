@@ -45,6 +45,10 @@ video {
   height: auto;
 }
 
+picture {
+  display: contents;
+}
+
 button,
 input,
 textarea,
@@ -3342,6 +3346,19 @@ html.lenis body {
   min-height: 860rem;
   background: linear-gradient(180deg, #000 41%, #4f4f4f 100%), #01117f;
   color: #fff;
+}
+
+@media (min-width: 992px) {
+  .features-pin.is--built .features {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .features-pin__run {
+    display: none;
+  }
 }
 
 .features-item {

@@ -35,26 +35,49 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=ec1b3b12">
+  <link rel="stylesheet" href="css/main.css?v=326a6d7e">
 
   <!-- Компания для поисковиков: название, адрес, реквизиты, контакты -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ОсОО «Корвет Групп»",
-    "alternateName": "Salfea",
-    "url": "https://salfea.kg/",
-    "logo": "https://salfea.kg/assets/images/logo-blue.svg",
-    "taxID": "00108202310549",
-    "email": "groupcorvette@gmail.com",
-    "telephone": "+375447703000",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "пр. Ч. Айтматова, 303, СЭЗ «Бишкек»",
-      "addressLocality": "Бишкек",
-      "addressCountry": "KG"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://salfea.kg/#organization",
+        "name": "Salfea",
+        "legalName": "ОсОО «Корвет Групп»",
+        "alternateName": ["Корвет Групп", "Corvette Group"],
+        "description": "Производитель многоразовых салфеток в рулоне из микрофибры и целлюлозы. Собственное производство в СЭЗ «Бишкек», оптовые поставки и выпуск под торговой маркой заказчика.",
+        "url": "https://salfea.kg/",
+        "logo": "https://salfea.kg/assets/images/logo-blue.svg",
+        "image": "https://salfea.kg/assets/images/og-main.jpg",
+        "taxID": "00108202310549",
+        "email": "groupcorvette@gmail.com",
+        "telephone": "+375447703000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "пр. Ч. Айтматова, 303, СЭЗ «Бишкек»",
+          "addressLocality": "Бишкек",
+          "addressCountry": "KG"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+375447703000",
+          "email": "groupcorvette@gmail.com",
+          "availableLanguage": "ru"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://salfea.kg/#website",
+        "url": "https://salfea.kg/",
+        "name": "Salfea",
+        "inLanguage": "ru-RU",
+        "publisher": { "@id": "https://salfea.kg/#organization" }
+      }
+    ]
   }
   </script>
 </head>
@@ -85,7 +108,7 @@
               <img src="assets/images/logo.svg" alt="Salfea">
             </a>
             <nav class="header-nav">
-              <a href="index.html" data-underline-link>Главная</a>
+              <a href="./" data-underline-link>Главная</a>
               <button class="nav-link" type="button" data-dropdown-toggle="closed">
                 <span class="nav-link__label" data-underline-link>Продукты</span>
               </button>
@@ -141,7 +164,7 @@
            На десктопе скрыто, пункты дублируют шапку. -->
       <div class="mob-menu" id="mob-menu" data-mob-menu data-lenis-prevent aria-hidden="true">
         <nav class="mob-menu__nav">
-          <a href="index.html" data-mob-link aria-current="page">Главная</a>
+          <a href="./" data-mob-link aria-current="page">Главная</a>
           <div class="mob-menu__group" data-mob-link>
             <!-- «Продукты» раскрывают выбор товаров по нажатию (макет 1111, 20.12.2026) -->
             <button class="mob-menu__item mob-menu__toggle" type="button" data-mob-sub-toggle aria-expanded="false" aria-controls="mob-sub-products">Продукты<svg class="mob-menu__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
@@ -150,14 +173,14 @@
                 <ul class="mob-menu__cards">
                   <li>
                     <a class="mob-menu__card is--cellu" href="product.html">
-                      <img class="mob-menu__card-img" src="assets/images/hit-cellu.webp" alt="" loading="lazy">
+                      <img class="mob-menu__card-img" src="assets/images/hit-cellu-m.webp" alt="" loading="lazy">
                       <span class="mob-menu__card-label">Из целлюлозы</span>
                       <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
                     </a>
                   </li>
                   <li>
                     <a class="mob-menu__card is--micro" href="microfiber.html">
-                      <img class="mob-menu__card-img" src="assets/images/hit-micro.webp" alt="" loading="lazy">
+                      <img class="mob-menu__card-img" src="assets/images/hit-micro-m.webp" alt="" loading="lazy">
                       <span class="mob-menu__card-label">Из микрофибры</span>
                       <span class="mob-menu__card-arrow" aria-hidden="true"><svg><use href="#i-arrow"></use></svg></span>
                     </a>
@@ -166,7 +189,7 @@
               </div>
             </div>
           </div>
-          <a href="index.html#production" data-mob-link>Производство</a>
+          <a href="./#production" data-mob-link>Производство</a>
           <a href="faq.html" data-mob-link>FAQ</a>
           <a href="blog.html" data-mob-link>Блог</a>
         </nav>
@@ -483,7 +506,7 @@
   <!-- 5. Рейтинг на Wildberries -->
   <section class="rating" data-parallax="trigger" data-parallax-start="-4" data-parallax-end="4">
     <div class="rating-bg">
-      <img src="assets/images/rating-photo.webp" alt="" data-parallax="target" loading="lazy">
+      <img src="assets/images/rating-photo.webp" alt="Женщина на кухне держит голубое полотенце" data-parallax="target" loading="lazy">
     </div>
     <div class="rating-inner container">
       <div class="rating-head">
@@ -494,12 +517,12 @@
       <div class="metrics is--rating">
         <div class="metric">
           <p class="metric__label">Средняя оценка</p>
-          <p class="metric__value"><number-flow data-count="4.9" data-digits="1" data-from="1" aria-label="4.9"></number-flow>+</p>
+          <p class="metric__value"><number-flow data-count="4.9" data-digits="1" data-from="1" aria-label="4.9">4.9</number-flow>+</p>
           <p class="metric__desc">Средняя оценка наших товаров на&nbsp;Wildberries</p>
         </div>
         <div class="metric">
           <p class="metric__label">Процент выкупа</p>
-          <p class="metric__value"><number-flow data-count="97" data-from="79" aria-label="97"></number-flow>%</p>
+          <p class="metric__value"><number-flow data-count="97" data-from="79" aria-label="97">97</number-flow>%</p>
           <p class="metric__desc">Высокий процент выкупа говорит о&nbsp;качестве</p>
         </div>
       </div>
@@ -507,6 +530,8 @@
   </section>
 
   <!-- 6. Прямая цена производителя -->
+  <!-- Обёртка держит блок на экране (sticky), пустой хвост под ним задаёт длину прокрутки: стили — _features.scss -->
+  <div class="features-pin" data-features-pin>
   <section class="features features--main" data-features>
     <div class="features-text container">
       <div class="features-item" data-features-item>
@@ -549,6 +574,8 @@
       </div>
     </div>
   </section>
+  <div class="features-pin__run" data-features-run></div>
+  </div>
 
   <!-- 7. Производственная площадка -->
   <section class="plant plant--main" id="production">
@@ -563,19 +590,19 @@
       <div class="plant-row" data-counters>
         <div class="plant-col">
           <p class="plant-col__label">Площадь</p>
-          <p class="plant-col__value"><number-flow data-count="9000" data-from="900" aria-label="9000"></number-flow>м<sup>2</sup></p>
+          <p class="plant-col__value"><number-flow data-count="9000" data-from="900" aria-label="9000">9000</number-flow>м<sup>2</sup></p>
           <p class="plant-col__desc">Наше производство и&nbsp;складская инфраструктура</p>
           <div class="plant-col__media"><img src="assets/images/plant-rolls.webp" alt="Оператор упаковывает рулоны на линии" loading="lazy"></div>
         </div>
         <div class="plant-col">
           <p class="plant-col__label">Мощность</p>
-          <p class="plant-col__value"><number-flow data-count="25" data-from="10" aria-label="25"></number-flow>M+</p>
+          <p class="plant-col__value"><number-flow data-count="25" data-from="10" aria-label="25">25</number-flow>M+</p>
           <p class="plant-col__desc">Изделий в&nbsp;год&nbsp;— производственные мощности предприятия</p>
           <div class="plant-col__media"><img src="assets/images/plant-cloth.webp" alt="Раскрой полотна в цехе" loading="lazy"></div>
         </div>
         <div class="plant-col">
           <p class="plant-col__label">Сотрудники</p>
-          <p class="plant-col__value"><number-flow data-count="200" data-from="10" aria-label="200"></number-flow>+</p>
+          <p class="plant-col__value"><number-flow data-count="200" data-from="10" aria-label="200">200</number-flow>+</p>
           <p class="plant-col__desc">Человек в&nbsp;производственной и&nbsp;операционной команде</p>
           <div class="plant-col__media"><img src="assets/images/plant-operator.webp" alt="Оператор настраивает оборудование" loading="lazy"></div>
         </div>
@@ -748,7 +775,7 @@
             <div class="footer-col">
               <p class="footer-col__title">Разделы:</p>
               <nav class="footer-nav">
-                <a href="index.html" aria-current="page">Главная</a>
+                <a href="./" aria-current="page">Главная</a>
                 <a href="#products">Продукты</a>
                 <a href="#production">Производство</a>
                 <a href="faq.html">FAQ</a>
@@ -900,7 +927,7 @@
         <span class="modal__close-line" aria-hidden="true"><i></i></span>
       </button>
       <div class="modal-soon__media" aria-hidden="true">
-        <img src="assets/images/hit-card-wet.webp" alt="" loading="lazy">
+        <img src="assets/images/hit-card-wet.webp" alt="Упаковка влажных салфеток Salfea" loading="lazy">
       </div>
       <div class="modal-soon__body">
         <p class="modal-soon__label">Скоро в&nbsp;ассортименте</p>
@@ -938,7 +965,7 @@
   <script src="js/vendor/SplitText.min.js" defer></script>
   <script src="js/vendor/CustomEase.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
-  <script src="js/main.js?v=403f819a" defer></script>
+  <script src="js/main.js?v=81ab3cda" defer></script>
   <!-- Плашка про cookie (общая для всех страниц): initCookieBanner, _cookie.scss -->
   <div class="cookie" data-cookie role="region" aria-label="Cookie">
     <p class="cookie__text">Мы используем cookie, чтобы сайт работал удобнее. Подробнее&nbsp;— в&nbsp;<a href="privacy.html">политике конфиденциальности</a>.</p>

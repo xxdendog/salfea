@@ -15,7 +15,9 @@
  *                         initFaq, initCallbackForm, initMetricCounters,
  *                         initBackToTop (кнопка «наверх»),
  *                         initCookieBanner (плашка про cookie),
- *                         initFooterParallax (футер выезжает медленнее)
+ *                         initFooterParallax (футер выезжает медленнее),
+ *                         initAnalytics (Метрика, GA4 и цели; выключено,
+ *                         пока не вписаны номера счётчиков)
  *   Блоки главной         initLogoRoll (буквы лого в первом экране),
  *                         initCardRoll (перекат заголовка карточки хита
  *                         по наведению),
@@ -544,6 +546,7 @@ function initModals() {
     // разработке» в заявку): текущее схлопывается, новое раскрывается
     if (current) close();
     current = modal;
+    if (selector === '#modal-callback') track('form_open');
     modal.classList.add('is--open');
     lenis.stop();
   };
@@ -660,6 +663,7 @@ function initCallbackForm() {
       }
 
       // Здесь будет отправка на бэкенд
+      track('form_submit');
       form.reset();
       status.textContent = 'Заявка отправлена! Менеджер свяжется с вами в течение рабочего дня.';
       status.classList.add('is--visible');
@@ -1300,14 +1304,22 @@ function initStickyFeaturesBlock(wrap) {
   }
   gsap.ticker.add(updateImgParallax);
 
+  // Блок держит на экране CSS sticky (_features.scss), а не pin из ScrollTrigger:
+  // pin переключает секцию на position: fixed, и браузер считает это скачком
+  // вёрстки — показатель CLS на главной выходил около 2 при норме до 0.1.
+  // Пустой хвост под секцией задаёт, сколько прокрутки она стоит на месте.
+  const holder = wrap.closest('[data-features-pin]');
+  const run = holder.querySelector('[data-features-run]');
+  run.style.height = `${steps * 100}vh`;
+  holder.classList.add('is--built');
+
   gsap.fromTo(track, { y: 0 }, {
     y: () => -(track.offsetHeight - visual.offsetHeight),
     ease: 'none',
     scrollTrigger: {
-      trigger: wrap,
+      trigger: holder,
       start: 'top top',
-      end: () => `+=${steps * 100}%`,
-      pin: true,
+      end: () => `+=${run.offsetHeight}`,
       scrub: true,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
@@ -1774,14 +1786,76 @@ function initDeliveryGlobe() {
 
 
 // ============================================================================
+// Аналитика: Яндекс Метрика, Google Analytics 4 и цели
+// ============================================================================
+
+// Пока номера пустые, ничего не загружается и никуда не отправляется.
+// Счётчики работают только на боевом домене: превью и локальная копия
+// статистику не портят. Когда номера появятся — дописать сервисы в политику.
+const ANALYTICS = {
+  host: 'salfea.kg',
+  metrika: '', // номер счётчика Метрики, например '12345678'
+  ga4: ''      // идентификатор потока GA4, например 'G-XXXXXXXXXX'
+};
+
+// Цели. В Метрике завести их с типом «JavaScript-событие» и теми же именами:
+//   form_open      открыли окно заявки
+//   form_submit    отправили форму
+//   phone_click    нажали на телефон
+//   email_click    нажали на почту
+//   messenger_click  перешли в Telegram, WhatsApp или Viber
+function track(goal) {
+  if (ANALYTICS.metrika && window.ym) window.ym(Number(ANALYTICS.metrika), 'reachGoal', goal);
+  if (ANALYTICS.ga4 && window.gtag) window.gtag('event', goal);
+}
+
+function initAnalytics() {
+  const goals = [
+    ['a[href^="tel:"]', 'phone_click'],
+    ['a[href^="mailto:"]', 'email_click'],
+    ['a[href^="https://t.me/"], a[href^="https://wa.me/"], a[href^="viber:"]', 'messenger_click']
+  ];
+  document.addEventListener('click', (e) => {
+    const goal = goals.find(([selector]) => e.target.closest(selector));
+    if (goal) track(goal[1]);
+  });
+
+  if (window.location.hostname !== ANALYTICS.host) return;
+
+  const load = (src) => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = src;
+    document.head.append(script);
+  };
+
+  if (ANALYTICS.metrika) {
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    load('https://mc.yandex.ru/metrika/tag.js');
+    // вебвизор не включаем: он записывает то, что вводят в форму
+    window.ym(Number(ANALYTICS.metrika), 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  }
+
+  if (ANALYTICS.ga4) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    load(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4}`);
+    window.gtag('js', new Date());
+    window.gtag('config', ANALYTICS.ga4);
+  }
+}
+
+
+// ============================================================================
 // Запуск
 // ============================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
   initMarqueeScrollDirection();
   initLogoRoll();
-  // Пин создаём ДО параллакс-триггеров: иначе блоки ниже фикс-секции
-  // считают свои позиции без учёта добавленной пином прокрутки
+  // Закреплённый блок собираем ДО параллакс-триггеров: он добавляет прокрутку,
+  // и блоки ниже должны считать свои позиции уже с ней
   initStickyFeatures();
   initFeaturesStack();
   initGlobalParallax();
@@ -1803,6 +1877,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initOptionsSlider();
   initBlogMore();
   initPostToc();
+  initAnalytics();
 
   // Пересчёт после того, как всё создано (и ещё раз после загрузки картинок)
   ScrollTrigger.sort();
