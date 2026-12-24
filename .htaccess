@@ -24,7 +24,7 @@ Options -Indexes
 
   # Исходники и служебные файлы снаружи не отдаём
   RewriteRule ^(scss|tools|snippets|rich)(/|$) - [R=404,L]
-  RewriteRule ^(CLAUDE\.md|dev-share\.cmd)$ - [R=404,L]
+  RewriteRule ^(CLAUDE\.md|dev-share\.cmd|salfea-lead-config\.php)$ - [R=404,L]
   RewriteRule (^|/)\.(git|vscode|claude) - [R=404,L]
 </IfModule>
 

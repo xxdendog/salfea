@@ -609,8 +609,37 @@ function initFaq() {
 }
 
 
-// Формы обратной связи (в секции и в попапе): валидация и состояния.
-// Бэкенда пока нет — данные никуда не отправляются.
+// Формы обратной связи (в секции и в попапе): валидация, отправка, состояния.
+// Заявку принимает api/lead.php и пересылает в Telegram. «Отправлена» пишем
+// только после его ответа. На превью GitHub Pages обработчик не работает —
+// там форма честно покажет ошибку.
+const LEAD_URL = new URL('../api/lead.php', document.currentScript.src).href;
+const LEAD_SENT = 'Заявка отправлена! Менеджер свяжется с вами в течение рабочего дня.';
+const LEAD_FAILED = 'Не получилось отправить заявку. Позвоните или напишите нам: +375 (44) 770-30-00.';
+
+async function sendLead(form) {
+  const data = Object.fromEntries(new FormData(form));
+  data.agree = form.elements.agree.checked;
+  data.page = window.location.pathname;
+
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 20000);
+  try {
+    const response = await fetch(LEAD_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      signal: abort.signal
+    });
+    // проверяем и тело: защита хостинга может ответить своей страницей с кодом 200
+    return response.ok && (await response.json()).ok === true;
+  } catch (e) {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function initCallbackForm() {
   const validators = {
     name: (v) => v.trim().length > 1,
@@ -648,8 +677,11 @@ function initCallbackForm() {
       }
     });
 
-    form.addEventListener('submit', (e) => {
+    let sending = false;
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (sending) return; // второе нажатие, пока первая заявка в пути
 
       let firstInvalid = null;
       inputs.forEach((input) => {
@@ -662,10 +694,20 @@ function initCallbackForm() {
         return;
       }
 
-      // Здесь будет отправка на бэкенд
-      track('form_submit');
-      form.reset();
-      status.textContent = 'Заявка отправлена! Менеджер свяжется с вами в течение рабочего дня.';
+      sending = true;
+      status.classList.remove('is--visible');
+      form.setAttribute('aria-busy', 'true');
+      const sent = await sendLead(form);
+      form.removeAttribute('aria-busy');
+      sending = false;
+
+      // при ошибке поля не очищаем: заявку можно отправить ещё раз
+      if (sent) {
+        track('form_submit');
+        form.reset();
+      }
+      status.textContent = sent ? LEAD_SENT : LEAD_FAILED;
+      status.classList.toggle('is--error', !sent);
       status.classList.add('is--visible');
     });
   });
@@ -1800,7 +1842,7 @@ const ANALYTICS = {
 
 // Цели. В Метрике завести их с типом «JavaScript-событие» и теми же именами:
 //   form_open      открыли окно заявки
-//   form_submit    отправили форму
+//   form_submit    заявка ушла (сервер подтвердил)
 //   phone_click    нажали на телефон
 //   email_click    нажали на почту
 //   messenger_click  перешли в Telegram, WhatsApp или Viber

@@ -8,6 +8,9 @@ snippets/
 # Скрипт запуска туннеля — завязан на пути конкретной машины
 dev-share.cmd
 
+# Ключ Telegram-бота: только на сервере, рядом с httpdocs
+salfea-lead-config.php
+
 # Системное
 Thumbs.db
 Desktop.ini

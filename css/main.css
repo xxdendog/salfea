@@ -2954,6 +2954,9 @@ html.lenis body {
 .callback-form__status.is--visible {
   display: block;
 }
+.callback-form__status.is--error {
+  color: #f84131;
+}
 
 @media (max-width: 991px) {
   .form-flat {
